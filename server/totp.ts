@@ -1,5 +1,5 @@
 // Authenticator-app codes (TOTP, RFC 6238) and one-time recovery codes. Same scheme as the
-// CortexMods operator console, so one authenticator app handles both. No dependencies.
+// DeskFlyAI operator console, so one authenticator app handles both. No dependencies.
 import { createHash, createHmac, randomBytes, timingSafeEqual } from 'node:crypto';
 
 export const ISSUER = 'Prairie Web Studio';

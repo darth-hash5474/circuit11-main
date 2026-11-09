@@ -1,6 +1,6 @@
 # DevForge ICT - Wichita, KS Web Studio & Software
 
-The marketing site for DevForge ICT, a Wichita, KS web studio that builds custom websites and web apps and also makes its own software (CortexMods, an AI assistant for small-business websites). It's a **React app** (Vite + React Router + Tailwind CSS) that gets **prerendered to static HTML** at build time. Every page ships its real content and SEO tags, and React takes over in the browser. It's hosted on Fly.io behind a small dependency-free Node server (`server/server.ts`) that serves the pages, applies the redirects, and runs the contact form handler (`functions/api/contact.ts`), which sends the lead through Resend.
+The marketing site for DevForge ICT, a Wichita, KS web studio that builds custom websites and web apps and also makes its own software (DeskFlyAI, an AI assistant for small-business websites). It's a **React app** (Vite + React Router + Tailwind CSS) that gets **prerendered to static HTML** at build time. Every page ships its real content and SEO tags, and React takes over in the browser. It's hosted on Fly.io behind a small dependency-free Node server (`server/server.ts`) that serves the pages, applies the redirects, and runs the contact form handler (`functions/api/contact.ts`), which sends the lead through Resend.
 
 ## Quick start
 
@@ -43,7 +43,7 @@ The Services page links to each demo through `/demo/<name>` (`/demo/plumbing`, `
 - **Email, nav links:** `src/site.ts`. The header, footer, and contact page all pick up changes.
 - **Business hours / service area:** `src/pages/Contact.tsx` (visible) and `openingHoursSpecification` in `src/seo.ts` (JSON-LD).
 - **Services & plans:** `src/pages/Services.tsx` (plan cards, comparison table, chooser cards) and the `OFFERS` list in `src/seo.ts`. Prices are intentionally not shown anywhere on the site or in the structured data.
-- **CortexMods (our AI assistant software):** `src/pages/AiAssistant.tsx`. Keep its "working today" and "still on the workbench" lists in line with what cortexmods.com really does. The meeting policy (Zoom only, in person only in Wichita when truly needed) lives in `src/components/HowWeMeet.tsx`.
+- **DeskFlyAI (our AI assistant software):** `src/pages/AiAssistant.tsx`. Keep its "working today" and "still on the workbench" lists in line with what deskflyai.com really does. The meeting policy (Zoom only, in person only in Wichita when truly needed) lives in `src/components/HowWeMeet.tsx`.
 - **FAQ:** edit `src/data/faqs.ts`. The page and the structured data both update.
 - **Page titles / descriptions / social previews:** `PAGES` in `src/seo.ts`.
 
@@ -92,7 +92,7 @@ fly certs add www.devforgeict.com
 
 ## Operator dashboard (private)
 
-`/dashboard` is a private launchpad of links to your tools (Fly, Stripe, GitHub, CortexMods operator). You can add, edit and delete links. It is served by the Node backend in `server/` (Hono + Postgres) and is not linked from the site, is `noindex`, and is disallowed in `robots.txt`.
+`/dashboard` is a private launchpad of links to your tools (Fly, Stripe, GitHub, DeskFlyAI operator). You can add, edit and delete links. It is served by the Node backend in `server/` (Hono + Postgres) and is not linked from the site, is `noindex`, and is disallowed in `robots.txt`.
 
 **Sign-in has two steps.** Your own email and password, then a 6-digit code from an authenticator app. Until the code is entered, every `/api/links` call returns 403. Each new login starts locked; an unlock lasts 4 hours (`MFA_WINDOW_S`). Five wrong codes lock it for 15 minutes. Eight single-use recovery codes are shown once at setup. The authenticator secret is encrypted at rest (AES-256-GCM, `DATA_KEY`).
 

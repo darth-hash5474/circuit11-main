@@ -1,8 +1,8 @@
 import { Link } from 'react-router';
-import { CORTEXMODS_DEMOS_URL, CORTEXMODS_URL } from '../site';
+import { DESKFLYAI_DEMOS_URL, DESKFLYAI_URL } from '../site';
 
-// CortexMods: our own AI assistant software. Keep every claim here in line
-// with what cortexmods.com actually does today. If a feature isn't built,
+// DeskFlyAI: our own AI assistant software. Keep every claim here in line
+// with what deskflyai.com actually does today. If a feature isn't built,
 // it goes in NOT_YET, never in WORKS_TODAY.
 
 const PROBLEMS = [
@@ -75,13 +75,13 @@ export default function AiAssistant() {
               Let your website answer the easy questions.
             </h1>
             <p className="mt-6 text-xl text-ink-600">
-              <strong>CortexMods</strong> is an AI assistant for small-business websites, built and run by DevForge ICT here in Wichita.
+              <strong>DeskFlyAI</strong> is an AI assistant for small-business websites, built and run by DevForge ICT here in Wichita.
               It answers your customers' everyday questions from the information you give it, day or night, and hands anything tricky
               to a real person: you.
             </p>
             <div className="mt-8 flex flex-wrap justify-center gap-4">
-              <a href={CORTEXMODS_URL} target="_blank" rel="noopener" className="btn-primary">Build One Free at CortexMods.com</a>
-              <a href={CORTEXMODS_DEMOS_URL} target="_blank" rel="noopener" className="btn-secondary">Try a Live Demo</a>
+              <a href={DESKFLYAI_URL} target="_blank" rel="noopener" className="btn-primary">Build One Free at DeskFlyAI.com</a>
+              <a href={DESKFLYAI_DEMOS_URL} target="_blank" rel="noopener" className="btn-secondary">Try a Live Demo</a>
             </div>
             <p className="mt-4 text-sm text-ink-600">Free to build, test, and put on your website. No credit card.</p>
           </div>
@@ -94,7 +94,7 @@ export default function AiAssistant() {
           <div className="mx-auto max-w-3xl rounded-3xl border-2 border-dashed border-brand-400 bg-white p-6 shadow-card sm:p-8">
             <h2 id="wip-heading" className="text-2xl font-bold tracking-tight text-ink-950">Straight talk: it's still being built</h2>
             <p className="mt-3 text-lg text-ink-600">
-              We'd rather tell you up front than have you find out later. CortexMods works today, and real businesses can use it,
+              We'd rather tell you up front than have you find out later. DeskFlyAI works today, and real businesses can use it,
               but it's early. We're adding features and fixing rough edges every week, and some things you might expect from an AI
               assistant aren't ready yet. We list exactly what it can and can't do below, and we'll never sell you a feature that
               doesn't exist.
@@ -167,7 +167,7 @@ export default function AiAssistant() {
                 ))}
               </ul>
               <p className="mt-5 text-sm text-ink-600">
-                Want one of these? Join the waitlist inside CortexMods, or tell us on a Zoom call. Real requests decide what gets built next.
+                Want one of these? Join the waitlist inside DeskFlyAI, or tell us on a Zoom call. Real requests decide what gets built next.
               </p>
             </div>
           </div>
@@ -183,7 +183,7 @@ export default function AiAssistant() {
               <div className="card">
                 <h3 className="text-xl font-bold text-ink-900">Already have a website?</h3>
                 <p className="mt-2 text-lg text-ink-600">
-                  CortexMods works on most sites, including Wix, Squarespace, WordPress, and Shopify. Sign up, build it yourself, and
+                  DeskFlyAI works on most sites, including Wix, Squarespace, WordPress, and Shopify. Sign up, build it yourself, and
                   paste one line. You don't need to hire us for anything.
                 </p>
               </div>
@@ -209,7 +209,7 @@ export default function AiAssistant() {
               Rather talk it through first? Send us a note and we'll set up a quick Zoom call.
             </p>
             <div className="mt-8 flex flex-wrap justify-center gap-4">
-              <a href={CORTEXMODS_URL} target="_blank" rel="noopener" className="btn-primary">Build One Free</a>
+              <a href={DESKFLYAI_URL} target="_blank" rel="noopener" className="btn-primary">Build One Free</a>
               <Link to="/contact" className="btn-secondary">Ask Us a Question</Link>
             </div>
           </div>

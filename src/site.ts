@@ -10,9 +10,9 @@ export const EMAIL = 'ggriffith@devforgeict.com';
 export const SHARE_IMAGE = '/assets/og-devforge.png';
 export const SHARE_IMAGE_ALT = 'DevForge ICT: websites, web apps & software for local businesses. Wichita, KS.';
 
-// CortexMods is our own AI assistant software. The site links to it directly.
-export const CORTEXMODS_URL = 'https://cortexmods.com';
-export const CORTEXMODS_DEMOS_URL = 'https://cortexmods.com/demos';
+// DeskFlyAI is our own AI assistant software. The site links to it directly.
+export const DESKFLYAI_URL = 'https://deskflyai.com';
+export const DESKFLYAI_DEMOS_URL = 'https://deskflyai.com/demos';
 
 // The only town where an in-person meeting is ever on the table.
 // Everywhere else, meetings happen over Zoom.

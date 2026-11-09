@@ -21,10 +21,10 @@ export interface LinkInput {
 }
 
 export const DEFAULT_LINKS: LinkInput[] = [
-  { label: 'Fly.io', url: 'https://fly.io/dashboard', note: 'CortexMods hosting' },
+  { label: 'Fly.io', url: 'https://fly.io/dashboard', note: 'DeskFlyAI hosting' },
   { label: 'Stripe', url: 'https://dashboard.stripe.com', note: 'Payments and subscriptions' },
   { label: 'GitHub', url: 'https://github.com', note: 'Code and pull requests' },
-  { label: 'CortexMods operator', url: 'https://cortexmods.com/console#/operator', note: 'All client workspaces' },
+  { label: 'DeskFlyAI operator', url: 'https://deskflyai.com/console#/operator', note: 'All client workspaces' },
 ];
 
 const MAX_LINKS = 200;
