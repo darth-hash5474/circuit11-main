@@ -9,6 +9,7 @@ import Faq from './pages/Faq';
 import Contact from './pages/Contact';
 import Success from './pages/Success';
 import NotFound from './pages/NotFound';
+import Dashboard from './pages/Dashboard';
 
 // Each path here also needs an entry in PAGES (src/seo.js) and ROUTES
 // (scripts/prerender.js) so it gets its own static HTML file.
@@ -27,6 +28,7 @@ export default function App() {
         </Route>
         <Route element={<MinimalLayout />}>
           <Route path="/success" element={<Success />} />
+          <Route path="/dashboard" element={<Dashboard />} />
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>

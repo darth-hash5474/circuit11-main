@@ -19,6 +19,7 @@ const ROUTES: [url: string, file: string][] = [
   ['/faq', 'faq/index.html'],
   ['/contact', 'contact/index.html'],
   ['/success', 'success/index.html'],
+  ['/dashboard', 'dashboard/index.html'],
   ['/404', '404.html'],
 ];
 

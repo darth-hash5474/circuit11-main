@@ -89,3 +89,28 @@ fly certs add www.devforgeict.com
 - **Contact form:** `POST /api/contact` runs `functions/api/contact.ts` unchanged.
 - **Health check:** `GET /healthz`.
 - Gzip, cache headers, and basic security headers.
+
+## Operator dashboard (private)
+
+`/dashboard` is a private launchpad of links to your tools (Fly, Stripe, GitHub, CortexMods operator). You can add, edit and delete links. It is served by the Node backend in `server/` (Hono + Postgres) and is not linked from the site, is `noindex`, and is disallowed in `robots.txt`.
+
+**Sign-in has two steps.** Your own email and password, then a 6-digit code from an authenticator app. Until the code is entered, every `/api/links` call returns 403. Each new login starts locked; an unlock lasts 4 hours (`MFA_WINDOW_S`). Five wrong codes lock it for 15 minutes. Eight single-use recovery codes are shown once at setup. The authenticator secret is encrypted at rest (AES-256-GCM, `DATA_KEY`).
+
+Environment (see `server/config.ts`):
+
+| Variable | Purpose |
+| --- | --- |
+| `DATABASE_URL` | Postgres/Neon connection string. If unset (dev only), an embedded database is used in `.data/` |
+| `DATA_KEY` | 32 random bytes, base64. Required in production. Generate: `openssl rand -base64 32` |
+| `COOKIE_SECURE`, `TRUST_PROXY` | Set both to `1` behind HTTPS and a proxy |
+| `REQUIRE_OPERATOR_MFA` | Defaults on. `0` disables the code, for local development only |
+
+Create the one operator account (the password prompt is hidden):
+
+    npm run operator -- create you@example.com
+    npm run operator -- set-password          # signs out every session
+    npm run operator -- reset-authenticator   # lost phone and recovery codes
+
+Run locally: `npm run build`, then `npm run start:app`. Tests: `npm test` (embedded Postgres, no setup).
+
+**Production note:** `npm start` still runs the older Fly server (`server/server.ts`), which also handles the contact form. The dashboard needs `start:app`; the switch-over happens when the contact form moves into the new backend (Stage 2).
