@@ -82,6 +82,12 @@ export const PAGES: Record<string, PageConfig> = {
     description: 'Your payment was successful. Thank you for choosing DevForge ICT.',
     noindex: true,
   },
+  '/dashboard': {
+    title: 'Dashboard | DevForge ICT',
+    description: 'Private operator dashboard.',
+    noindex: true,
+    minimal: true,
+  },
   404: {
     title: 'Page Not Found | DevForge ICT',
     description: "The page you're looking for doesn't exist. Head back to DevForge ICT's homepage.",

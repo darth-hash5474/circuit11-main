@@ -9,3 +9,9 @@ PRICING.html
 dist/
 dist-ssr/
 dist-server/
+
+# local development database and key
+.data/
+.neon
+.env
+.env.local
