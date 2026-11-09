@@ -1,6 +1,5 @@
 import type { ReactNode } from 'react';
 import { Link } from 'react-router';
-import { PHONE_DISPLAY, PHONE_HREF } from '../site';
 
 const Yes = ({ children }: { children: ReactNode }) => (
   <>
@@ -90,11 +89,19 @@ const MULTI_DEMOS: Demo[] = [
   },
 ];
 
+const CORTEXMODS_FEATURES = [
+  'Answers from your own business info',
+  'Always says it\'s an AI, with a "Talk to a person" button',
+  'Hands tricky questions to you with a summary',
+  'Free to build, test, and put on your site',
+  'Works on Wix, Squarespace, WordPress, Shopify & more',
+];
+
 const TLC_FEATURES = [
   'Hosting & uptime monitoring included',
   'Login & payment monitoring on Multi-Layer Sites',
   'Up to 2 small updates a month (text, photos, hours)',
-  'Priority phone support',
+  'Priority support by email or Zoom',
   'One seasonal refresh of copy, photos & a speed/security check',
   'Cancel anytime',
 ];
@@ -153,6 +160,10 @@ export default function Services() {
             <h1 id="services-heading" className="text-3xl font-bold tracking-tight text-ink-950 sm:text-4xl">Services</h1>
             <p className="mt-4 text-xl text-ink-600">
               We build two kinds of sites. The difference comes down to one question: do your customers just need to <strong>find you</strong>, or do they need to <strong>do something</strong> on your site?
+            </p>
+            <p className="mt-4 text-lg text-ink-600">
+              We also make our own software for the jobs every small business shares. Custom builds are yours to own; software is a simple monthly subscription you can start free.{' '}
+              <a href="#software" className="text-link">See our software &darr;</a>
             </p>
           </div>
 
@@ -247,12 +258,36 @@ export default function Services() {
         </div>
       </section>
 
+      {/* Software: ready-made products, sold as subscriptions */}
+      <section id="software" className="section-pad svc-band-simple" aria-labelledby="software-heading">
+        <div className="container-site">
+          <div className="mx-auto max-w-2xl text-center">
+            <span className="svc-eyebrow">Option 3 &middot; Ready-Made Software</span>
+            <h2 id="software-heading" className="mt-4 text-3xl font-bold tracking-tight text-ink-950 sm:text-4xl">Software We Make</h2>
+            <p className="mt-4 text-xl text-ink-600">Not every problem needs a custom build. For the ones nearly every small business shares, we make our own software: set it up yourself, start free, and pay monthly only if it earns its keep.</p>
+          </div>
+
+          <div className="mx-auto mt-10 max-w-md">
+            <article className="pricing-card" aria-labelledby="plan-cortexmods-title">
+              <span className="inline-flex w-fit items-center rounded-full border border-brand-300 bg-brand-50 px-3 py-1 text-xs font-semibold text-brand-900">Early access &middot; still being built</span>
+              <h3 id="plan-cortexmods-title" className="mt-3 text-xl font-bold text-ink-900">CortexMods AI Assistant</h3>
+              <p className="mt-1 text-lg text-ink-600">A chat assistant for your website that answers customers' everyday questions and hands the tricky ones to you.</p>
+              <div className="pricing-box">
+                <img src="/assets/chat.svg" alt="" width="24" height="24" />
+                <FeatureList features={CORTEXMODS_FEATURES} />
+              </div>
+              <Link to="/ai-assistant" className="btn-primary pricing-cta">Learn About CortexMods</Link>
+            </article>
+          </div>
+        </div>
+      </section>
+
       {/* TLC Plan (optional add-on, works with either option) */}
       <section id="care-plan" className="section-pad defer-paint" aria-labelledby="care-plan-heading">
         <div className="container-site">
           <div className="mx-auto max-w-2xl text-center">
             <h2 id="care-plan-heading" className="text-2xl font-bold tracking-tight text-ink-950 sm:text-3xl">Want Us to Keep It Running?</h2>
-            <p className="mt-4 text-lg text-ink-600">An optional add-on for either option. No pressure — plenty of folks are happy handling their own small edits, and you can add this anytime later.</p>
+            <p className="mt-4 text-lg text-ink-600">An optional add-on for any site or web app we build. No pressure — plenty of folks are happy handling their own small edits, and you can add this anytime later.</p>
           </div>
 
           <div className="mx-auto mt-10 max-w-md">
@@ -276,10 +311,10 @@ export default function Services() {
         <div className="container-site">
           <div className="mx-auto max-w-2xl rounded-3xl border border-brand-300 bg-brand-50 p-8 text-center sm:p-12">
             <h2 id="services-cta-heading" className="text-2xl font-bold tracking-tight text-ink-950 sm:text-3xl">Not sure which one you need?</h2>
-            <p className="mt-4 text-lg text-ink-600">Tell us what you want your customers to be able to do, and we'll tell you honestly which build fits — no pressure, no big-agency runaround.</p>
+            <p className="mt-4 text-lg text-ink-600">Tell us what you want your customers to be able to do, and we'll tell you honestly which fits, even if the answer is our off-the-shelf software instead of a custom build. We'll talk it over on a quick Zoom call. No pressure, no big-agency runaround.</p>
             <div className="mt-8 flex flex-wrap justify-center gap-4">
               <Link to="/contact" className="btn-primary">Get a Free Quote</Link>
-              <a href={PHONE_HREF} className="btn-secondary">Call {PHONE_DISPLAY}</a>
+              <Link to="/ai-assistant" className="btn-secondary">See CortexMods</Link>
             </div>
           </div>
         </div>

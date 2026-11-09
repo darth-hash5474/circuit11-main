@@ -9,7 +9,7 @@ const INDEX_ROBOTS = 'index, follow, max-image-preview:large, max-snippet:-1, ma
 const NOINDEX_ROBOTS = 'noindex, nofollow';
 
 const ORG_DESCRIPTION =
-  'Prairie Web Studio is a Great Bend, KS web shop building fast, affordable websites and custom web applications for local businesses. Friendly web design, secure web apps, SEO, and hosting at a fair price.';
+  'Prairie Web Studio is a Wichita, KS web studio and software company. We build fast, affordable websites and custom web applications for Kansas small businesses, and we make CortexMods, an AI assistant that answers customer questions on your website.';
 
 export type PageConfig = {
   title: string;
@@ -32,44 +32,50 @@ export type HeadTag = {
 
 export const PAGES: Record<string, PageConfig> = {
   '/': {
-    title: 'Web Design & Custom Web Apps | Great Bend, KS',
+    title: 'Web Design, Web Apps & Business Software | Wichita, KS',
     description:
-      'Prairie Web Studio builds fast, affordable websites and custom web applications for small town businesses in Great Bend, Hays, and Central Kansas. Friendly web design, secure web apps, SEO, and hosting at a fair price.',
-    ogTitle: 'Prairie Web Studio — Great Bend & Hays Web Design & Web Apps',
+      'Prairie Web Studio builds fast, affordable websites and custom web applications for Wichita and Kansas small businesses, and makes CortexMods, an AI assistant for your website. Honest pricing, meetings over Zoom.',
+    ogTitle: 'Prairie Web Studio — Wichita Web Design, Web Apps & Software',
     ogDescription:
-      'Friendly, fast websites and custom web applications for Great Bend, Hays, and Central Kansas businesses. Quick to load, easy to find on Google, and priced for Main Street.',
+      'Custom websites and web apps you own, plus ready-made software for Kansas small businesses. Quick to load, easy to find on Google, and priced for Main Street.',
     orgDescription: ORG_DESCRIPTION,
   },
   '/services': {
-    title: 'Services — Websites & Web Apps | Great Bend, KS',
+    title: 'Services — Websites, Web Apps & Software | Wichita, KS',
     description:
-      'Simple Sites for getting found, or Multi-Layer Sites (custom web apps with logins, payments & dashboards) for Great Bend, Hays & Central Kansas businesses. Compare both and see live demos.',
-    ogTitle: 'Services — Great Bend & Hays, KS | Prairie Web Studio',
+      'Simple Sites for getting found, Multi-Layer Sites (custom web apps with logins, payments & dashboards), and CortexMods, our AI website assistant, for Wichita & Kansas businesses. Compare them and see live demos.',
+    ogTitle: 'Services — Wichita, KS | Prairie Web Studio',
     ogDescription:
-      'Simple Sites for getting found, or Multi-Layer Sites for logins, payments & bookings. Compare both side by side.',
-    orgDescription:
-      'Simple, fast static websites for Great Bend & Central Kansas businesses — honest, Main-Street pricing.',
+      'Simple Sites for getting found, Multi-Layer Sites for logins, payments & bookings, and ready-made software. Compare them side by side.',
+    orgDescription: ORG_DESCRIPTION,
+  },
+  '/ai-assistant': {
+    title: 'CortexMods AI Assistant for Small Business Websites | Wichita, KS',
+    description:
+      'CortexMods is an AI assistant for small-business websites, made in Wichita by Prairie Web Studio. It answers customer questions from your info and hands tricky ones to you. Free to try. Early access, still being built.',
+    ogTitle: 'CortexMods — Let Your Website Answer the Easy Questions',
+    ogDescription:
+      'An AI assistant for small-business websites, made in Wichita. Answers from your info, always says it\'s an AI, and hands tricky questions to you. Free to try.',
+    orgDescription: ORG_DESCRIPTION,
   },
   '/faq': {
-    title: 'Web Design FAQ | Great Bend, KS',
+    title: 'Web Design & Software FAQ | Wichita, KS',
     description:
-      'Answers to common questions about Prairie Web Studio — timelines, pricing, local SEO, site speed, and ownership for both static websites and custom web applications in Great Bend, Hays & Central Kansas.',
-    ogTitle: 'FAQ — Great Bend & Hays, KS | Prairie Web Studio',
+      'Answers to common questions about Prairie Web Studio — timelines, Zoom meetings, ownership, local SEO, and our CortexMods AI assistant — for Wichita and Kansas businesses.',
+    ogTitle: 'FAQ — Wichita, KS | Prairie Web Studio',
     ogDescription:
-      'Common questions about our web design and web application process, pricing, and local SEO for Great Bend, Hays & Central Kansas businesses.',
-    orgDescription:
-      'Answers to common questions about Prairie Web Studio — timelines, pricing, local SEO, site speed, and ownership for both static websites and custom web applications in Great Bend.',
+      'Common questions about our websites, web apps, software, and how we work with Wichita and Kansas businesses.',
+    orgDescription: ORG_DESCRIPTION,
     faq: true,
   },
   '/contact': {
-    title: 'Contact Us | Great Bend, KS',
+    title: 'Contact Us | Wichita, KS',
     description:
-      'Get in touch with Prairie Web Studio for a free website or web application quote. Serving Great Bend, Hays & Central Kansas — we respond within one business day.',
-    ogTitle: 'Contact — Great Bend & Hays, KS | Prairie Web Studio',
+      'Get in touch with Prairie Web Studio for a free website or web app quote, or questions about CortexMods. Serving Wichita and all of Kansas over Zoom and email. We respond within one business day.',
+    ogTitle: 'Contact — Wichita, KS | Prairie Web Studio',
     ogDescription:
-      "Ready to get online, launch a custom web application, or upgrade what you've got? Serving Great Bend, Hays & Central Kansas — we respond within one business day.",
-    orgDescription:
-      'Get in touch with Prairie Web Studio for a free website or web application quote. Serving Great Bend & Central Kansas — we respond within one business day.',
+      'Need a website, a custom web app, or help answering customer questions? Serving Wichita and all of Kansas over Zoom and email. We respond within one business day.',
+    orgDescription: ORG_DESCRIPTION,
   },
   '/success': {
     title: 'Thank You | Prairie Web Studio',
@@ -135,15 +141,15 @@ export function headTags(pathname: string): HeadTag[] {
 }
 
 const AREA_SERVED = [
-  { '@type': 'City', name: 'Great Bend', containedInPlace: { '@type': 'State', name: 'KS' } },
-  { '@type': 'City', name: 'Hays', containedInPlace: { '@type': 'State', name: 'KS' } },
-  { '@type': 'Place', name: 'Central Kansas' },
+  { '@type': 'City', name: 'Wichita', containedInPlace: { '@type': 'State', name: 'KS' } },
+  { '@type': 'State', name: 'Kansas' },
 ];
 
 // Services listed in the offer catalog. Prices are deliberately left out.
 const OFFERS: [name: string, description: string][] = [
   ['Simple Static Site', 'Custom multi-page static website. Fast, search-friendly, and fully yours at launch.'],
   ['Full Custom Web Application', 'Custom web application with secure authentication and two free code reviews after deployment.'],
+  ['CortexMods AI Assistant', 'Self-serve AI chat assistant for small-business websites, made by Prairie Web Studio. Answers customer questions from the business\'s own information, discloses that it is an AI, and hands conversations to a person when needed. Free plan available; early access.'],
   ['TLC (Monthly)', 'Optional post-launch care plan for any Prairie Web Studio project, static site or web application: hosting and uptime monitoring, up to two small updates a month, and priority phone support. Cancel anytime.'],
   ['TLC (Quarterly)', 'Optional post-launch care plan for any Prairie Web Studio project billed every three months: everything in the monthly TLC plan, plus one seasonal refresh of copy, photos, and a speed/security check.'],
   ['Static Site Bug Fix — Diagnostic', 'Flat diagnostic fee to investigate a static site issue, credited toward the repair cost if you approve the quote.'],
@@ -176,7 +182,7 @@ function jsonLd(page: PageConfig) {
       logo: `${SITE_URL}/assets/logo.svg`,
       priceRange: '$$',
       areaServed: AREA_SERVED,
-      geo: { '@type': 'GeoCoordinates', latitude: 38.3645, longitude: -98.7648 },
+      geo: { '@type': 'GeoCoordinates', latitude: 37.6872, longitude: -97.3301 },
       openingHoursSpecification: [
         {
           '@type': 'OpeningHoursSpecification',
@@ -187,7 +193,7 @@ function jsonLd(page: PageConfig) {
       ],
       hasOfferCatalog: {
         '@type': 'OfferCatalog',
-        name: 'Website & Web Application Design Services',
+        name: 'Websites, Web Applications & Business Software',
         itemListElement: OFFERS.map(([name, description]) => ({
           '@type': 'Offer',
           itemOffered: {
