@@ -75,7 +75,7 @@ export default function AiAssistant() {
               Let your website answer the easy questions.
             </h1>
             <p className="mt-6 text-xl text-ink-600">
-              <strong>CortexMods</strong> is an AI assistant for small-business websites, built and run by Prairie Web Studio here in Wichita.
+              <strong>CortexMods</strong> is an AI assistant for small-business websites, built and run by DevForge ICT here in Wichita.
               It answers your customers' everyday questions from the information you give it, day or night, and hands anything tricky
               to a real person: you.
             </p>
