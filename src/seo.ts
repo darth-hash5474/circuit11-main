@@ -9,7 +9,7 @@ const INDEX_ROBOTS = 'index, follow, max-image-preview:large, max-snippet:-1, ma
 const NOINDEX_ROBOTS = 'noindex, nofollow';
 
 const ORG_DESCRIPTION =
-  'DevForge ICT is a Wichita, KS web studio and software company. We build fast, affordable websites and custom web applications for Kansas small businesses, and we make CortexMods, an AI assistant that answers customer questions on your website.';
+  'DevForge ICT is a Wichita, KS web studio and software company. We build fast, affordable websites and custom web applications for Kansas small businesses, and we make DeskFlyAI, an AI assistant that answers customer questions on your website.';
 
 export type PageConfig = {
   title: string;
@@ -34,7 +34,7 @@ export const PAGES: Record<string, PageConfig> = {
   '/': {
     title: 'Web Design, Web Apps & Business Software | Wichita, KS',
     description:
-      'DevForge ICT builds fast, affordable websites and custom web applications for Wichita and Kansas small businesses, and makes CortexMods, an AI assistant for your website. Honest pricing, meetings over Zoom.',
+      'DevForge ICT builds fast, affordable websites and custom web applications for Wichita and Kansas small businesses, and makes DeskFlyAI, an AI assistant for your website. Honest pricing, meetings over Zoom.',
     ogTitle: 'DevForge ICT — Wichita Web Design, Web Apps & Software',
     ogDescription:
       'Custom websites and web apps you own, plus ready-made software for Kansas small businesses. Quick to load, easy to find on Google, and priced for Main Street.',
@@ -43,17 +43,17 @@ export const PAGES: Record<string, PageConfig> = {
   '/services': {
     title: 'Services — Websites, Web Apps & Software | Wichita, KS',
     description:
-      'Simple Sites for getting found, Multi-Layer Sites (custom web apps with logins, payments & dashboards), and CortexMods, our AI website assistant, for Wichita & Kansas businesses. Compare them and see live demos.',
+      'Simple Sites for getting found, Multi-Layer Sites (custom web apps with logins, payments & dashboards), and DeskFlyAI, our AI website assistant, for Wichita & Kansas businesses. Compare them and see live demos.',
     ogTitle: 'Services — Wichita, KS | DevForge ICT',
     ogDescription:
       'Simple Sites for getting found, Multi-Layer Sites for logins, payments & bookings, and ready-made software. Compare them side by side.',
     orgDescription: ORG_DESCRIPTION,
   },
   '/ai-assistant': {
-    title: 'CortexMods AI Assistant for Small Business Websites | Wichita, KS',
+    title: 'DeskFlyAI AI Assistant for Small Business Websites | Wichita, KS',
     description:
-      'CortexMods is an AI assistant for small-business websites, made in Wichita by DevForge ICT. It answers customer questions from your info and hands tricky ones to you. Free to try. Early access, still being built.',
-    ogTitle: 'CortexMods — Let Your Website Answer the Easy Questions',
+      'DeskFlyAI is an AI assistant for small-business websites, made in Wichita by DevForge ICT. It answers customer questions from your info and hands tricky ones to you. Free to try. Early access, still being built.',
+    ogTitle: 'DeskFlyAI — Let Your Website Answer the Easy Questions',
     ogDescription:
       'An AI assistant for small-business websites, made in Wichita. Answers from your info, always says it\'s an AI, and hands tricky questions to you. Free to try.',
     orgDescription: ORG_DESCRIPTION,
@@ -61,7 +61,7 @@ export const PAGES: Record<string, PageConfig> = {
   '/faq': {
     title: 'Web Design & Software FAQ | Wichita, KS',
     description:
-      'Answers to common questions about DevForge ICT — timelines, Zoom meetings, ownership, local SEO, and our CortexMods AI assistant — for Wichita and Kansas businesses.',
+      'Answers to common questions about DevForge ICT — timelines, Zoom meetings, ownership, local SEO, and our DeskFlyAI AI assistant — for Wichita and Kansas businesses.',
     ogTitle: 'FAQ — Wichita, KS | DevForge ICT',
     ogDescription:
       'Common questions about our websites, web apps, software, and how we work with Wichita and Kansas businesses.',
@@ -71,7 +71,7 @@ export const PAGES: Record<string, PageConfig> = {
   '/contact': {
     title: 'Contact Us | Wichita, KS',
     description:
-      'Get in touch with DevForge ICT for a free website or web app quote, or questions about CortexMods. Serving Wichita and all of Kansas over Zoom and email. We respond within one business day.',
+      'Get in touch with DevForge ICT for a free website or web app quote, or questions about DeskFlyAI. Serving Wichita and all of Kansas over Zoom and email. We respond within one business day.',
     ogTitle: 'Contact — Wichita, KS | DevForge ICT',
     ogDescription:
       'Need a website, a custom web app, or help answering customer questions? Serving Wichita and all of Kansas over Zoom and email. We respond within one business day.',
@@ -153,7 +153,7 @@ const AREA_SERVED = [
 const OFFERS: [name: string, description: string][] = [
   ['Simple Static Site', 'Custom multi-page static website. Fast, search-friendly, and fully yours at launch.'],
   ['Full Custom Web Application', 'Custom web application with secure authentication and two free code reviews after deployment.'],
-  ['CortexMods AI Assistant', 'Self-serve AI chat assistant for small-business websites, made by DevForge ICT. Answers customer questions from the business\'s own information, discloses that it is an AI, and hands conversations to a person when needed. Free plan available; early access.'],
+  ['DeskFlyAI AI Assistant', 'Self-serve AI chat assistant for small-business websites, made by DevForge ICT. Answers customer questions from the business\'s own information, discloses that it is an AI, and hands conversations to a person when needed. Free plan available; early access.'],
   ['TLC (Monthly)', 'Optional post-launch care plan for any DevForge ICT project, static site or web application: hosting and uptime monitoring, up to two small updates a month, and priority phone support. Cancel anytime.'],
   ['TLC (Quarterly)', 'Optional post-launch care plan for any DevForge ICT project billed every three months: everything in the monthly TLC plan, plus one seasonal refresh of copy, photos, and a speed/security check.'],
   ['Static Site Bug Fix — Diagnostic', 'Flat diagnostic fee to investigate a static site issue, credited toward the repair cost if you approve the quote.'],

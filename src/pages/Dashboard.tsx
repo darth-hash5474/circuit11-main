@@ -212,6 +212,7 @@ function Unlock({ me, onDone }: { me: Me; onDone: () => void }) {
 function LinksPanel({ authLost }: { authLost: (r: Reply<unknown>) => boolean }) {
   const [links, setLinks] = useState<Link[]>([]);
   const [error, setError] = useState('');
+  const [editing, setEditing] = useState<number | null>(null);
 
   useEffect(() => {
     void (async () => {
@@ -235,6 +236,18 @@ function LinksPanel({ authLost }: { authLost: (r: Reply<unknown>) => boolean }) 
     } else setError(r.error);
   }
 
+  async function save(e: FormEvent<HTMLFormElement>, id: number) {
+    e.preventDefault();
+    const f = new FormData(e.currentTarget);
+    const r = await api<Link>('PUT', `/api/links/${id}`, { label: f.get('label'), url: f.get('url'), note: f.get('note') ?? '' });
+    if (authLost(r)) return;
+    if (r.ok && r.data) {
+      setLinks((all) => all.map((l) => (l.id === id ? r.data! : l)));
+      setEditing(null);
+      setError('');
+    } else setError(r.error);
+  }
+
   async function remove(link: Link) {
     if (!window.confirm(`Delete the link “${link.label}”?`)) return;
     const r = await api('DELETE', `/api/links/${link.id}`);
@@ -246,15 +259,32 @@ function LinksPanel({ authLost }: { authLost: (r: Reply<unknown>) => boolean }) 
   return (
     <div className="space-y-6">
       <ul className="grid gap-4 sm:grid-cols-2">
-        {links.map((l) => (
-          <li key={l.id} className="card flex items-start justify-between gap-4">
-            <div className="min-w-0">
-              <a href={l.url} target="_blank" rel="noopener noreferrer" className="text-link text-lg">{l.label}</a>
-              {l.note && <p className="mt-1 text-sm text-ink-600">{l.note}</p>}
-            </div>
-            <button type="button" className="text-sm text-red-800 underline" onClick={() => remove(l)} aria-label={`Delete ${l.label}`}>Delete</button>
-          </li>
-        ))}
+        {links.map((l) =>
+          editing === l.id ? (
+            <li key={l.id} className="card">
+              <form onSubmit={(e) => save(e, l.id)} className="space-y-2">
+                <input name="label" required maxLength={60} defaultValue={l.label} aria-label="Name" className="field-input" />
+                <input name="url" type="url" required maxLength={500} defaultValue={l.url} aria-label="Link" className="field-input" />
+                <input name="note" maxLength={200} defaultValue={l.note} placeholder="Note (optional)" aria-label="Note" className="field-input" />
+                <div className="flex gap-2">
+                  <button type="submit" className="btn-primary">Save</button>
+                  <button type="button" className="btn-secondary" onClick={() => setEditing(null)}>Cancel</button>
+                </div>
+              </form>
+            </li>
+          ) : (
+            <li key={l.id} className="card flex items-start justify-between gap-4">
+              <div className="min-w-0">
+                <a href={l.url} target="_blank" rel="noopener noreferrer" className="text-link text-lg">{l.label}</a>
+                {l.note && <p className="mt-1 text-sm text-ink-600">{l.note}</p>}
+              </div>
+              <div className="flex shrink-0 gap-4 text-sm">
+                <button type="button" className="text-link" onClick={() => setEditing(l.id)} aria-label={`Edit ${l.label}`}>Edit</button>
+                <button type="button" className="text-red-800 underline" onClick={() => remove(l)} aria-label={`Delete ${l.label}`}>Delete</button>
+              </div>
+            </li>
+          )
+        )}
       </ul>
       <form onSubmit={add} className="card grid gap-4 sm:grid-cols-3">
         <div>

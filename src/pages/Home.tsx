@@ -49,9 +49,9 @@ const PATHS = [
   {
     icon: '/assets/chat.svg',
     title: 'Answering the same questions all day?',
-    body: "CortexMods, our own AI assistant software, answers your customers' everyday questions on your website, day or night, and hands the tricky ones to you. Free to try, still in early access.",
+    body: "DeskFlyAI, our own AI assistant software, answers your customers' everyday questions on your website, day or night, and hands the tricky ones to you. Free to try, still in early access.",
     to: '/ai-assistant',
-    cta: 'Meet CortexMods',
+    cta: 'Meet DeskFlyAI',
   },
 ];
 
@@ -60,7 +60,7 @@ const PATHS = [
 const LEGS = [
   { code: '01', label: 'Websites', note: 'Get found on Google' },
   { code: '02', label: 'Web Apps', note: 'Logins, payments, bookings' },
-  { code: '03', label: 'Software', note: 'CortexMods AI assistant' },
+  { code: '03', label: 'Software', note: 'DeskFlyAI AI assistant' },
 ];
 
 function FlightPanel() {
@@ -161,7 +161,7 @@ export default function Home() {
                 <Link to="/services#multi-layer" className="text-brand-300 underline underline-offset-2 hover:text-white">See our web application work &rarr;</Link>
                 <br />
                 Tired of answering the same customer questions?{' '}
-                <Link to="/ai-assistant" className="text-brand-300 underline underline-offset-2 hover:text-white">Meet CortexMods, our AI assistant &rarr;</Link>
+                <Link to="/ai-assistant" className="text-brand-300 underline underline-offset-2 hover:text-white">Meet DeskFlyAI, our AI assistant &rarr;</Link>
               </p>
             </div>
 

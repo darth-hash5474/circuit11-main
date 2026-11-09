@@ -1,6 +1,6 @@
 # DevForge ICT - Wichita, KS Web Studio & Software
 
-The marketing site for DevForge ICT, a Wichita, KS web studio that builds custom websites and web apps and also makes its own software (CortexMods, an AI assistant for small-business websites). It's a **React app** (Vite + React Router + Tailwind CSS) that gets **prerendered to static HTML** at build time. Every page ships its real content and SEO tags, and React takes over in the browser. It's hosted on Fly.io behind a Node server (`server/`, built on Hono) that serves the pages, applies the redirects, stores contact form messages in Postgres (Neon), and runs the private operator dashboard at `/dashboard`.
+The marketing site for DevForge ICT, a Wichita, KS web studio that builds custom websites and web apps and also makes its own software (DeskFlyAI, an AI assistant for small-business websites). It's a **React app** (Vite + React Router + Tailwind CSS) that gets **prerendered to static HTML** at build time. Every page ships its real content and SEO tags, and React takes over in the browser. It's hosted on Fly.io behind a small dependency-free Node server (`server/server.ts`) that serves the pages, applies the redirects, and runs the contact form handler (`functions/api/contact.ts`), which sends the lead through Resend.
 
 ## Quick start
 
@@ -47,7 +47,7 @@ The Services page links to each demo through `/demo/<name>` (`/demo/plumbing`, `
 - **Email, nav links:** `src/site.ts`. The header, footer, and contact page all pick up changes.
 - **Business hours / service area:** `src/pages/Contact.tsx` (visible) and `openingHoursSpecification` in `src/seo.ts` (JSON-LD).
 - **Services & plans:** `src/pages/Services.tsx` (plan cards, comparison table, chooser cards) and the `OFFERS` list in `src/seo.ts`. Prices are intentionally not shown anywhere on the site or in the structured data.
-- **CortexMods (our AI assistant software):** `src/pages/AiAssistant.tsx`. Keep its "working today" and "still on the workbench" lists in line with what cortexmods.com really does. The meeting policy (Zoom only, in person only in Wichita when truly needed) lives in `src/components/HowWeMeet.tsx`.
+- **DeskFlyAI (our AI assistant software):** `src/pages/AiAssistant.tsx`. Keep its "working today" and "still on the workbench" lists in line with what deskflyai.com really does. The meeting policy (Zoom only, in person only in Wichita when truly needed) lives in `src/components/HowWeMeet.tsx`.
 - **FAQ:** edit `src/data/faqs.ts`. The page and the structured data both update.
 - **Page titles / descriptions / social previews:** `PAGES` in `src/seo.ts`.
 

@@ -36,21 +36,21 @@ export const FAQS: Faq[] = [
   {
     question: 'Do I own my website or web app after launch?',
     answer:
-      "Yes — whether you choose a Simple Static Site or a Full Custom Web Application, it's yours to own outright once it's live, with no recurring license fees. Web application builds also include two free code reviews after deployment, and we're happy to discuss ongoing support or updates anytime after launch. Our ready-made software, like CortexMods, works differently: it's a subscription you can start free and cancel anytime, not something you own.",
+      "Yes — whether you choose a Simple Static Site or a Full Custom Web Application, it's yours to own outright once it's live, with no recurring license fees. Web application builds also include two free code reviews after deployment, and we're happy to discuss ongoing support or updates anytime after launch. Our ready-made software, like DeskFlyAI, works differently: it's a subscription you can start free and cancel anytime, not something you own.",
   },
   {
-    question: 'What is CortexMods?',
+    question: 'What is DeskFlyAI?',
     answer:
-      "CortexMods is our own software: an AI chat assistant for small-business websites. You teach it your hours, services, prices, and policies, and it answers customers' everyday questions on your site, day or night. It always tells people it's an AI, and anything tricky (refunds, complaints, legal or medical questions) gets handed to you with a short summary. You can build one, test it, and put it on your website for free at cortexmods.com.",
+      "DeskFlyAI is our own software: an AI chat assistant for small-business websites. You teach it your hours, services, prices, and policies, and it answers customers' everyday questions on your site, day or night. It always tells people it's an AI, and anything tricky (refunds, complaints, legal or medical questions) gets handed to you with a short summary. You can build one, test it, and put it on your website for free at deskflyai.com.",
   },
   {
-    question: 'Is CortexMods finished?',
+    question: 'Is DeskFlyAI finished?',
     answer:
       "Not yet, and we'd rather say so plainly. It works today and real businesses can use it, but it's in early access and we're improving it every week. Right now it answers questions, collects messages and appointment requests, and hands conversations to you. It does not book into your calendar, send text messages, take payments, or connect to your email inbox yet. If one of those matters to you, tell us; real requests decide what we build next.",
   },
   {
-    question: 'Do I need a website built by you to use CortexMods?',
+    question: 'Do I need a website built by you to use DeskFlyAI?',
     answer:
-      "No. CortexMods works on most websites, including Wix, Squarespace, WordPress, and Shopify, by pasting one line of code, and it can run on its own hosted chat page if you don't have a site at all. If we're building your site, just ask and we'll add it as part of the build.",
+      "No. DeskFlyAI works on most websites, including Wix, Squarespace, WordPress, and Shopify, by pasting one line of code, and it can run on its own hosted chat page if you don't have a site at all. If we're building your site, just ask and we'll add it as part of the build.",
   },
 ];
