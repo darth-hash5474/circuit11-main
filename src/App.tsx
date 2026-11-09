@@ -1,5 +1,5 @@
 import { Route, Routes } from 'react-router';
-import { MinimalLayout, SiteLayout } from './components/Layouts';
+import { DashboardLayout, MinimalLayout, SiteLayout } from './components/Layouts';
 import PageHead from './components/PageHead';
 import ScrollManager from './components/ScrollManager';
 import Home from './pages/Home';
@@ -7,6 +7,7 @@ import Services from './pages/Services';
 import AiAssistant from './pages/AiAssistant';
 import Faq from './pages/Faq';
 import Contact from './pages/Contact';
+import Dashboard from './pages/Dashboard';
 import Success from './pages/Success';
 import NotFound from './pages/NotFound';
 
@@ -24,6 +25,9 @@ export default function App() {
           <Route path="/ai-assistant" element={<AiAssistant />} />
           <Route path="/faq" element={<Faq />} />
           <Route path="/contact" element={<Contact />} />
+        </Route>
+        <Route element={<DashboardLayout />}>
+          <Route path="/dashboard" element={<Dashboard />} />
         </Route>
         <Route element={<MinimalLayout />}>
           <Route path="/success" element={<Success />} />

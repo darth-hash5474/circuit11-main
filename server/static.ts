@@ -45,6 +45,8 @@ export async function resolveFile(root: string, urlPath: string): Promise<string
     return null;
   }
   if (decoded.includes('\0')) return null;
+  // Config files like _redirects are never served.
+  if (decoded.split('/').some((part) => part.startsWith('_'))) return null;
   const base = path.resolve(root);
   const target = path.resolve(base, '.' + path.posix.normalize('/' + decoded));
   if (target !== base && !target.startsWith(base + path.sep)) return null;
