@@ -129,12 +129,12 @@ export async function onRequestPost({ request, env }: PagesContext): Promise<Res
         subject: "Got it — thanks for reaching out to Prairie Web Studio",
         text:
           `Hi ${customerName},\n\n` +
-          `Thanks for reaching out about ${business} — I'll give you a call back at ${phone} within one business day to talk through your project.\n\n` +
+          `Thanks for reaching out about ${business} — I'll get back to you within one business day, usually by email, to set up a quick Zoom call about your project.\n\n` +
           `Here's what you sent, for your records:\n\n${message}\n\n` +
           `— Gavin, Prairie Web Studio`,
         html:
           `<p>Hi ${escapeHtml(customerName)},</p>` +
-          `<p>Thanks for reaching out about ${escapeHtml(business)} — I'll give you a call back at ${escapeHtml(phone)} within one business day to talk through your project.</p>` +
+          `<p>Thanks for reaching out about ${escapeHtml(business)} — I'll get back to you within one business day, usually by email, to set up a quick Zoom call about your project.</p>` +
           `<p><strong>Your message:</strong><br>${escapeHtml(message).replace(/\n/g, '<br>')}</p>` +
           `<p>— Gavin, Prairie Web Studio</p>`,
       }),

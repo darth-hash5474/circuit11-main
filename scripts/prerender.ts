@@ -15,6 +15,7 @@ const ssrDir = path.join(root, 'dist-ssr');
 const ROUTES: [url: string, file: string][] = [
   ['/', 'index.html'],
   ['/services', 'services/index.html'],
+  ['/ai-assistant', 'ai-assistant/index.html'],
   ['/faq', 'faq/index.html'],
   ['/contact', 'contact/index.html'],
   ['/success', 'success/index.html'],

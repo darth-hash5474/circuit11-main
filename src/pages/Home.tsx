@@ -1,4 +1,5 @@
 import { Link } from 'react-router';
+import HowWeMeet from '../components/HowWeMeet';
 
 const WHY_US = [
   {
@@ -8,7 +9,7 @@ const WHY_US = [
   },
   {
     title: 'Easy to Find on Google',
-    body: 'We set things up so your Great Bend neighbors find you first — with your name, hours, and location right where Google looks.',
+    body: 'We set things up so customers nearby find you first — with your name, hours, and location right where Google looks.',
     icon: (
       <>
         <circle cx="12" cy="12" r="10" />
@@ -24,10 +25,10 @@ const WHY_US = [
 ];
 
 const HIGHLIGHTS = [
-  ['Great Bend, KS', 'Local, Not Outsourced'],
-  ['You Own It', 'No Monthly Fees'],
-  ['Real Callback', 'No Call Centers'],
-  ['1 Business Day', 'We Call You Back'],
+  ['Wichita, KS', 'Kansas-Made, Not Outsourced'],
+  ['You Own It', 'Custom Builds, No License Fees'],
+  ['Zoom & Email', 'No Drive Required'],
+  ['1 Business Day', 'We Get Back to You'],
 ];
 
 const PATHS = [
@@ -45,6 +46,13 @@ const PATHS = [
     to: '/services#simple',
     cta: 'See Site Examples',
   },
+  {
+    icon: '/assets/chat.svg',
+    title: 'Answering the same questions all day?',
+    body: "CortexMods, our own AI assistant software, answers your customers' everyday questions on your website, day or night, and hands the tricky ones to you. Free to try, still in early access.",
+    to: '/ai-assistant',
+    cta: 'Meet CortexMods',
+  },
 ];
 
 export default function Home() {
@@ -57,14 +65,14 @@ export default function Home() {
             <div>
               <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-brand-300 bg-white px-4 py-1.5 text-sm font-medium text-brand-900">
                 <span className="h-2 w-2 rounded-full bg-brand-800" aria-hidden="true" />
-                Serving Great Bend &amp; Central Kansas
+                Wichita-made &middot; Serving all of Kansas
               </p>
               <h1 id="hero-heading" className="text-4xl font-extrabold leading-tight tracking-tight text-white sm:text-5xl lg:text-[3.25rem] lg:leading-[1.1]">
-                Websites &amp; web apps built for
+                Websites, web apps &amp; software built for
                 <span className="text-brand-300"> local businesses</span>
               </h1>
               <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink-200">
-                We're a Great Bend web shop that builds quick, good-looking websites and custom web applications for the folks down the street — honest prices, real conversations, and a site you'll be proud to share. No big-agency runaround.
+                We're a Wichita web studio and small software company. We build quick, good-looking websites and custom web apps that you own outright, and we make ready-made software that takes busywork off your plate. Honest prices, real conversations over Zoom, and no big-agency runaround.
               </p>
               <div className="mt-8 flex flex-wrap gap-4">
                 <Link to="/contact" className="btn-primary">Let's Talk About Your Project</Link>
@@ -90,8 +98,8 @@ export default function Home() {
         <div className="container-site">
           <div className="grid items-center gap-12 lg:grid-cols-2">
             <div>
-              <h2 id="why-heading" className="text-3xl font-bold tracking-tight sm:text-4xl">A neighbor who builds you a better website — or web app.</h2>
-              <p className="mt-4 text-lg text-ink-200">A lot of small-business sites are slow, clunky, and hard to find on Google — and a custom web app can be even harder to get built without big-agency prices. We fix both, whether you need a simple site or a full custom application, at quality worth paying for and priced for Main Street.</p>
+              <h2 id="why-heading" className="text-3xl font-bold tracking-tight sm:text-4xl">A neighbor who builds the tools your business runs on.</h2>
+              <p className="mt-4 text-lg text-ink-200">A lot of small-business sites are slow, clunky, and hard to find on Google — and a custom web app can be even harder to get built without big-agency prices. We do two things about it. We build custom sites and web apps that are yours to keep, and we make our own subscription software for the jobs every small business shares, like answering customer questions. Quality worth paying for, priced for Main Street.</p>
 
               <ul className="mt-8 space-y-5">
                 {WHY_US.map(({ title, body, icon }) => (
@@ -110,6 +118,9 @@ export default function Home() {
               <p className="mt-8 text-sm text-ink-200">
                 Need something more than a site — logins, dashboards, custom tools?{' '}
                 <Link to="/services#multi-layer" className="text-brand-300 underline underline-offset-2 hover:text-white">See our web application work &rarr;</Link>
+                <br />
+                Tired of answering the same customer questions?{' '}
+                <Link to="/ai-assistant" className="text-brand-300 underline underline-offset-2 hover:text-white">Meet CortexMods, our AI assistant &rarr;</Link>
               </p>
             </div>
 
@@ -130,9 +141,9 @@ export default function Home() {
         <div className="container-site">
           <div className="mx-auto max-w-2xl text-center">
             <h2 id="paths-heading" className="text-3xl font-bold tracking-tight text-ink-950 sm:text-4xl">What does your business need?</h2>
-            <p className="mt-4 text-lg text-ink-700">Not sure which one fits? Here's the plain-English version of both.</p>
+            <p className="mt-4 text-lg text-ink-700">Not sure which one fits? Here's the plain-English version.</p>
           </div>
-          <div className="mx-auto mt-12 grid max-w-3xl gap-6 sm:grid-cols-2">
+          <div className="mx-auto mt-12 grid max-w-6xl gap-6 md:grid-cols-2 lg:grid-cols-3">
             {PATHS.map(({ icon, title, body, to, cta }) => (
               <div key={to} className="card flex flex-col items-start gap-4">
                 <img src={icon} alt="" width="24" height="24" />
@@ -142,10 +153,19 @@ export default function Home() {
                 </div>
                 <div className="flex flex-wrap gap-3">
                   <Link to={to} className="btn-primary">{cta} &rarr;</Link>
-                  <Link to="/contact" className="btn-secondary">Get a Free Quote</Link>
+                  <Link to="/contact" className="btn-secondary">{to === '/ai-assistant' ? 'Ask a Question' : 'Get a Free Quote'}</Link>
                 </div>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* How meetings work: Zoom and email, rarely in person, never out of town */}
+      <section className="section-pad pt-0 defer-paint" aria-labelledby="how-we-meet-heading">
+        <div className="container-site">
+          <div className="mx-auto max-w-3xl">
+            <HowWeMeet />
           </div>
         </div>
       </section>

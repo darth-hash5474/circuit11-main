@@ -4,6 +4,7 @@ import PageHead from './components/PageHead';
 import ScrollManager from './components/ScrollManager';
 import Home from './pages/Home';
 import Services from './pages/Services';
+import AiAssistant from './pages/AiAssistant';
 import Faq from './pages/Faq';
 import Contact from './pages/Contact';
 import Success from './pages/Success';
@@ -20,6 +21,7 @@ export default function App() {
         <Route element={<SiteLayout />}>
           <Route path="/" element={<Home />} />
           <Route path="/services" element={<Services />} />
+          <Route path="/ai-assistant" element={<AiAssistant />} />
           <Route path="/faq" element={<Faq />} />
           <Route path="/contact" element={<Contact />} />
         </Route>

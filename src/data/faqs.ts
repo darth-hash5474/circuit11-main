@@ -14,9 +14,14 @@ export const FAQS: Faq[] = [
       "Most small businesses just need to be found online and share information — that's exactly what a Simple Static Site is built for: fast, multi-page, and easy to update. If you need user accounts, secure authentication, or custom backend logic, a Full Custom Web Application is the better fit. Tell us what you need your site to do and we'll recommend the right build.",
   },
   {
-    question: 'Do you only work with businesses in Great Bend?',
+    question: 'Do you only work with businesses in Wichita?',
     answer:
-      'We specialize in Great Bend and Central Kansas, but we build static sites and custom web applications remotely for clients across Kansas and beyond. Every static site includes local SEO setup tailored to your service area.',
+      "No. We're based in Wichita, but because we work over Zoom and email, we build sites, web apps, and software for businesses all across Kansas and beyond. Every site we build includes local SEO set up for your own town and service area.",
+  },
+  {
+    question: 'Do we meet in person, or over Zoom?',
+    answer:
+      "Almost always over Zoom and email. It saves you a drive, keeps our overhead (and your price) down, and puts every decision in writing. If something truly can't be handled on a screen, we can sometimes arrange an in-person meeting in Wichita, but that's the rare exception. If your business is outside Wichita, every meeting happens over Zoom with no exceptions; we don't travel for meetings.",
   },
   {
     question: 'What SEO is included with every website?',
@@ -31,6 +36,21 @@ export const FAQS: Faq[] = [
   {
     question: 'Do I own my website or web app after launch?',
     answer:
-      "Yes — whether you choose a Simple Static Site or a Full Custom Web Application, it's yours to own outright once it's live, with no recurring license fees. Web application builds also include two free code reviews after deployment, and we're happy to discuss ongoing support or updates anytime after launch.",
+      "Yes — whether you choose a Simple Static Site or a Full Custom Web Application, it's yours to own outright once it's live, with no recurring license fees. Web application builds also include two free code reviews after deployment, and we're happy to discuss ongoing support or updates anytime after launch. Our ready-made software, like CortexMods, works differently: it's a subscription you can start free and cancel anytime, not something you own.",
+  },
+  {
+    question: 'What is CortexMods?',
+    answer:
+      "CortexMods is our own software: an AI chat assistant for small-business websites. You teach it your hours, services, prices, and policies, and it answers customers' everyday questions on your site, day or night. It always tells people it's an AI, and anything tricky (refunds, complaints, legal or medical questions) gets handed to you with a short summary. You can build one, test it, and put it on your website for free at cortexmods.com.",
+  },
+  {
+    question: 'Is CortexMods finished?',
+    answer:
+      "Not yet, and we'd rather say so plainly. It works today and real businesses can use it, but it's in early access and we're improving it every week. Right now it answers questions, collects messages and appointment requests, and hands conversations to you. It does not book into your calendar, send text messages, take payments, or connect to your email inbox yet. If one of those matters to you, tell us; real requests decide what we build next.",
+  },
+  {
+    question: 'Do I need a website built by you to use CortexMods?',
+    answer:
+      "No. CortexMods works on most websites, including Wix, Squarespace, WordPress, and Shopify, by pasting one line of code, and it can run on its own hosted chat page if you don't have a site at all. If we're building your site, just ask and we'll add it as part of the build.",
   },
 ];

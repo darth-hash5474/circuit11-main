@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
-import { EMAIL, PHONE_DISPLAY, PHONE_HREF } from '../site';
+import { EMAIL } from '../site';
+import HowWeMeet from '../components/HowWeMeet';
 
 const SUBMIT_LABEL = "Let's Get To Work";
 
@@ -84,16 +85,10 @@ export default function Contact() {
       <div className="container-site">
         <div className="grid gap-12 lg:grid-cols-2">
           <div>
-            <h1 id="contact-heading" className="text-3xl font-bold tracking-tight text-ink-950 sm:text-4xl">Let's build your site or app</h1>
-            <p className="mt-4 text-lg text-ink-600">Ready to get online, launch a custom web application, or upgrade what you've got? Reach out — we respond within one business day.</p>
+            <h1 id="contact-heading" className="text-3xl font-bold tracking-tight text-ink-950 sm:text-4xl">Let's talk about your business</h1>
+            <p className="mt-4 text-lg text-ink-600">Need a website, a custom web app, or a hand with CortexMods? Reach out and we'll get back to you within one business day, usually by email, to set up a quick Zoom call.</p>
 
             <address className="mt-8 space-y-4 not-italic">
-              <InfoItem
-                title="Phone"
-                icon={<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.4 2 2 0 0 1 3.6 1.22h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.78a16 16 0 0 0 6 6l.92-.92a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 21.73 16z" />}
-              >
-                <a href={PHONE_HREF} className="text-link">{PHONE_DISPLAY}</a>
-              </InfoItem>
               <InfoItem
                 title="Service Area"
                 icon={
@@ -103,7 +98,7 @@ export default function Contact() {
                   </>
                 }
               >
-                <p className="text-ink-600">Great Bend &amp; Central Kansas — Fully digital agency | Consultations by appointment</p>
+                <p className="text-ink-600">Based in Wichita, serving businesses across Kansas. Meetings over Zoom.</p>
               </InfoItem>
               <InfoItem
                 title="Business Hours"
@@ -121,6 +116,10 @@ export default function Contact() {
                 </dl>
               </InfoItem>
             </address>
+
+            <div className="mt-10">
+              <HowWeMeet headingId="contact-meet-heading" />
+            </div>
           </div>
 
           <div className="space-y-6">
@@ -135,7 +134,7 @@ export default function Contact() {
 
             <div ref={successRef} className="card border-brand-300 bg-brand-50 text-center" role="status" aria-live="polite" hidden={status !== 'success'}>
               <p className="text-lg font-semibold text-ink-900">Got it — thank you!</p>
-              <p className="mt-2 text-lg text-ink-600">I'll give you a call back within one business day to talk through your project.</p>
+              <p className="mt-2 text-lg text-ink-600">I'll get back to you within one business day, usually by email, to set up a Zoom call about your project.</p>
             </div>
 
             <form name="contact" className="card space-y-6" onSubmit={handleSubmit} hidden={status === 'success'}>
@@ -147,7 +146,7 @@ export default function Contact() {
               <header className="space-y-1">
                 <h2 id="contact-form-title" className="text-lg font-semibold text-ink-900">Tell me about your project</h2>
                 <p id="contact-form-description" className="text-lg text-ink-600">
-                  Leave your details and I'll give you a call back. Fields marked with an asterisk (<span aria-hidden="true">*</span>) are required.
+                  Leave your details and I'll get back to you by email or phone to set up a Zoom call. Fields marked with an asterisk (<span aria-hidden="true">*</span>) are required.
                 </p>
               </header>
 
@@ -188,7 +187,7 @@ export default function Contact() {
                   <label htmlFor="contact-address" className="block text-sm font-medium text-ink-700">
                     Business location<Required />
                   </label>
-                  <input type="text" id="contact-address" name="address" required maxLength={200} autoComplete="street-address" aria-required="true" className="field-input" placeholder="City, or full address if you'd like a site visit" />
+                  <input type="text" id="contact-address" name="address" required maxLength={200} autoComplete="street-address" aria-required="true" className="field-input" placeholder="City and state, e.g. Wichita, KS" />
                 </div>
 
                 <div>
@@ -206,7 +205,7 @@ export default function Contact() {
                     autoComplete="off"
                     spellCheck="true"
                     className="field-input min-h-[8rem] resize-y"
-                    placeholder="Tell me a little about your business and what you need — a website, a web app, or both — I'll give you a call back."
+                    placeholder="Tell me a little about your business and what you need — a website, a web app, help with CortexMods, or not sure yet."
                   />
                 </div>
 

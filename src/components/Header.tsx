@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { Link, useLocation } from 'react-router';
 import Logo from './Logo';
-import { NAV_LINKS, PHONE_DISPLAY, PHONE_HREF } from '../site';
+import { NAV_LINKS } from '../site';
 
-const CALL_LABEL = `Call Prairie Web Studio at ${PHONE_DISPLAY}`;
+// Contact gets the button instead of a plain link, so leave it out of the list.
+const HEADER_LINKS = NAV_LINKS.filter(({ to }) => to !== '/contact');
 
 export default function Header() {
   const [open, setOpen] = useState(false);
@@ -31,24 +32,16 @@ export default function Header() {
         <Logo priority />
 
         <nav className="hidden items-center gap-8 md:flex" aria-label="Primary">
-          {NAV_LINKS.map(({ to, label }) => (
+          {HEADER_LINKS.map(({ to, label }) => (
             <Link key={to} to={to} className="nav-link inline-flex">
               {label}
             </Link>
           ))}
-          <a href={PHONE_HREF} className="btn-primary gap-2" aria-label={CALL_LABEL}>
-            <img src="/assets/call.svg" alt="" width="16" height="16" />
-            Call {PHONE_DISPLAY}
-          </a>
+          <Link to="/contact" className="btn-primary">Contact</Link>
         </nav>
 
         <div className="flex items-center gap-2 md:hidden">
-          <a href={PHONE_HREF} className="btn-primary gap-1.5 px-3 py-2 text-xs" aria-label={CALL_LABEL}>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.4 2 2 0 0 1 3.6 1.22h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.78a16 16 0 0 0 6 6l.92-.92a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 21.73 16z" />
-            </svg>
-            {PHONE_DISPLAY}
-          </a>
+          <Link to="/contact" className="btn-primary px-4 py-2 text-xs">Contact</Link>
           <button
             ref={toggleRef}
             type="button"
@@ -76,7 +69,7 @@ export default function Header() {
         onKeyDown={handleNavKeyDown}
       >
         <ul className="flex flex-col gap-1">
-          {NAV_LINKS.map(({ to, label }) => (
+          {HEADER_LINKS.map(({ to, label }) => (
             <li key={to}>
               <Link to={to} className="nav-link flex rounded-lg px-3 py-2 hover:bg-brand-50">
                 {label}
@@ -84,9 +77,7 @@ export default function Header() {
             </li>
           ))}
           <li className="pt-2">
-            <a href={PHONE_HREF} className="btn-primary w-full gap-2" aria-label={CALL_LABEL}>
-              Call {PHONE_DISPLAY}
-            </a>
+            <Link to="/contact" className="btn-primary w-full">Contact</Link>
           </li>
         </ul>
       </nav>
