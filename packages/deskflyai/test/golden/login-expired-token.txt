@@ -1,0 +1,6 @@
+$ deskflyai login --url http://fake --token-stdin
+exit: 3
+--- stdout ---
+--- stderr ---
+error: This token has expired. Create a new one.
+Create a new token in the operator console, then run `deskflyai login`.

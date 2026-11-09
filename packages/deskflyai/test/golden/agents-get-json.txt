@@ -1,0 +1,32 @@
+$ deskflyai agents get ag_0001 --json
+exit: 0
+--- stdout ---
+{
+  "id": "ag_0001",
+  "name": "Alpha",
+  "build": {
+    "name": "Alpha",
+    "base": "scheduler",
+    "personality": "professional",
+    "skills": [
+      "handoff"
+    ],
+    "knowledge": [
+      {
+        "type": "faq",
+        "label": "Hours",
+        "text": "9-6"
+      }
+    ],
+    "integrations": [],
+    "guardrails": [
+      "locked_rule"
+    ]
+  },
+  "active": false,
+  "workspace_id": 1,
+  "billing_status": "inactive",
+  "created_at": 1700000060,
+  "updated_at": 1700000180
+}
+--- stderr ---

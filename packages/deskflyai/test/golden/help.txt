@@ -1,0 +1,37 @@
+$ deskflyai --help
+exit: 0
+--- stdout ---
+deskflyai 0.1.0: command line for the DeskFlyAI API
+
+Usage:
+  deskflyai login [--url URL] [--token-stdin | --token TOKEN]
+  deskflyai logout
+  deskflyai whoami
+  deskflyai agents list
+  deskflyai agents get <id>
+  deskflyai agents apply -f <file|-> [--dry-run [--detailed-exitcode]]
+  deskflyai agents delete <id> --yes
+
+Options:
+  --json          Print machine-readable JSON (errors go to stderr as JSON)
+  --url URL       Server to use (default https://deskflyai.com; or set DESKFLYAI_URL)
+  -f, --file F    agents.json to apply ("-" reads standard input)
+  --dry-run       Show what apply would change and write nothing
+  --detailed-exitcode
+                  With --dry-run: exit 10 if there are changes to make
+  -y, --yes       Confirm a delete
+  -h, --help      Show this help
+  --version       Show the version
+
+Environment:
+  DESKFLYAI_TOKEN    API token (overrides the saved login)
+  DESKFLYAI_URL      Server URL (overrides the saved login)
+
+The saved login is ~/.config/deskflyai/config.json (mode 0600).
+Prefer `login --token-stdin` or DESKFLYAI_TOKEN: a --token on the command line lands in your shell history.
+
+Exit codes:
+  0 ok   1 error   2 usage   3 not logged in / bad token   4 token lacks the scope
+  5 not found   6 rejected (invalid request or plan)   7 network, rate limit or server error
+  10 changes pending (--dry-run --detailed-exitcode)
+--- stderr ---

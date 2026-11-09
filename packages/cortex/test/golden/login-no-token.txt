@@ -1,6 +1,0 @@
-$ cortex login --url http://fake
-exit: 2
---- stdout ---
---- stderr ---
-error: No token given. Use --token-stdin, set CORTEX_TOKEN, or pass --token.
-Run `cortex --help` for usage.

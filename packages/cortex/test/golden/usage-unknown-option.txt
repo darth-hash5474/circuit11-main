@@ -1,6 +1,0 @@
-$ cortex agents list --bogus
-exit: 2
---- stdout ---
---- stderr ---
-error: Unknown option: --bogus
-Run `cortex --help` for usage.

@@ -1,0 +1,17 @@
+$ deskflyai whoami --json
+exit: 0
+--- stdout ---
+{
+  "id": "aaaa1111",
+  "name": "ci",
+  "scopes": [
+    "agents:read",
+    "agents:write",
+    "runs:execute"
+  ],
+  "expires_at": 1800000000,
+  "operator_access": false,
+  "billing_exempt": false,
+  "url": "http://fake"
+}
+--- stderr ---

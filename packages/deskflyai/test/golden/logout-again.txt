@@ -1,0 +1,5 @@
+$ deskflyai logout
+exit: 0
+--- stdout ---
+Not logged in.
+--- stderr ---

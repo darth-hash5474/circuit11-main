@@ -1,5 +1,0 @@
-$ cortex agents list
-exit: 7
---- stdout ---
---- stderr ---
-error: Could not reach http://127.0.0.1:1.

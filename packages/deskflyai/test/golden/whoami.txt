@@ -1,0 +1,10 @@
+$ deskflyai whoami
+exit: 0
+--- stdout ---
+Token:     ci (aaaa1111)
+Scopes:    agents:read, agents:write, runs:execute
+Expires:   2027-01-15 08:00 UTC
+Operator:  own workspace only
+Billing:   charged normally
+Server:    http://fake
+--- stderr ---

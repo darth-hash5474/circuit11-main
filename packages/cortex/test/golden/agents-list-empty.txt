@@ -1,5 +1,0 @@
-$ cortex agents list
-exit: 0
---- stdout ---
-No agents.
---- stderr ---

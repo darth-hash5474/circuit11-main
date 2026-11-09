@@ -1,0 +1,7 @@
+$ deskflyai agents apply -f <WORK>/agents.json --dry-run --detailed-exitcode
+exit: 0
+--- stdout ---
+  = unchanged Alpha
+  = unchanged Beta
+Plan: 2 unchanged. Nothing was changed.
+--- stderr ---

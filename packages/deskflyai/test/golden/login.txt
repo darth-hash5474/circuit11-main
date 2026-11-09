@@ -1,0 +1,12 @@
+$ deskflyai login --url http://fake --token-stdin
+exit: 0
+--- stdout ---
+Logged in.
+Token:     ci (aaaa1111)
+Scopes:    agents:read, agents:write, runs:execute
+Expires:   2027-01-15 08:00 UTC
+Operator:  own workspace only
+Billing:   charged normally
+Server:    http://fake
+Saved to <CONFIG_HOME>/deskflyai/config.json (mode 0600).
+--- stderr ---

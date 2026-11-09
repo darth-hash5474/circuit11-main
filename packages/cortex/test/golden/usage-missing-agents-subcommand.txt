@@ -1,6 +1,0 @@
-$ cortex agents
-exit: 2
---- stdout ---
---- stderr ---
-error: Missing command. Try: agents list|get|apply|delete
-Run `cortex --help` for usage.

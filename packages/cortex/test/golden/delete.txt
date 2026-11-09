@@ -1,5 +1,0 @@
-$ cortex agents delete ag_0002 --yes
-exit: 0
---- stdout ---
-Deleted ag_0002.
---- stderr ---

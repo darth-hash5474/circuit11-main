@@ -1,0 +1,6 @@
+$ deskflyai agents delete ag_0002
+exit: 2
+--- stdout ---
+--- stderr ---
+error: Deleting is permanent. Pass --yes to confirm.
+Run `deskflyai --help` for usage.

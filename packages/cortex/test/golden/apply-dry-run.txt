@@ -1,7 +1,0 @@
-$ cortex agents apply -f <WORK>/agents.json --dry-run
-exit: 0
---- stdout ---
-  + create    Alpha
-  + create    Beta
-Plan: 2 to create. Nothing was changed.
---- stderr ---

@@ -1,7 +1,0 @@
-$ cortex agents apply -f <WORK>/changed.json
-exit: 0
---- stdout ---
-  ~ update    Alpha (personality)
-  = unchanged Beta
-Applied: 1 to update, 1 unchanged.
---- stderr ---

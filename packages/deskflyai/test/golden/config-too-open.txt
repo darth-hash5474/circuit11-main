@@ -1,0 +1,5 @@
+$ deskflyai whoami
+exit: 1
+--- stdout ---
+--- stderr ---
+error: <CONFIG_HOME>/deskflyai/config.json is readable by other users (mode 644) but holds an API token. Run: chmod 600 <CONFIG_HOME>/deskflyai/config.json

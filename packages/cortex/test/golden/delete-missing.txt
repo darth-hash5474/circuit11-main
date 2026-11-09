@@ -1,5 +1,0 @@
-$ cortex agents delete ag_0002 --yes
-exit: 5
---- stdout ---
---- stderr ---
-error: No agent with that id is visible to this token.

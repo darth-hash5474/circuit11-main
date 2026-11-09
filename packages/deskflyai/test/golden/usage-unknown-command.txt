@@ -1,0 +1,6 @@
+$ deskflyai frobnicate
+exit: 2
+--- stdout ---
+--- stderr ---
+error: Unknown command: frobnicate
+Run `deskflyai --help` for usage.

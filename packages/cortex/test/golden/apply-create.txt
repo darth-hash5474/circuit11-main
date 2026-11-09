@@ -1,7 +1,0 @@
-$ cortex agents apply -f <WORK>/agents.json
-exit: 0
---- stdout ---
-  + create    Alpha
-  + create    Beta
-Applied: 2 to create.
---- stderr ---

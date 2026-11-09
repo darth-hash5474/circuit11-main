@@ -1,0 +1,6 @@
+$ deskflyai whoami
+exit: 3
+--- stdout ---
+--- stderr ---
+error: Not logged in.
+Run `deskflyai login`, or set DESKFLYAI_TOKEN. Create a token in the operator console first.

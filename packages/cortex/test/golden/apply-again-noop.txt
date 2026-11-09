@@ -1,7 +1,0 @@
-$ cortex agents apply -f <WORK>/agents.json
-exit: 0
---- stdout ---
-  = unchanged Alpha
-  = unchanged Beta
-Applied: 2 unchanged.
---- stderr ---

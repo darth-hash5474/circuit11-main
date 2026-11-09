@@ -1,5 +1,0 @@
-$ cortex logout
-exit: 0
---- stdout ---
-Logged out. The saved token was removed.
---- stderr ---

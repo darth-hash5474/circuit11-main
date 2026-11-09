@@ -1,6 +1,0 @@
-$ cortex login --url http://fake --token-stdin
-exit: 3
---- stdout ---
---- stderr ---
-error: This token isn't valid.
-Create a new token in the operator console, then run `cortex login`.

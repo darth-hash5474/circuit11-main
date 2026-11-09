@@ -1,0 +1,6 @@
+$ deskflyai agents list --bogus
+exit: 2
+--- stdout ---
+--- stderr ---
+error: Unknown option: --bogus
+Run `deskflyai --help` for usage.

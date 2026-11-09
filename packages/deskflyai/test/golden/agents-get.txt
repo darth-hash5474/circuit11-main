@@ -1,0 +1,30 @@
+$ deskflyai agents get ag_0001
+exit: 0
+--- stdout ---
+ID:         ag_0001
+Name:       Alpha
+Workspace:  1
+State:      draft (billing: inactive)
+Created:    2023-11-14 22:14 UTC
+Updated:    2023-11-14 22:16 UTC
+Build:
+  {
+    "name": "Alpha",
+    "base": "scheduler",
+    "personality": "professional",
+    "skills": [
+      "handoff"
+    ],
+    "knowledge": [
+      {
+        "type": "faq",
+        "label": "Hours",
+        "text": "9-6"
+      }
+    ],
+    "integrations": [],
+    "guardrails": [
+      "locked_rule"
+    ]
+  }
+--- stderr ---
