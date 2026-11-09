@@ -16,5 +16,6 @@
     "noUncheckedIndexedAccess": true,
     "types": ["node"]
   },
-  "include": ["server"]
+  "include": ["server"],
+  "exclude": ["server/server.ts"]
 }
