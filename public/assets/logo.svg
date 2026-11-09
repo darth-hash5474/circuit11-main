@@ -1,24 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" role="img" aria-hidden="true">
   <defs>
-    <linearGradient id="logo-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#678c3e"/>
-      <stop offset="100%" stop-color="#3f5a2a"/>
+    <linearGradient id="logo-wing" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#3482f6"/>
+      <stop offset="100%" stop-color="#bcdaff"/>
     </linearGradient>
   </defs>
-  <rect width="48" height="48" rx="12" fill="url(#logo-grad)"/>
-  <g stroke="#f7faf0" stroke-width="2" stroke-linecap="round">
-    <!-- stem -->
-    <path d="M24 40 V20" fill="none"/>
-    <!-- leaf blades -->
-    <path d="M24 32 q-7 -1 -9.5 -6.5" fill="none"/>
-    <path d="M24 32 q7 -1 9.5 -6.5" fill="none"/>
+  <rect width="48" height="48" rx="11" fill="#0b1220"/>
+  <!-- blueprint grid -->
+  <g stroke="#8ec3ff" stroke-opacity="0.14" stroke-width="1">
+    <path d="M16 0V48M32 0V48M0 16H48M0 32H48"/>
   </g>
-  <!-- wheat grains -->
-  <g fill="#f7faf0">
-    <g transform="translate(24 20)"><ellipse cx="0" cy="-5.2" rx="2.1" ry="4.4"/></g>
-    <g transform="translate(24 24.5) rotate(-30)"><ellipse cx="0" cy="-5.2" rx="2.1" ry="4.4"/></g>
-    <g transform="translate(24 24.5) rotate(30)"><ellipse cx="0" cy="-5.2" rx="2.1" ry="4.4"/></g>
-    <g transform="translate(24 29) rotate(-34)"><ellipse cx="0" cy="-5.2" rx="2.1" ry="4.4"/></g>
-    <g transform="translate(24 29) rotate(34)"><ellipse cx="0" cy="-5.2" rx="2.1" ry="4.4"/></g>
-  </g>
+  <!-- delta-wing jet climbing out -->
+  <path d="M9 27 L39 9 L29 39 L22.5 28.5 Z" fill="url(#logo-wing)"/>
+  <path d="M39 9 L22.5 28.5" stroke="#0b1220" stroke-width="1.6" stroke-linecap="round"/>
+  <!-- runway-light trail -->
+  <path d="M6.5 41.5 L15 33" stroke="#fbbf24" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="2.4 3.2"/>
 </svg>

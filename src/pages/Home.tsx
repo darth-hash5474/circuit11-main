@@ -55,17 +55,56 @@ const PATHS = [
   },
 ];
 
+// The hero's right-hand panel: a dashed flight path climbing past the three
+// things the studio does. Purely decorative apart from the labels.
+const LEGS = [
+  { code: '01', label: 'Websites', note: 'Get found on Google' },
+  { code: '02', label: 'Web Apps', note: 'Logins, payments, bookings' },
+  { code: '03', label: 'Software', note: 'CortexMods AI assistant' },
+];
+
+function FlightPanel() {
+  return (
+    <div className="relative hidden rounded-2xl border border-brand-900 bg-ink-950/70 p-6 shadow-glow lg:block">
+      <div className="flex items-center justify-between">
+        <span className="mono-label text-brand-300">Flight plan</span>
+        <span className="mono-label text-ink-400">KICT &rarr; your business</span>
+      </div>
+      <svg viewBox="0 0 400 190" className="mt-4 w-full" aria-hidden="true">
+        <path d="M10 175 C 120 170, 190 120, 250 80 S 360 20, 392 14" fill="none" stroke="#3482f6" strokeWidth="2" className="flight-path" />
+        <g fill="#0b1220" stroke="#8ec3ff" strokeWidth="2">
+          <circle cx="70" cy="166" r="6" />
+          <circle cx="200" cy="112" r="6" />
+          <circle cx="318" cy="46" r="6" />
+        </g>
+        <g transform="translate(372 18) rotate(-24)">
+          <path d="M-14 6 L16 0 L-14 -6 L-8 0 Z" fill="#bcdaff" />
+        </g>
+      </svg>
+      <ol className="mt-4 grid grid-cols-3 gap-3">
+        {LEGS.map(({ code, label, note }) => (
+          <li key={code} className="rounded-lg border border-ink-800 bg-ink-900/70 p-3">
+            <span className="mono-label text-signal-400">{code}</span>
+            <p className="mt-1 font-semibold text-white">{label}</p>
+            <p className="mt-0.5 text-xs text-ink-300">{note}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+}
+
 export default function Home() {
   return (
     <>
       {/* Hero */}
-      <section className="hero-country relative overflow-hidden bg-ink-900" aria-labelledby="hero-heading">
+      <section className="hero-air relative overflow-hidden" aria-labelledby="hero-heading">
         <div className="section-pad relative">
           <div className="container-site grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
             <div>
-              <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-brand-300 bg-white px-4 py-1.5 text-sm font-medium text-brand-900">
-                <span className="h-2 w-2 rounded-full bg-brand-800" aria-hidden="true" />
-                Wichita-made &middot; Serving all of Kansas
+              <p className="mono-label mb-5 inline-flex items-center gap-2 rounded-md border border-brand-800 bg-brand-950/70 px-3 py-1.5 text-brand-300">
+                <span className="h-2 w-2 animate-pulse rounded-full bg-signal-400" aria-hidden="true" />
+                ICT &middot; Wichita, KS &middot; Serving all of Kansas
               </p>
               <h1 id="hero-heading" className="text-4xl font-extrabold leading-tight tracking-tight text-white sm:text-5xl lg:text-[3.25rem] lg:leading-[1.1]">
                 Websites, web apps &amp; software built for
@@ -76,25 +115,27 @@ export default function Home() {
               </p>
               <div className="mt-8 flex flex-wrap gap-4">
                 <Link to="/contact" className="btn-primary">Let's Talk About Your Project</Link>
-                <Link to="/services" className="btn-secondary">See Services</Link>
+                <Link to="/services" className="inline-flex min-h-[2.75rem] items-center justify-center rounded-lg border border-ink-600 px-7 py-3 text-sm font-semibold text-white transition-colors hover:border-brand-300 hover:text-brand-200">See Services</Link>
               </div>
-              <dl className="mt-10 grid grid-cols-2 gap-4 border-t border-ink-200/80 pt-8 sm:gap-6">
+              <dl className="mt-10 grid grid-cols-2 gap-4 border-t border-ink-700 pt-8 sm:gap-6">
                 <div>
-                  <dt className="text-sm font-medium text-ink-200">Loads Fast</dt>
+                  <dt className="mono-label text-ink-300">Loads Fast</dt>
                   <dd className="text-2xl font-bold text-brand-300">Every Time</dd>
                 </div>
                 <div>
-                  <dt className="text-sm font-medium text-ink-200">Launch In</dt>
+                  <dt className="mono-label text-ink-300">Launch In</dt>
                   <dd className="text-2xl font-bold text-white">7 Days+</dd>
                 </div>
               </dl>
             </div>
+
+            <FlightPanel />
           </div>
         </div>
       </section>
 
       {/* Why Us */}
-      <section id="why-us" className="section-pad defer-paint bg-brand-900 text-white" aria-labelledby="why-heading">
+      <section id="why-us" className="section-pad defer-paint bg-brand-950 text-white" aria-labelledby="why-heading">
         <div className="container-site">
           <div className="grid items-center gap-12 lg:grid-cols-2">
             <div>
@@ -104,7 +145,7 @@ export default function Home() {
               <ul className="mt-8 space-y-5">
                 {WHY_US.map(({ title, body, icon }) => (
                   <li key={title} className="flex gap-4">
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-700/40 text-brand-300" aria-hidden="true">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-brand-800 bg-ink-950/60 text-brand-300" aria-hidden="true">
                       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">{icon}</svg>
                     </span>
                     <div>
@@ -126,7 +167,7 @@ export default function Home() {
 
             <dl className="grid grid-cols-2 gap-4">
               {HIGHLIGHTS.map(([term, detail]) => (
-                <div key={term} className="rounded-2xl border border-brand-700 bg-brand-800 p-6 text-center">
+                <div key={term} className="rounded-xl border border-brand-800 bg-ink-950/60 p-6 text-center">
                   <dt className="text-2xl font-extrabold text-brand-300">{term}</dt>
                   <dd className="mt-1 text-sm font-medium text-ink-200">{detail}</dd>
                 </div>

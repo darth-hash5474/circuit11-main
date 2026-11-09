@@ -4,7 +4,7 @@ import Footer from './Footer';
 import Logo from './Logo';
 import SkipLink from './SkipLink';
 
-// Full chrome: sticky nav header and the field-band footer.
+// Full chrome: sticky nav header and the navy footer.
 export function SiteLayout() {
   return (
     <>
@@ -38,7 +38,7 @@ export function MinimalLayout() {
 
         <footer className="border-t border-ink-100 bg-white py-6">
           <p className="text-center text-sm text-ink-500">
-            &copy; <span suppressHydrationWarning>{new Date().getFullYear()}</span> Prairie Web Studio. All rights reserved.
+            &copy; <span suppressHydrationWarning>{new Date().getFullYear()}</span> DevForge ICT. All rights reserved.
           </p>
         </footer>
       </div>

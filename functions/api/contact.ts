@@ -1,5 +1,5 @@
 /**
- * Direct contact-form handler for prairiewebstudio.com.
+ * Direct contact-form handler for devforgeict.com.
  *
  * Replaces the old relay to the shared prairie-dispatch-db worker
  * (functions/api/v1/dispatch.js, now removed) — that worker was built for
@@ -7,10 +7,10 @@
  * contact form. This calls Resend directly, the same pattern specterui.dev
  * already uses (specter-ui/nodejs-backend/src/routes/contact.ts).
  *
- * Required Pages secrets/vars (Settings → Environment variables):
+ * Required secrets/vars (Fly: `fly secrets set`; see fly.toml):
  *   RESEND_API_KEY   secret — from resend.com/api-keys
  *   RESEND_FROM      var    — sender address on a domain verified with Resend
- *                             (e.g. contact@prairiewebstudio.com — the domain
+ *                             (e.g. contact@devforgeict.com — the domain
  *                             must be verified in the Resend dashboard, or
  *                             sends will fail even with a valid API key)
  *   CONTACT_TO       var    — where the lead notification gets delivered
@@ -74,9 +74,9 @@ export async function onRequestPost({ request, env }: PagesContext): Promise<Res
     }
   }
 
-  const to = env.CONTACT_TO || 'ggriffith@prairiewebstudio.com';
+  const to = env.CONTACT_TO || 'ggriffith@devforgeict.com';
   const leadText =
-    `New contact form submission from prairiewebstudio.com\n\n` +
+    `New contact form submission from devforgeict.com\n\n` +
     `Name: ${customerName}\n` +
     `Business: ${business}\n` +
     `Email: ${email}\n` +
@@ -93,7 +93,7 @@ export async function onRequestPost({ request, env }: PagesContext): Promise<Res
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({
-        from: `Prairie Web Studio contact form <${env.RESEND_FROM}>`,
+        from: `DevForge ICT contact form <${env.RESEND_FROM}>`,
         to: [to],
         reply_to: `${customerName} <${email}>`,
         subject: `New contact form message from ${customerName} (${business})`,
@@ -123,20 +123,20 @@ export async function onRequestPost({ request, env }: PagesContext): Promise<Res
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({
-        from: `Prairie Web Studio <${env.RESEND_FROM}>`,
+        from: `DevForge ICT <${env.RESEND_FROM}>`,
         to: [email],
         reply_to: env.RESEND_FROM,
-        subject: "Got it — thanks for reaching out to Prairie Web Studio",
+        subject: "Got it — thanks for reaching out to DevForge ICT",
         text:
           `Hi ${customerName},\n\n` +
           `Thanks for reaching out about ${business} — I'll get back to you within one business day, usually by email, to set up a quick Zoom call about your project.\n\n` +
           `Here's what you sent, for your records:\n\n${message}\n\n` +
-          `— Gavin, Prairie Web Studio`,
+          `— Gavin, DevForge ICT`,
         html:
           `<p>Hi ${escapeHtml(customerName)},</p>` +
           `<p>Thanks for reaching out about ${escapeHtml(business)} — I'll get back to you within one business day, usually by email, to set up a quick Zoom call about your project.</p>` +
           `<p><strong>Your message:</strong><br>${escapeHtml(message).replace(/\n/g, '<br>')}</p>` +
-          `<p>— Gavin, Prairie Web Studio</p>`,
+          `<p>— Gavin, DevForge ICT</p>`,
       }),
     });
 

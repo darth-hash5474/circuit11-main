@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /demo/
 
-Sitemap: https://prairiewebstudio.com/sitemap.xml
+Sitemap: https://devforgeict.com/sitemap.xml
