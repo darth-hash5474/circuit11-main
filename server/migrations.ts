@@ -52,6 +52,26 @@ const MIGRATIONS: { version: number; statements: string[] }[] = [
        )`,
     ],
   },
+  {
+    // Messages sent through the public contact form. The address is stored only as a keyed hash.
+    version: 2,
+    statements: [
+      `CREATE TABLE contact_submissions (
+         id serial PRIMARY KEY,
+         name text NOT NULL,
+         email text NOT NULL,
+         business text NOT NULL DEFAULT '',
+         phone text NOT NULL DEFAULT '',
+         address text NOT NULL DEFAULT '',
+         message text NOT NULL,
+         created_at double precision NOT NULL,
+         read_at double precision,
+         ip_hash text NOT NULL,
+         user_agent text NOT NULL DEFAULT ''
+       )`,
+      'CREATE INDEX contact_submissions_newest ON contact_submissions (created_at DESC, id DESC)',
+    ],
+  },
 ];
 
 export async function migrate(db: Db): Promise<void> {

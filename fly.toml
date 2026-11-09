@@ -1,5 +1,6 @@
 # DevForge ICT marketing site (devforgeict.com).
-# Secrets (set with `fly secrets set`, never committed): RESEND_API_KEY, RESEND_FROM, CONTACT_TO.
+# Secrets (set with `fly secrets set`, never committed): DATABASE_URL, DATA_KEY, RESEND_API_KEY, RESEND_FROM.
+# See README "Environment variables".
 app = "devforgeict"
 primary_region = "dfw"
 
@@ -11,6 +12,7 @@ primary_region = "dfw"
   CANONICAL_HOST = "devforgeict.com"
   REDIRECT_HOSTS = "www.devforgeict.com,prairiewebstudio.com,www.prairiewebstudio.com"
   CONTACT_TO = "ggriffith@devforgeict.com"
+  TRUST_PROXY = "1"
 
 [http_service]
   internal_port = 8080
