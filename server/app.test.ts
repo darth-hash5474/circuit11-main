@@ -236,7 +236,7 @@ test('the unlock expires after the window', async () => {
 });
 
 test('the requirement can be switched off for local development', async () => {
-  const world = await makeWorld({ requireMfa: false });
+  const world = await makeWorld({ requireMfa: false }); // guard-ok: tests the dev switch
   const c = world.client();
   await c.login();
   assert.equal((await c.get('/api/links')).status, 200);
