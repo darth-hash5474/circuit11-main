@@ -1,6 +1,6 @@
-# Prairie Web Studio - Wichita, KS Web Studio & Software
+# DevForge ICT - Wichita, KS Web Studio & Software
 
-The marketing site for Prairie Web Studio, a Wichita, KS web studio that builds custom websites and web apps and also makes its own software (CortexMods, an AI assistant for small-business websites). It's a **React app** (Vite + React Router + Tailwind CSS) that gets **prerendered to static HTML** at build time. Every page ships its real content and SEO tags, and React takes over in the browser. The contact form posts to a small Cloudflare Pages Function (`functions/api/contact.ts`), which sends the lead through Resend.
+The marketing site for DevForge ICT, a Wichita, KS web studio that builds custom websites and web apps and also makes its own software (CortexMods, an AI assistant for small-business websites). It's a **React app** (Vite + React Router + Tailwind CSS) that gets **prerendered to static HTML** at build time. Every page ships its real content and SEO tags, and React takes over in the browser. It's hosted on Fly.io behind a small dependency-free Node server (`server/server.ts`) that serves the pages, applies the redirects, and runs the contact form handler (`functions/api/contact.ts`), which sends the lead through Resend.
 
 ## Quick start
 
@@ -9,10 +9,11 @@ npm install
 npm run dev       # dev server with hot reload (client-rendered, no prerender)
 npm run typecheck # type-check the app, scripts, configs, and Pages Function
 npm run build     # typecheck + production build + prerender -> dist/
-npm run preview   # serve dist/ locally
+npm run preview   # serve dist/ locally (no contact form)
+npm run build:server && npm start   # the real production server on :8080, contact form included
 ```
 
-`/api/contact` only exists on Cloudflare. To test the form locally, run `npx wrangler pages dev dist` after a build (put secrets in `.dev.vars`).
+`npm start` needs `RESEND_API_KEY` and `RESEND_FROM` in the environment for the contact form to actually send.
 
 ## Project layout
 
@@ -30,7 +31,8 @@ npm run preview   # serve dist/ locally
 | `src/index.css` | Tailwind entry plus the shared component classes (`btn-primary`, `card`, `pricing-*`, `svc-*`, …) |
 | `scripts/prerender.ts` | Runs after `vite build`. Renders each route to `dist/<route>/index.html` and `dist/404.html` |
 | `public/` | Copied to `dist/` as-is: `assets/`, `_redirects`, `robots.txt`, `sitemap.xml`, `CNAME` |
-| `functions/api/contact.ts` | Cloudflare Pages Function. Validates the form and sends it with Resend |
+| `functions/api/contact.ts` | Contact form handler. Validates the form and sends it with Resend |
+| `server/server.ts` | Production server for Fly.io (static pages, redirects, contact form) |
 
 ## Demo sites
 
@@ -60,20 +62,30 @@ Tailwind is now compiled at build time from `tailwind.config.ts` (brand/ink colo
 
 `src/pages/Contact.tsx` posts JSON to `/api/contact`, which is handled by `functions/api/contact.ts`. The function validates the submission, then sends two emails through [Resend](https://resend.com): a lead notification to you (reply-able straight to the customer) and a best-effort confirmation to the customer. The `_gotcha` field is a honeypot for bots.
 
-Required Pages environment variables:
+Required environment variables (Fly secrets):
 
 | Name | Type | Notes |
 |------|------|-------|
 | `RESEND_API_KEY` | secret | from resend.com/api-keys |
 | `RESEND_FROM` | var | sender address. **Must be on a domain verified in Resend**, or every send fails |
-| `CONTACT_TO` | var | where leads go (defaults to `ggriffith@prairiewebstudio.com`) |
+| `CONTACT_TO` | var | where leads go (defaults to `ggriffith@devforgeict.com`) |
 
-## Deployment (Cloudflare Pages)
+## Deployment (Fly.io)
 
-In the Pages project settings:
+The app is `devforgeict` on Fly (`fly.toml`, `Dockerfile`). The Docker build runs `npm run build` and `npm run build:server`, then ships only `dist/` and `dist-server/`.
 
-- **Build command:** `npm run build`
-- **Build output directory:** `dist`
-- **Environment variables:** the three above. Pin `NODE_VERSION` to `22` if the default is older.
+```bash
+fly deploy                          # build and release
+fly secrets set RESEND_API_KEY=re_... RESEND_FROM="DevForge ICT <contact@devforgeict.com>"
+fly certs add devforgeict.com       # then add the DNS records it prints at your registrar
+fly certs add www.devforgeict.com
+```
 
-Pages serves `/faq` from `dist/faq/index.html` and uses `dist/404.html` for unknown URLs. `public/_redirects` holds the Stripe payment links and 301s from the old `.html` URLs (`/services.html` → `/services`, etc.) so existing links and search results keep working.
+`server/server.ts` replaces what Cloudflare Pages used to do:
+
+- **Clean URLs:** `/faq` serves `dist/faq/index.html`; unknown paths get `dist/404.html` with a 404.
+- **Redirects:** reads `dist/_redirects` (copied from `public/_redirects`), first matching rule wins.
+- **Old domain:** requests for any host in `REDIRECT_HOSTS` (by default `www.devforgeict.com`, `prairiewebstudio.com`, `www.prairiewebstudio.com`) get a 301 to `https://devforgeict.com` with the same path. Point those domains at the Fly app and add certs for them to make this work.
+- **Contact form:** `POST /api/contact` runs `functions/api/contact.ts` unchanged.
+- **Health check:** `GET /healthz`.
+- Gzip, cache headers, and basic security headers.

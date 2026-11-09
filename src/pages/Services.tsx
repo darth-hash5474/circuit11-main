@@ -137,7 +137,7 @@ function PlanCard({ plan }: { plan: Plan }) {
 function DemoCard({ demo, badge, icon }: { demo: Demo; badge: string; icon: string }) {
   return (
     <a href={demo.href} target="_blank" rel="noopener" className="card flex flex-col gap-4" aria-label={demo.label}>
-      <span className="inline-flex w-fit items-center rounded-full border border-ink-200 bg-white px-3 py-1.5 text-xs font-semibold text-ink-700">{badge}</span>
+      <span className="inline-flex w-fit items-center rounded-md border border-ink-200 bg-white px-2.5 py-1 font-mono text-[0.7rem] font-semibold uppercase tracking-wider text-ink-700">{badge}</span>
       <div className="flex h-48 items-center justify-center rounded-xl bg-brand-50 p-6">
         <img src={icon} alt="" width="40" height="40" loading="lazy" decoding="async" />
       </div>
@@ -269,7 +269,7 @@ export default function Services() {
 
           <div className="mx-auto mt-10 max-w-md">
             <article className="pricing-card" aria-labelledby="plan-cortexmods-title">
-              <span className="inline-flex w-fit items-center rounded-full border border-brand-300 bg-brand-50 px-3 py-1 text-xs font-semibold text-brand-900">Early access &middot; still being built</span>
+              <span className="inline-flex w-fit items-center rounded-md border border-signal-400 bg-signal-300/20 px-2.5 py-1 font-mono text-[0.7rem] font-semibold uppercase tracking-wider text-ink-900">Early access &middot; still being built</span>
               <h3 id="plan-cortexmods-title" className="mt-3 text-xl font-bold text-ink-900">CortexMods AI Assistant</h3>
               <p className="mt-1 text-lg text-ink-600">A chat assistant for your website that answers customers' everyday questions and hands the tricky ones to you.</p>
               <div className="pricing-box">

@@ -1,0 +1,10 @@
+node_modules
+dist
+dist-ssr
+dist-server
+.git
+.wrangler
+.dev.vars
+*.md
+lighthouse-*.json
+PRICING.*
