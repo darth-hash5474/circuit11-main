@@ -45,3 +45,20 @@ export function MinimalLayout() {
     </>
   );
 }
+
+// The private operator dashboard: logo bar and a wide content area. Never linked from the site.
+export function DashboardLayout() {
+  return (
+    <>
+      <SkipLink />
+      <header className="border-b border-ink-100/80 bg-white">
+        <div className="container-site flex h-16 items-center px-4 sm:px-6 lg:px-8">
+          <Logo />
+        </div>
+      </header>
+      <main id="main" className="container-site px-4 py-10 sm:px-6 lg:px-8">
+        <Outlet />
+      </main>
+    </>
+  );
+}

@@ -7,13 +7,14 @@ The marketing site for DevForge ICT, a Wichita, KS web studio that builds custom
 ```bash
 npm install
 npm run dev       # dev server with hot reload (client-rendered, no prerender)
-npm run typecheck # type-check the app, scripts, configs, and Pages Function
+npm run typecheck # type-check the app, scripts, configs, and server
+npm test          # server tests (node:test, in-memory Postgres via PGlite; no database needed)
 npm run build     # typecheck + production build + prerender -> dist/
-npm run preview   # serve dist/ locally (no contact form)
-npm run build:server && npm start   # the real production server on :8080, contact form included
+npm run preview   # serve dist/ locally (static only: no contact form, no dashboard API)
+npm run build && npm run dev:server   # the real server: site, contact form, dashboard (see below)
 ```
 
-`npm start` needs `RESEND_API_KEY` and `RESEND_FROM` in the environment for the contact form to actually send.
+`npm run dev:server` uses an embedded Postgres in `.data/` when `DATABASE_URL` isn't set, so nothing needs installing. Create the operator login with `npm run operator -- create you@example.com`, then sign in at `/dashboard`. Copy `.env.example` for the full list of settings (load it with `node --env-file=.env server/index.ts`).
 
 ## Project layout
 
@@ -31,8 +32,11 @@ npm run build:server && npm start   # the real production server on :8080, conta
 | `src/index.css` | Tailwind entry plus the shared component classes (`btn-primary`, `card`, `pricing-*`, `svc-*`, …) |
 | `scripts/prerender.ts` | Runs after `vite build`. Renders each route to `dist/<route>/index.html` and `dist/404.html` |
 | `public/` | Copied to `dist/` as-is: `assets/`, `_redirects`, `robots.txt`, `sitemap.xml`, `CNAME` |
-| `functions/api/contact.ts` | Contact form handler. Validates the form and sends it with Resend |
-| `server/server.ts` | Production server for Fly.io (static pages, redirects, contact form) |
+| `src/pages/Dashboard.tsx` | The private operator dashboard (`/dashboard`): sign in, authenticator, Links and Messages tabs |
+| `server/app.ts` | The HTTP app: contact form, operator API, redirects, static site |
+| `server/contact.ts` | Contact form validation, storage and the Resend emails |
+| `server/migrations.ts` | Database schema, applied in order at startup. Add new migrations to the end |
+| `server/index.ts` | Production entry point (bundled to `dist-server/server.mjs` by `npm run build:server`) |
 
 ## Demo sites
 
@@ -58,17 +62,28 @@ The Services page links to each demo through `/demo/<name>` (`/demo/plumbing`, `
 
 Tailwind is now compiled at build time from `tailwind.config.ts` (brand/ink colours, shadows), so **any Tailwind class works**. You no longer have to reuse classes that already appear on the page. Shared component styles live in `src/index.css`.
 
-## Contact form & lead alerts
+## Contact form & messages
 
-`src/pages/Contact.tsx` posts JSON to `/api/contact`, which is handled by `functions/api/contact.ts`. The function validates the submission, then sends two emails through [Resend](https://resend.com): a lead notification to you (reply-able straight to the customer) and a best-effort confirmation to the customer. The `_gotcha` field is a honeypot for bots.
+`src/pages/Contact.tsx` posts JSON to `POST /api/contact` (`server/app.ts`, `server/contact.ts`). The server validates and length-limits every field, rejects bodies over 32KB, and limits each address to 5 posts per 10 minutes (20 a day). The `_gotcha` field is a honeypot: a bot that fills it gets the normal "ok" answer and nothing is stored.
 
-Required environment variables (Fly secrets):
+A valid message is **saved to Postgres first** (`contact_submissions`), then emailed as a best effort through [Resend](https://resend.com): a lead notification to `CONTACT_TO` (reply-able straight to the visitor) and a thank-you to the visitor. If email fails or isn't set up, the message is still saved and shows up in the dashboard. The sender's address is stored only as a keyed hash (HMAC with a key derived from `DATA_KEY`), never as the address itself.
+
+Read them at `/dashboard` → **Messages**: unread count, mark read/unread, delete, and a Reply button that opens your mail app. The API behind it (`GET /api/contact-submissions`, `PATCH` and `DELETE /api/contact-submissions/:id`) works only after sign-in **and** an authenticator unlock.
+
+### Environment variables
+
+Set as Fly secrets (`fly secrets set NAME=value`) or in `fly.toml` `[env]` for the non-secret ones. `.env.example` lists them all.
 
 | Name | Type | Notes |
 |------|------|-------|
-| `RESEND_API_KEY` | secret | from resend.com/api-keys |
+| `DATABASE_URL` | secret | Postgres connection string (Neon). **Required in production.** Never commit it. Without it (development only) an embedded database in `.data/` is used |
+| `DATA_KEY` | secret | 32 random bytes, base64. **Required in production.** Encrypts the authenticator secret and keys the address hash. Changing it makes stored authenticator secrets unreadable and changes the address hashes |
+| `TRUST_PROXY` | var | Set to `1` on Fly (already in `fly.toml`). Without it every visitor looks like the same address, so the contact limit would apply to everyone at once |
+| `RESEND_API_KEY` | secret | from resend.com/api-keys. Email is sent only when this and `RESEND_FROM` are both set |
 | `RESEND_FROM` | var | sender address. **Must be on a domain verified in Resend**, or every send fails |
-| `CONTACT_TO` | var | where leads go (defaults to `ggriffith@devforgeict.com`) |
+| `CONTACT_TO` | var | where new-message emails go (defaults to `ggriffith@devforgeict.com`) |
+| `CANONICAL_HOST`, `REDIRECT_HOSTS` | var | the real hostname, and the old ones that get a 301 to it |
+| `REQUIRE_OPERATOR_MFA`, `MFA_WINDOW_S`, `COOKIE_SECURE`, `STATIC_DIR` | var | see the header of `server/config.ts` |
 
 ## Deployment (Fly.io)
 
@@ -76,41 +91,19 @@ The app is `devforgeict` on Fly (`fly.toml`, `Dockerfile`). The Docker build run
 
 ```bash
 fly deploy                          # build and release
-fly secrets set RESEND_API_KEY=re_... RESEND_FROM="DevForge ICT <contact@devforgeict.com>"
+fly secrets set DATABASE_URL="postgres://..." DATA_KEY="$(node -e "console.log(require('crypto').randomBytes(32).toString('base64'))")"
+fly secrets set RESEND_API_KEY=re_... RESEND_FROM="contact@devforgeict.com"
 fly certs add devforgeict.com       # then add the DNS records it prints at your registrar
 fly certs add www.devforgeict.com
 ```
 
-`server/server.ts` replaces what Cloudflare Pages used to do:
+`server/index.ts` (bundled to `dist-server/server.mjs`) replaces what Cloudflare Pages used to do, and the server starts only if `DATABASE_URL` and `DATA_KEY` are set:
 
-- **Clean URLs:** `/faq` serves `dist/faq/index.html`; unknown paths get `dist/404.html` with a 404.
+- **Clean URLs:** `/faq` serves `dist/faq/index.html`; unknown paths get `dist/404.html` with a 404. Files starting with `_` (like `_redirects`) are never served.
 - **Redirects:** reads `dist/_redirects` (copied from `public/_redirects`), first matching rule wins.
 - **Old domain:** requests for any host in `REDIRECT_HOSTS` (by default `www.devforgeict.com`, `prairiewebstudio.com`, `www.prairiewebstudio.com`) get a 301 to `https://devforgeict.com` with the same path. Point those domains at the Fly app and add certs for them to make this work.
-- **Contact form:** `POST /api/contact` runs `functions/api/contact.ts` unchanged.
+- **Contact form and dashboard API:** `POST /api/contact`, and everything under `/api/` (see above).
 - **Health check:** `GET /healthz`.
-- Gzip, cache headers, and basic security headers.
+- Gzip, cache headers, and security headers (HSTS in production).
 
-## Operator dashboard (private)
-
-`/dashboard` is a private launchpad of links to your tools (Fly, Stripe, GitHub, DeskFlyAI operator). You can add, edit and delete links. It is served by the Node backend in `server/` (Hono + Postgres) and is not linked from the site, is `noindex`, and is disallowed in `robots.txt`.
-
-**Sign-in has two steps.** Your own email and password, then a 6-digit code from an authenticator app. Until the code is entered, every `/api/links` call returns 403. Each new login starts locked; an unlock lasts 4 hours (`MFA_WINDOW_S`). Five wrong codes lock it for 15 minutes. Eight single-use recovery codes are shown once at setup. The authenticator secret is encrypted at rest (AES-256-GCM, `DATA_KEY`).
-
-Environment (see `server/config.ts`):
-
-| Variable | Purpose |
-| --- | --- |
-| `DATABASE_URL` | Postgres/Neon connection string. If unset (dev only), an embedded database is used in `.data/` |
-| `DATA_KEY` | 32 random bytes, base64. Required in production. Generate: `openssl rand -base64 32` |
-| `COOKIE_SECURE`, `TRUST_PROXY` | Set both to `1` behind HTTPS and a proxy |
-| `REQUIRE_OPERATOR_MFA` | Defaults on. `0` disables the code, for local development only |
-
-Create the one operator account (the password prompt is hidden):
-
-    npm run operator -- create you@example.com
-    npm run operator -- set-password          # signs out every session
-    npm run operator -- reset-authenticator   # lost phone and recovery codes
-
-Run locally: `npm run build`, then `npm run start:app`. Tests: `npm test` (embedded Postgres, no setup).
-
-**Production note:** `npm start` still runs the older Fly server (`server/server.ts`), which also handles the contact form. The dashboard needs `start:app`; the switch-over happens when the contact form moves into the new backend (Stage 2).
+The database is migrated automatically at startup. The operator account is created from a shell where `DATABASE_URL` is set: `npm run operator -- create you@example.com`.
