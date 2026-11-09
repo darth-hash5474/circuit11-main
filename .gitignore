@@ -8,3 +8,9 @@ PRICING.md
 PRICING.html
 dist/
 dist-ssr/
+
+# local development database and key
+.data/
+.neon
+.env
+.env.local
