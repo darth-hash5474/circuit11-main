@@ -1,0 +1,6 @@
+$ cortex agents apply -f <WORK>/one.json
+exit: 4
+--- stdout ---
+--- stderr ---
+error: This token needs the 'agents:write' scope for that.
+Create a token that includes the agents:write scope.

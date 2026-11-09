@@ -1,0 +1,26 @@
+{
+  "name": "@devforge/cortex",
+  "version": "0.1.0",
+  "description": "TypeScript SDK and `cortex` CLI for the Cortex Mods API. Zero runtime dependencies.",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "bin": { "cortex": "dist/src/cli/bin.js" },
+  "main": "dist/src/sdk/index.js",
+  "types": "dist/src/sdk/index.d.ts",
+  "exports": {
+    ".": { "types": "./dist/src/sdk/index.d.ts", "default": "./dist/src/sdk/index.js" }
+  },
+  "files": ["dist/src", "openapi", "README.md"],
+  "scripts": {
+    "generate": "node scripts/generate-types.mjs",
+    "generate:check": "node scripts/generate-types.mjs --check",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run generate:check && npm run build && node --test \"dist/test/*.test.js\""
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.9.0"
+  }
+}

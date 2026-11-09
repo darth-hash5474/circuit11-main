@@ -1,0 +1,5 @@
+$ cortex agents apply -f <WORK>/typo.json
+exit: 6
+--- stdout ---
+--- stderr ---
+error: $.agent: unknown key (expected "version" and "agents")

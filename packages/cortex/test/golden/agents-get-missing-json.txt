@@ -1,0 +1,10 @@
+$ cortex agents get ag_9999 --json
+exit: 5
+--- stdout ---
+--- stderr ---
+{
+  "error": {
+    "code": "agent_not_found",
+    "message": "No agent with that id is visible to this token."
+  }
+}

@@ -1,0 +1,7 @@
+$ cortex agents delete ag_0001 -y --json
+exit: 0
+--- stdout ---
+{
+  "deleted": "ag_0001"
+}
+--- stderr ---

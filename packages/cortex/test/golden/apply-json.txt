@@ -1,0 +1,32 @@
+$ cortex agents apply -f <WORK>/changed.json --json
+exit: 0
+--- stdout ---
+{
+  "dry_run": false,
+  "ok": true,
+  "applied": true,
+  "summary": {
+    "noop": 2
+  },
+  "items": [
+    {
+      "index": 0,
+      "action": "noop",
+      "name": "Alpha",
+      "id": "ag_0001",
+      "workspace_id": 1,
+      "changes": [],
+      "message": null
+    },
+    {
+      "index": 1,
+      "action": "noop",
+      "name": "Beta",
+      "id": "ag_0002",
+      "workspace_id": 1,
+      "changes": [],
+      "message": null
+    }
+  ]
+}
+--- stderr ---

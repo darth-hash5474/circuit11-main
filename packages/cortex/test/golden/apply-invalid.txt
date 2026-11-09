@@ -1,0 +1,7 @@
+$ cortex agents apply -f <WORK>/bad.json
+exit: 6
+--- stdout ---
+  + create    Good
+  ! invalid   Bad: That setup isn't valid: unknown job 'wizard'
+Nothing was changed: 1 to create, 1 invalid. Fix the problems marked ! and try again.
+--- stderr ---

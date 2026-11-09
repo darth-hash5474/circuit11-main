@@ -1,0 +1,6 @@
+$ cortex frobnicate
+exit: 2
+--- stdout ---
+--- stderr ---
+error: Unknown command: frobnicate
+Run `cortex --help` for usage.

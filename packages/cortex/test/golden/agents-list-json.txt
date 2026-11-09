@@ -1,0 +1,64 @@
+$ cortex agents list --json
+exit: 0
+--- stdout ---
+{
+  "agents": [
+    {
+      "id": "ag_0001",
+      "name": "Alpha",
+      "build": {
+        "name": "Alpha",
+        "base": "scheduler",
+        "personality": "professional",
+        "skills": [
+          "handoff"
+        ],
+        "knowledge": [
+          {
+            "type": "faq",
+            "label": "Hours",
+            "text": "9-6"
+          }
+        ],
+        "integrations": [],
+        "guardrails": [
+          "locked_rule"
+        ]
+      },
+      "active": false,
+      "workspace_id": 1,
+      "billing_status": "inactive",
+      "created_at": 1700000060,
+      "updated_at": 1700000180
+    },
+    {
+      "id": "ag_0002",
+      "name": "Beta",
+      "build": {
+        "name": "Beta",
+        "base": "scheduler",
+        "personality": "friendly",
+        "skills": [
+          "handoff"
+        ],
+        "knowledge": [
+          {
+            "type": "faq",
+            "label": "Hours",
+            "text": "9-6"
+          }
+        ],
+        "integrations": [],
+        "guardrails": [
+          "locked_rule"
+        ]
+      },
+      "active": false,
+      "workspace_id": 1,
+      "billing_status": "inactive",
+      "created_at": 1700000120,
+      "updated_at": 1700000120
+    }
+  ]
+}
+--- stderr ---
