@@ -1,0 +1,37 @@
+$ cortex 
+exit: 2
+--- stdout ---
+--- stderr ---
+cortex 0.1.0: command line for the Cortex Mods API
+
+Usage:
+  cortex login [--url URL] [--token-stdin | --token TOKEN]
+  cortex logout
+  cortex whoami
+  cortex agents list
+  cortex agents get <id>
+  cortex agents apply -f <file|-> [--dry-run [--detailed-exitcode]]
+  cortex agents delete <id> --yes
+
+Options:
+  --json          Print machine-readable JSON (errors go to stderr as JSON)
+  --url URL       Server to use (default https://cortexmods.com; or set CORTEX_URL)
+  -f, --file F    agents.json to apply ("-" reads standard input)
+  --dry-run       Show what apply would change and write nothing
+  --detailed-exitcode
+                  With --dry-run: exit 10 if there are changes to make
+  -y, --yes       Confirm a delete
+  -h, --help      Show this help
+  --version       Show the version
+
+Environment:
+  CORTEX_TOKEN    API token (overrides the saved login)
+  CORTEX_URL      Server URL (overrides the saved login)
+
+The saved login is ~/.config/cortex/config.json (mode 0600).
+Prefer `login --token-stdin` or CORTEX_TOKEN: a --token on the command line lands in your shell history.
+
+Exit codes:
+  0 ok   1 error   2 usage   3 not logged in / bad token   4 token lacks the scope
+  5 not found   6 rejected (invalid request or plan)   7 network, rate limit or server error
+  10 changes pending (--dry-run --detailed-exitcode)

@@ -1,0 +1,11 @@
+$ cortex agents frob --json
+exit: 2
+--- stdout ---
+--- stderr ---
+{
+  "error": {
+    "code": "usage",
+    "message": "Unknown command: agents frob",
+    "hint": "Run `cortex --help` for usage."
+  }
+}

@@ -1,0 +1,7 @@
+$ cortex agents apply -f <WORK>/twins.json --dry-run
+exit: 6
+--- stdout ---
+  + create    Twin
+  ! conflict  Twin: Another entry in this file refers to the same agent.
+Plan: 1 to create, 1 conflicting. Nothing was changed.
+--- stderr ---

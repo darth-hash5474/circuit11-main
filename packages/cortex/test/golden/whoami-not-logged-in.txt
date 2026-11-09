@@ -1,0 +1,6 @@
+$ cortex whoami
+exit: 3
+--- stdout ---
+--- stderr ---
+error: Not logged in.
+Run `cortex login`, or set CORTEX_TOKEN. Create a token in the operator console first.

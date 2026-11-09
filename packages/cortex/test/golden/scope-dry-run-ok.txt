@@ -1,0 +1,6 @@
+$ cortex agents apply -f <WORK>/one.json --dry-run
+exit: 0
+--- stdout ---
+  + create    Solo
+Plan: 1 to create. Nothing was changed.
+--- stderr ---

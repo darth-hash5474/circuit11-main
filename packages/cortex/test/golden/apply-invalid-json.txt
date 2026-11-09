@@ -1,0 +1,33 @@
+$ cortex agents apply -f <WORK>/bad.json --json
+exit: 6
+--- stdout ---
+{
+  "dry_run": false,
+  "ok": false,
+  "applied": false,
+  "summary": {
+    "create": 1,
+    "invalid": 1
+  },
+  "items": [
+    {
+      "index": 0,
+      "action": "create",
+      "name": "Good",
+      "id": null,
+      "workspace_id": 1,
+      "changes": [],
+      "message": null
+    },
+    {
+      "index": 1,
+      "action": "invalid",
+      "name": "Bad",
+      "id": null,
+      "workspace_id": null,
+      "changes": [],
+      "message": "That setup isn't valid: unknown job 'wizard'"
+    }
+  ]
+}
+--- stderr ---

@@ -1,0 +1,7 @@
+$ cortex agents list
+exit: 0
+--- stdout ---
+ID       NAME   WORKSPACE  BASE       STATE  UPDATED
+ag_0001  Alpha  1          scheduler  draft  2023-11-14 22:16 UTC
+ag_0002  Beta   1          scheduler  draft  2023-11-14 22:15 UTC
+--- stderr ---
