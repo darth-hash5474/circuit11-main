@@ -110,7 +110,7 @@ export default function Contact() {
                 }
               >
                 <dl className="text-ink-600">
-                  <div className="flex justify-between gap-8"><dt>Mon &hyphen; Fri</dt><dd>9:00 AM &hyphen; 5:00 PM</dd></div>
+                  <div className="flex justify-between gap-8"><dt>Mon &ndash; Fri</dt><dd>9:00 AM &ndash; 5:00 PM</dd></div>
                   <div className="flex justify-between gap-8"><dt>Saturday</dt><dd>By appointment</dd></div>
                   <div className="flex justify-between gap-8"><dt>Sunday</dt><dd>Closed</dd></div>
                 </dl>
