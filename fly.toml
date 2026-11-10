@@ -10,7 +10,7 @@ primary_region = "dfw"
   PORT = "8080"
   CANONICAL_HOST = "devforgeict.com"
   REDIRECT_HOSTS = "www.devforgeict.com,prairiewebstudio.com,www.prairiewebstudio.com"
-  CONTACT_TO = "ggriffith@devforgeict.com"
+  CONTACT_TO = "contact@devforgeict.com"
 
 [http_service]
   internal_port = 8080
