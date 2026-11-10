@@ -16,7 +16,7 @@ export const DESKFLYAI_DEMOS_URL = 'https://deskflyai.com/demos';
 
 // Public site key of the DevForge assistant (a "pk_..." value from DeskFlyAI, safe to commit: it only works on
 // the websites you allow there). Leave empty to show no chat bubble. See deploy/README.md.
-export const DESKFLYAI_WIDGET_KEY = '';
+export const DESKFLYAI_WIDGET_KEY = 'pk_5ki0g4Yz2JNAEyT-a_1Fe5EC';
 
 // The only town where an in-person meeting is ever on the table.
 // Everywhere else, meetings happen over Zoom.
