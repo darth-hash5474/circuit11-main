@@ -7,12 +7,10 @@
         "base": "sales",
         "personality": "professional",
         "skills": [
-          "answer_faq",
-          "project_discovery",
-          "custom_request",
-          "share_booking_link",
-          "share_payment_link",
-          "handoff"
+          "answer_questions",
+          "leads",
+          "bookings",
+          "orders"
         ],
         "knowledge": [
           {

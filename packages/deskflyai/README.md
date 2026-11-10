@@ -26,7 +26,7 @@ Plain `http://` is refused except for localhost.
 
     { "version": 1, "agents": [
       { "build": { "name": "Front Desk", "base": "scheduler", "personality": "friendly",
-                   "skills": ["book_meetings", "handoff"],
+                   "skills": ["bookings", "answer_questions"],
                    "knowledge": [{ "type": "faq", "label": "Hours", "text": "Open 9-6." }] } } ] }
 
 Agents are matched by `id` if given, otherwise by exact name within one workspace.
