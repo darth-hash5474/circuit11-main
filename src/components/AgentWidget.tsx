@@ -14,11 +14,12 @@ export default function AgentWidget() {
       script.setAttribute('data-deskflyai-key', DESKFLYAI_WIDGET_KEY);
       document.body.appendChild(script);
     };
-    const idle = window.requestIdleCallback;
-    const handle = idle ? idle(load, { timeout: 4000 }) : window.setTimeout(load, 1500);
+    // Older Safari has no requestIdleCallback, so fall back to a short timer.
+    const hasIdle = 'requestIdleCallback' in window;
+    const handle = hasIdle ? window.requestIdleCallback(load, { timeout: 4000 }) : window.setTimeout(load, 1500);
     return () => {
-      if (idle) window.cancelIdleCallback(handle as number);
-      else window.clearTimeout(handle as number);
+      if (hasIdle) window.cancelIdleCallback(handle);
+      else window.clearTimeout(handle);
     };
   }, []);
   return null;
