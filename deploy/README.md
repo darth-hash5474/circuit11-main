@@ -35,3 +35,15 @@ within 24 hours.
    after 24 hours. Move it through New > Contacted > Quoted > Won and add the deal value to see your pipeline.
 
 When `src/data/faqs.ts` changes, update the matching text in `agents.json` so the assistant and the site agree.
+
+## Stripe products and payment links
+
+`stripe-catalog.json` lists what DevForge sells (static sites, web apps, care plans, the managed agent, and a
+"customer enters the amount" link). `setup-stripe.py` creates them in Stripe and prints a block to paste into Forge's
+*Payment link* info. Run it with a **test** key first:
+
+    STRIPE_SECRET_KEY=sk_test_... python3 deploy/setup-stripe.py --dry-run
+    STRIPE_SECRET_KEY=sk_test_... python3 deploy/setup-stripe.py
+
+Self-serve DeskFlyAI plans ($29 to $79) are billed inside DeskFlyAI itself, so they are not in this catalog.
+
