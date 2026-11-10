@@ -14,6 +14,10 @@ export const SHARE_IMAGE_ALT = 'DevForge ICT: websites, web apps & software for 
 export const DESKFLYAI_URL = 'https://deskflyai.com';
 export const DESKFLYAI_DEMOS_URL = 'https://deskflyai.com/demos';
 
+// Public site key of the DevForge assistant (a "pk_..." value from DeskFlyAI, safe to commit: it only works on
+// the websites you allow there). Leave empty to show no chat bubble. See deploy/README.md.
+export const DESKFLYAI_WIDGET_KEY = '';
+
 // The only town where an in-person meeting is ever on the table.
 // Everywhere else, meetings happen over Zoom.
 export const HOME_TOWN = 'Wichita';

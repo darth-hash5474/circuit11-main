@@ -3,6 +3,7 @@ import Header from './Header';
 import Footer from './Footer';
 import Logo from './Logo';
 import SkipLink from './SkipLink';
+import AgentWidget from './AgentWidget';
 
 // Full chrome: sticky nav header and the navy footer.
 export function SiteLayout() {
@@ -14,6 +15,7 @@ export function SiteLayout() {
         <Outlet />
       </main>
       <Footer />
+      <AgentWidget />
     </>
   );
 }

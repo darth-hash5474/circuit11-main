@@ -46,7 +46,7 @@ export const FAQS: Faq[] = [
   {
     question: 'Is DeskFlyAI finished?',
     answer:
-      "Not yet, and we'd rather say so plainly. It works today and real businesses can use it, but it's in early access and we're improving it every week. Right now it answers questions, collects messages and appointment requests, and hands conversations to you. It does not book into your calendar, send text messages, take payments, or connect to your email inbox yet. If one of those matters to you, tell us; real requests decide what we build next.",
+      "Not yet, and we'd rather say so plainly. It works today and real businesses can use it, but it's in early access and we're improving it every week. Right now it answers questions, collects messages and appointment requests, shares your own booking and payment links, takes custom requests, and hands conversations to you as tickets. It does not book into your calendar itself, take payments itself, or connect to your email inbox yet. If one of those matters to you, tell us; real requests decide what we build next.",
   },
   {
     question: 'Do I need a website built by you to use DeskFlyAI?',

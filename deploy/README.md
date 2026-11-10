@@ -1,0 +1,34 @@
+# The DevForge assistant ("Forge")
+
+One DeskFlyAI assistant that lives on devforgeict.com. It answers questions about our services and about DeskFlyAI,
+runs a short project-discovery chat (what do you want built, for whom, by when, rough budget), shares our booking and
+payment links when they're set, and hands every serious visitor to us as a **ticket** with a written brief. We reply
+within 24 hours.
+
+`agents.json` is its definition. Everything else is a few one-time steps:
+
+1. **Create it** (from the repo root, after `npm run build` in `packages/deskflyai`):
+
+       cd packages/deskflyai && npm install && npm run build
+       echo "$TOKEN" | node dist/src/cli/bin.js login --url https://deskflyai.com --token-stdin
+       node dist/src/cli/bin.js agents apply -f ../../deploy/agents.json --dry-run
+       node dist/src/cli/bin.js agents apply -f ../../deploy/agents.json
+
+   (Or build it by hand in the DeskFlyAI workshop with the same parts. `apply` is safe to re-run: it updates the agent
+   by name and never deletes anything.)
+
+2. **Put it online** in DeskFlyAI ("Put it on my website") and allow **devforgeict.com** (it covers www too). Copy the
+   site key that starts with `pk_`.
+
+3. **Show it on the site.** Paste the key into `DESKFLYAI_WIDGET_KEY` in `src/site.ts`, then `fly deploy -a devforgeict`.
+   The key is public by design: it only answers the websites you allowed. Leave it empty and no bubble is shown.
+
+4. **Add your links** (optional, but they turn visitors into customers): in the DeskFlyAI workshop open Forge's Info and add a
+   *Booking page link* (Calendly, Google Calendar appointment page...) and a *Payment link* (Stripe payment link for a
+   deposit). Then press "Update live version". Until a link exists the assistant says it will pass the request to us.
+
+5. **Watch the tickets**: DeskFlyAI console > Tickets. Each custom request is `T-<number>` with the brief, the contact
+   details and a 24-hour reply clock. You get an email for each new one and one reminder if it is still untouched
+   after 24 hours. Move it through New > Contacted > Quoted > Won and add the deal value to see your pipeline.
+
+When `src/data/faqs.ts` changes, update the matching text in `agents.json` so the assistant and the site agree.
