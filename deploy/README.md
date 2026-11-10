@@ -7,7 +7,10 @@ within 24 hours.
 
 `agents.json` is its definition. Everything else is a few one-time steps:
 
-1. **Create it** (from the repo root, after `npm run build` in `packages/deskflyai`):
+1. **Create it, no Node needed:** `python3 deploy/setup-forge.py --dry-run`, then `python3 deploy/setup-forge.py`
+   (it asks for your DeskFlyAI API token; make one with the `agents:write` permission). Or use the Node CLI below.
+
+   **Create it with the Node CLI** (from the repo root, after `npm run build` in `packages/deskflyai`):
 
        cd packages/deskflyai && npm install && npm run build
        echo "$TOKEN" | node dist/src/cli/bin.js login --url https://deskflyai.com --token-stdin
