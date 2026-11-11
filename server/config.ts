@@ -37,6 +37,7 @@ export interface Config {
   resendFrom: string;
   keyTtlS: number;
   ssoApps: Record<string, SsoApp>;
+  ssoWarnings: string[];
   staticDir: string;
   host: string;
   canonicalHost: string;
@@ -85,20 +86,28 @@ export function loadConfig(env: Env = process.env, root: string = process.cwd())
         .map(([name]) => name as string)
     : [];
 
+  // A bad SSO_APPS setting must never stop the site from starting: skip what is wrong and say so in the log.
   const ssoApps: Record<string, SsoApp> = {};
+  const ssoWarnings: string[] = [];
   if (env.SSO_APPS?.trim()) {
-    let parsed: Record<string, Partial<SsoApp>>;
+    let parsed: unknown = null;
     try {
-      parsed = JSON.parse(env.SSO_APPS) as Record<string, Partial<SsoApp>>;
+      parsed = JSON.parse(env.SSO_APPS);
     } catch {
-      throw new Error('SSO_APPS must be valid JSON.');
+      ssoWarnings.push('SSO_APPS is not valid JSON, so no apps can be opened from the dashboard. Set it again with the quotes intact.');
     }
-    for (const [name, app] of Object.entries(parsed)) {
-      const okUrl = typeof app.url === 'string' && (app.url.startsWith('https://') || (!production && app.url.startsWith('http://')));
-      if (!/^[a-z0-9-]{1,30}$/.test(name) || !okUrl || typeof app.secret !== 'string' || app.secret.length < 32) {
-        throw new Error(`SSO_APPS entry "${name}" needs an https url and a secret of at least 32 characters.`);
+    if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+      for (const [name, entry] of Object.entries(parsed as Record<string, Partial<SsoApp> | null>)) {
+        const app = entry ?? {};
+        const okUrl = typeof app.url === 'string' && (app.url.startsWith('https://') || (!production && app.url.startsWith('http://')));
+        if (!/^[a-z0-9-]{1,30}$/.test(name) || !okUrl || typeof app.secret !== 'string' || app.secret.length < 32) {
+          ssoWarnings.push(`SSO_APPS entry "${name}" was skipped: it needs an https url and a secret of at least 32 characters.`);
+          continue;
+        }
+        ssoApps[name] = { url: app.url as string, secret: app.secret };
       }
-      ssoApps[name] = { url: app.url as string, secret: app.secret };
+    } else if (parsed !== null) {
+      ssoWarnings.push('SSO_APPS must be a JSON object of apps, so it was ignored.');
     }
   }
 
@@ -117,6 +126,7 @@ export function loadConfig(env: Env = process.env, root: string = process.cwd())
     resendFrom: env.RESEND_FROM?.trim() ?? '',
     keyTtlS: (keyDays > 0 ? keyDays : 20) * 24 * 3600,
     ssoApps,
+    ssoWarnings,
     staticDir: path.resolve(root, env.STATIC_DIR || 'dist'),
     host: env.HOST?.trim() || (production ? '0.0.0.0' : '127.0.0.1'),
     canonicalHost,

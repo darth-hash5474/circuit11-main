@@ -157,3 +157,22 @@ test('responses are gzipped when the browser asks', async () => {
   assert.ok(res.status === 401);
   assert.equal(res.headers.get('content-encoding'), 'gzip');
 });
+
+test('a bad SSO_APPS value never stops the server from loading its config', () => {
+  const good = 'a'.repeat(32);
+  const base = { NODE_ENV: 'production' };
+  // The shell often strips the quotes, which leaves something that is not JSON.
+  const stripped = loadConfig({ ...base, SSO_APPS: '{portal:{url:https://p.example/sso,secret:x}}' }, '/tmp');
+  assert.deepEqual(stripped.ssoApps, {});
+  assert.match(stripped.ssoWarnings[0] ?? '', /not valid JSON/);
+  // One bad entry is skipped, the good one is kept.
+  const mixed = loadConfig(
+    { ...base, SSO_APPS: JSON.stringify({ ok: { url: 'https://o.example/sso', secret: good }, short: { url: 'https://s.example/sso', secret: 'x' }, plain: { url: 'http://p.example', secret: good } }) },
+    '/tmp',
+  );
+  assert.deepEqual(Object.keys(mixed.ssoApps), ['ok']);
+  assert.equal(mixed.ssoWarnings.length, 2);
+  for (const odd of ['[]', '"text"', 'null', '{"x":null}']) {
+    assert.doesNotThrow(() => loadConfig({ ...base, SSO_APPS: odd }, '/tmp'), odd);
+  }
+});

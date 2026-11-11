@@ -12,6 +12,8 @@ const config = loadConfig();
 let db: Awaited<ReturnType<typeof openDb>> | null = null;
 let auth: Auth | null = null;
 let links: Links | null = null;
+for (const warning of config.ssoWarnings) console.error(warning);
+
 if (config.dashboardEnabled) {
   db = await openDb(config);
   await migrate(db);

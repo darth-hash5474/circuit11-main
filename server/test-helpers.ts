@@ -37,6 +37,7 @@ export function testConfig(overrides: Partial<Config> = {}): Config {
     resendFrom: '',
     keyTtlS: 20 * 24 * 3600,
     ssoApps: { outreach: { url: 'https://outreach.example.com/sso', secret: SSO_SECRET } },
+    ssoWarnings: [],
     staticDir: '/nonexistent-static-dir',
     host: '127.0.0.1',
     canonicalHost: 'devforgeict.com',
