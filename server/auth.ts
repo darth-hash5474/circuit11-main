@@ -1,55 +1,51 @@
-// The one operator account: password login, then an authenticator code to unlock the dashboard.
+// The one operator account: an emailed one-time code, then an access key that expires every 20 days.
 //
-// The password gets you a session. The authenticator code unlocks the dashboard on that session
-// for `mfaWindowS`, then you're asked again. A new login always starts locked.
+//   1. Ask for a code. It is only ever sent to OPERATOR_EMAIL, and the answer is the same for any address.
+//   2. Enter the code. That starts a short session that is NOT yet unlocked.
+//   3. Enter the access key. That unlocks the dashboard.
+//   Keys last `keyTtlS` (20 days). You can rotate while signed in, or reset by email if the key is lost or expired.
+//   Every rotation or reset signs out every other session and sends a notice to the operator address.
+import { createHmac, randomInt, timingSafeEqual } from 'node:crypto';
 import type { Config } from './config.ts';
-import { checkPassword, hashPassword, open, randomToken, seal, sha256 } from './crypto.ts';
+import { randomToken, sha256 } from './crypto.ts';
 import type { Db } from './db.ts';
 import { UserError } from './errors.ts';
-import * as totp from './totp.ts';
+import type { Mailer } from './mailer.ts';
 
-const MAX_FAILURES = 5;
+const MAX_CODE_TRIES = 5;
+const CODE_TTL_S = 10 * 60;
+const CODES_PER_HOUR = 5;
+const MAX_KEY_FAILURES = 5;
 const LOCK_S = 15 * 60;
-const MIN_PASSWORD = 12;
-const MAX_PASSWORD = 200;
-const EMAIL_RE = /^[^@\s]{1,64}@[^@\s]+\.[^@\s]{2,}$/;
+const CODE_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; // no 0/O/1/I
+export const KEY_PREFIX = 'dfk_';
+export const LOCKED_MESSAGE = 'Enter your access key to unlock the dashboard.';
 
-export const MFA_REQUIRED_MESSAGE = 'Enter your authenticator code to unlock the dashboard.';
+export type KeyState = 'none' | 'expired' | 'active';
 
 export interface Session {
   operatorId: number;
   email: string;
-  mfaAt: number | null;
-}
-
-export interface MfaStatus {
-  enrolled: boolean;
-  pending: boolean;
-  recoveryCodesLeft: number;
-  lockedForS: number;
-}
-
-interface MfaRow {
-  secret_enc: string;
-  confirmed_at: number | null;
-  last_step: number;
-  failures: number;
-  locked_until: number;
+  emailAt: number;
+  keyAt: number | null;
+  keyState: KeyState;
+  keyExpiresAt: number | null;
 }
 
 const now = (): number => Date.now() / 1000;
-const normalizeEmail = (email: string): string => (email ?? '').trim().toLowerCase();
+const normalizeEmail = (email: unknown): string => (typeof email === 'string' ? email : '').trim().toLowerCase();
+const normalizeCode = (code: unknown): string => (typeof code === 'string' ? code : '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+const equal = (a: string, b: string): boolean => a.length === b.length && timingSafeEqual(Buffer.from(a), Buffer.from(b));
 
 export class Auth {
-  // Checked on unknown emails so "no such operator" takes as long as "wrong password".
   private db: Db;
   private config: Config;
-  private dummyHash: Promise<string>;
+  private mailer: Mailer;
 
-  constructor(db: Db, config: Config) {
+  constructor(db: Db, config: Config, mailer: Mailer) {
     this.db = db;
     this.config = config;
-    this.dummyHash = hashPassword('not-a-real-password', config.scryptN);
+    this.mailer = mailer;
   }
 
   async audit(action: string, details: Record<string, unknown> = {}): Promise<void> {
@@ -60,214 +56,231 @@ export class Auth {
     ]);
   }
 
-  // ----------------------------------------------------------------------- the account
-  private checkNewPassword(email: string, password: string): void {
-    if (typeof password !== 'string' || password.length < MIN_PASSWORD || password.length > MAX_PASSWORD) {
-      throw new UserError(`Passwords need at least ${MIN_PASSWORD} characters.`);
-    }
-    if (password.toLowerCase() === email || new Set(password).size < 5) {
-      throw new UserError('Please choose a harder-to-guess password.');
+  private codeHash(email: string, code: string): string {
+    return createHmac('sha256', this.config.dataKey).update(`login-code:${email}:${code}`).digest('hex');
+  }
+
+  /** Makes sure the one operator row exists and matches OPERATOR_EMAIL. Run at startup. */
+  async ensureOperator(): Promise<void> {
+    const email = this.config.operatorEmail;
+    if (!email) return;
+    const found = await this.db.query<{ id: number; email: string }>('SELECT id, email FROM operators ORDER BY id LIMIT 1');
+    const row = found.rows[0];
+    if (!row) {
+      await this.db.query('INSERT INTO operators (email, created_at) VALUES ($1, $2)', [email, now()]);
+    } else if (row.email !== email) {
+      await this.db.transaction(async (tx) => {
+        await tx.query('UPDATE operators SET email = $1 WHERE id = $2', [email, row.id]);
+        await tx.query('DELETE FROM sessions WHERE operator_id = $1', [row.id]);
+        await tx.query('DELETE FROM operator_keys WHERE operator_id = $1', [row.id]);
+      });
+      await this.audit('operator.email_changed');
     }
   }
 
-  /** Only one operator exists. Used by the command line tool, never by a public route. */
-  async createOperator(emailInput: string, password: string): Promise<number> {
+  // ----------------------------------------------------------------------- step 1: the emailed code
+  /** Sends a code if (and only if) this is the operator's address. The caller shows the same message either way. */
+  async requestCode(emailInput: unknown): Promise<void> {
     const email = normalizeEmail(emailInput);
-    if (email.length > 254 || !EMAIL_RE.test(email)) throw new UserError('Enter a valid email address.');
-    this.checkNewPassword(email, password);
-    const existing = await this.db.query('SELECT 1 FROM operators LIMIT 1');
-    if (existing.rowCount) throw new UserError('An operator account already exists. Use set-password to change it.');
-    const hash = await hashPassword(password, this.config.scryptN);
-    const { rows } = await this.db.query<{ id: number }>(
-      'INSERT INTO operators (email, password_hash, created_at) VALUES ($1, $2, $3) RETURNING id',
-      [email, hash, now()]
+    if (!this.config.operatorEmail || !equal(email, this.config.operatorEmail)) return;
+    const t = now();
+    await this.db.query('DELETE FROM login_codes WHERE expires_at < $1', [t - 3600]);
+    const recent = await this.db.query<{ n: number }>(
+      'SELECT COUNT(*)::int AS n FROM login_codes WHERE email = $1 AND created_at > $2',
+      [email, t - 3600]
     );
-    return rows[0]!.id;
-  }
-
-  /** Changes the password and signs every session out. */
-  async setPassword(password: string): Promise<void> {
-    const { rows } = await this.db.query<{ id: number; email: string }>('SELECT id, email FROM operators LIMIT 1');
-    const operator = rows[0];
-    if (!operator) throw new UserError('There is no operator account yet. Use create first.');
-    this.checkNewPassword(operator.email, password);
-    const hash = await hashPassword(password, this.config.scryptN);
+    if (recent.rows[0]!.n >= CODES_PER_HOUR) return;
+    const code = Array.from({ length: 8 }, () => CODE_ALPHABET[randomInt(CODE_ALPHABET.length)]).join('');
     await this.db.transaction(async (tx) => {
-      await tx.query('UPDATE operators SET password_hash = $1 WHERE id = $2', [hash, operator.id]);
-      await tx.query('DELETE FROM sessions WHERE operator_id = $1', [operator.id]);
+      await tx.query('UPDATE login_codes SET used_at = $1 WHERE email = $2 AND used_at IS NULL', [t, email]); // only the newest works
+      await tx.query('INSERT INTO login_codes (email, code_hash, expires_at, created_at) VALUES ($1, $2, $3, $4)', [
+        email,
+        this.codeHash(email, code),
+        t + CODE_TTL_S,
+        t,
+      ]);
     });
-    await this.audit('operator.password_changed');
+    await this.audit('login.code_sent');
+    await this.mailer.send({
+      to: email,
+      subject: 'Your DevForge sign-in code',
+      text: `Your sign-in code is ${code}\n\nIt works once and expires in 10 minutes. After entering it you'll be asked for your access key.\n\nIf you didn't ask for this, ignore this email.`,
+    });
   }
 
-  /** Lost phone and recovery codes: the only way back is access to the server. Signs everyone out. */
-  async resetAuthenticator(): Promise<void> {
-    const { rows } = await this.db.query<{ id: number }>('SELECT id FROM operators LIMIT 1');
-    if (!rows[0]) throw new UserError('There is no operator account yet. Use create first.');
+  /** Checks the emailed code and starts a session that still needs the key. Returns the cookie value. */
+  async verifyCode(emailInput: unknown, codeInput: unknown): Promise<string> {
+    const fail = (): never => {
+      throw new UserError("That code isn't right or has expired. Ask for a new one.", 401);
+    };
+    const email = normalizeEmail(emailInput);
+    const code = normalizeCode(codeInput);
+    const t = now();
+    let ok = false;
+    const isOperator = Boolean(this.config.operatorEmail) && equal(email, this.config.operatorEmail);
     await this.db.transaction(async (tx) => {
-      await tx.query('DELETE FROM mfa_recovery_codes WHERE operator_id = $1', [rows[0]!.id]);
-      await tx.query('DELETE FROM mfa_secrets WHERE operator_id = $1', [rows[0]!.id]);
-      await tx.query('DELETE FROM sessions WHERE operator_id = $1', [rows[0]!.id]);
+      const found = await tx.query<{ id: number; code_hash: string; attempts: number }>(
+        'SELECT id, code_hash, attempts FROM login_codes WHERE email = $1 AND used_at IS NULL AND expires_at > $2 ' +
+          'ORDER BY id DESC LIMIT 1 FOR UPDATE',
+        [email, t]
+      );
+      const row = found.rows[0];
+      const match = equal(this.codeHash(email, code), row?.code_hash ?? '0'.repeat(64));
+      if (!row || !isOperator) return;
+      if (row.attempts >= MAX_CODE_TRIES) return;
+      if (match) {
+        await tx.query('UPDATE login_codes SET used_at = $1 WHERE id = $2', [t, row.id]);
+        ok = true;
+      } else {
+        await tx.query('UPDATE login_codes SET attempts = attempts + 1 WHERE id = $1', [row.id]);
+      }
     });
-    await this.audit('mfa.reset_from_command_line');
-  }
-
-  async authenticate(emailInput: string, password: string): Promise<{ id: number; email: string } | null> {
-    const { rows } = await this.db.query<{ id: number; email: string; password_hash: string }>(
-      'SELECT id, email, password_hash FROM operators WHERE email = $1',
-      [normalizeEmail(emailInput)]
-    );
-    const operator = rows[0];
-    const ok = await checkPassword(typeof password === 'string' ? password : '', operator?.password_hash ?? (await this.dummyHash));
-    return operator && ok ? { id: operator.id, email: operator.email } : null;
-  }
-
-  // ----------------------------------------------------------------------- sessions
-  /** Password check, then a new session that starts locked. Returns the cookie value, or null. */
-  async login(email: string, password: string): Promise<string | null> {
-    const operator = await this.authenticate(email, password);
-    if (!operator) return null;
+    if (!ok) {
+      await this.audit('login.code_failed');
+      return fail();
+    }
+    const operator = await this.db.query<{ id: number }>('SELECT id FROM operators WHERE email = $1', [email]);
+    if (!operator.rows[0]) return fail();
     const token = randomToken();
-    await this.db.query('DELETE FROM sessions WHERE expires_at < $1', [now()]);
-    await this.db.query('INSERT INTO sessions (token_hash, operator_id, expires_at) VALUES ($1, $2, $3)', [
+    await this.db.query('DELETE FROM sessions WHERE expires_at < $1', [t]);
+    await this.db.query('INSERT INTO sessions (token_hash, operator_id, expires_at, email_at) VALUES ($1, $2, $3, $4)', [
       sha256(token),
-      operator.id,
-      now() + this.config.sessionTtlS,
+      operator.rows[0].id,
+      t + this.config.pendingSessionTtlS,
+      t,
     ]);
+    await this.audit('login.email_verified');
     return token;
   }
 
+  // ----------------------------------------------------------------------- sessions
   async sessionFor(token: string | undefined): Promise<Session | null> {
     if (!token) return null;
-    const { rows } = await this.db.query<{ operator_id: number; email: string; mfa_at: number | null }>(
-      'SELECT s.operator_id, o.email, s.mfa_at FROM sessions s JOIN operators o ON o.id = s.operator_id ' +
+    const { rows } = await this.db.query<{
+      operator_id: number;
+      email: string;
+      email_at: number;
+      key_at: number | null;
+      key_expires_at: number | null;
+    }>(
+      'SELECT s.operator_id, o.email, s.email_at, s.key_at, k.expires_at AS key_expires_at FROM sessions s ' +
+        'JOIN operators o ON o.id = s.operator_id LEFT JOIN operator_keys k ON k.operator_id = s.operator_id ' +
         'WHERE s.token_hash = $1 AND s.expires_at > $2',
       [sha256(token), now()]
     );
     const row = rows[0];
-    return row ? { operatorId: row.operator_id, email: row.email, mfaAt: row.mfa_at } : null;
+    if (!row) return null;
+    const keyState: KeyState = row.key_expires_at == null ? 'none' : row.key_expires_at > now() ? 'active' : 'expired';
+    return {
+      operatorId: row.operator_id,
+      email: row.email,
+      emailAt: row.email_at,
+      keyAt: row.key_at,
+      keyState,
+      keyExpiresAt: row.key_expires_at,
+    };
   }
 
   async logout(token: string | undefined): Promise<void> {
     if (token) await this.db.query('DELETE FROM sessions WHERE token_hash = $1', [sha256(token)]);
   }
 
-  /** True when this session may use the dashboard. */
+  /** Signs every session out. For the command line, if you ever think a session was stolen. */
+  async revokeAll(): Promise<void> {
+    await this.db.query('DELETE FROM sessions');
+    await this.audit('sessions.revoked_from_command_line');
+  }
+
+  /** True when this session has entered a key that is still valid. */
   unlocked(session: Session | null): boolean {
-    if (!session) return false;
-    if (!this.config.requireMfa) return true;
-    return session.mfaAt !== null && now() - session.mfaAt < this.config.mfaWindowS;
+    return Boolean(session && session.keyAt !== null && session.keyState === 'active');
   }
 
-  // ----------------------------------------------------------------------- authenticator
-  async mfaStatus(operatorId: number): Promise<MfaStatus> {
-    const secret = await this.db.query<MfaRow>('SELECT * FROM mfa_secrets WHERE operator_id = $1', [operatorId]);
-    const row = secret.rows[0];
-    const left = await this.db.query<{ n: number }>(
-      'SELECT COUNT(*)::int AS n FROM mfa_recovery_codes WHERE operator_id = $1 AND used_at IS NULL',
-      [operatorId]
-    );
-    const enrolled = row?.confirmed_at != null;
-    return {
-      enrolled,
-      pending: Boolean(row) && !enrolled,
-      recoveryCodesLeft: enrolled ? left.rows[0]!.n : 0,
-      lockedForS: row ? Math.max(0, Math.floor(row.locked_until - now())) : 0,
-    };
-  }
-
-  /** Step 1 of setup. The caller has re-checked the password, so a stolen session can't enroll a thief's phone. */
-  async mfaBegin(operatorId: number, email: string): Promise<{ secret: string; otpauthUri: string }> {
-    const secret = totp.newSecret();
+  // ----------------------------------------------------------------------- step 3: the key
+  async verifyKey(session: Session, token: string, keyInput: unknown): Promise<void> {
+    if (session.keyState !== 'active') {
+      throw new UserError(
+        session.keyState === 'expired'
+          ? 'Your key has expired. Reset it with your email to get a new one.'
+          : "You don't have a key yet. Create one with your email.",
+        403
+      );
+    }
+    const t = now();
+    const given = typeof keyInput === 'string' ? keyInput.trim() : '';
+    let problem: string | null = null;
     await this.db.transaction(async (tx) => {
-      const row = await tx.query<MfaRow>('SELECT * FROM mfa_secrets WHERE operator_id = $1 FOR UPDATE', [operatorId]);
-      if (row.rows[0]?.confirmed_at != null) throw new UserError('An authenticator is already set up on this account.');
-      await tx.query('DELETE FROM mfa_secrets WHERE operator_id = $1', [operatorId]);
-      await tx.query('INSERT INTO mfa_secrets (operator_id, secret_enc, created_at) VALUES ($1, $2, $3)', [
-        operatorId,
-        seal(secret, this.config.dataKey),
-        now(),
+      const op = await tx.query<{ key_failures: number; key_locked_until: number }>(
+        'SELECT key_failures, key_locked_until FROM operators WHERE id = $1 FOR UPDATE',
+        [session.operatorId]
+      );
+      const lock = op.rows[0]!;
+      if (lock.key_locked_until > t) {
+        problem = `Too many wrong keys. Try again in ${Math.floor((lock.key_locked_until - t) / 60) + 1} minutes.`;
+        return;
+      }
+      const stored = await tx.query<{ key_hash: string }>('SELECT key_hash FROM operator_keys WHERE operator_id = $1', [
+        session.operatorId,
       ]);
+      if (stored.rows[0] && equal(sha256(given), stored.rows[0].key_hash)) {
+        await tx.query('UPDATE operators SET key_failures = 0, key_locked_until = 0 WHERE id = $1', [session.operatorId]);
+        await tx.query('UPDATE sessions SET key_at = $1, expires_at = $2 WHERE token_hash = $3', [
+          t,
+          t + this.config.sessionTtlS,
+          sha256(token),
+        ]);
+        return;
+      }
+      const failures = lock.key_failures + 1;
+      const lockedUntil = failures >= MAX_KEY_FAILURES ? t + LOCK_S : 0;
+      await tx.query('UPDATE operators SET key_failures = $1, key_locked_until = $2 WHERE id = $3', [
+        lockedUntil ? 0 : failures,
+        lockedUntil,
+        session.operatorId,
+      ]);
+      problem = "That key isn't right.";
     });
-    return { secret, otpauthUri: totp.provisioningUri(secret, email) };
-  }
-
-  /** Finishes setup with the first code from the app. Returns the recovery codes, shown once. */
-  mfaConfirm(operatorId: number, token: string, code: string): Promise<string[]> {
-    return this.attempt(operatorId, token, code, true);
-  }
-
-  /** Unlocks this session with an authenticator code or a recovery code. */
-  async mfaVerify(operatorId: number, token: string, code: string): Promise<void> {
-    await this.attempt(operatorId, token, code, false);
+    if (problem) {
+      await this.audit(String(problem).startsWith('Too many') ? 'key.refused' : 'key.failed');
+      throw new UserError(problem, 401);
+    }
+    await this.audit('key.unlocked');
   }
 
   /**
-   * Checks a code. Success unlocks the session (and, when enrolling, makes the recovery codes).
-   * Wrong guesses are counted and lock the account for 15 minutes after five in a row. The counter
-   * is committed before the error is raised, so a wrong guess always counts.
+   * Makes a new key. `rotate` needs a session that already entered the current key. `reset` needs only the emailed
+   * code, for a lost or expired key. Both sign every other session out and email a notice. The key is returned once.
    */
-  private async attempt(operatorId: number, token: string, code: string, enrolling: boolean): Promise<string[]> {
+  async issueKey(session: Session, token: string, mode: 'rotate' | 'reset'): Promise<{ key: string; expiresAt: number }> {
+    if (mode === 'rotate' && !this.unlocked(session)) throw new UserError(LOCKED_MESSAGE, 403);
     const t = now();
-    let problem: string | null = null;
-    let recovery: string[] = [];
-    let usedRecovery = false;
+    const key = KEY_PREFIX + randomToken(24);
+    const expiresAt = t + this.config.keyTtlS;
     await this.db.transaction(async (tx) => {
-      const found = await tx.query<MfaRow>('SELECT * FROM mfa_secrets WHERE operator_id = $1 FOR UPDATE', [operatorId]);
-      const row = found.rows[0];
-      if (!row || (row.confirmed_at != null) === enrolling) {
-        problem = enrolling ? 'Start the authenticator setup first.' : 'Set up your authenticator first.';
-        return;
-      }
-      if (row.locked_until > t) {
-        problem = `Too many wrong codes. Try again in ${Math.floor((row.locked_until - t) / 60) + 1} minutes.`;
-        return;
-      }
-      const secret = open(row.secret_enc, this.config.dataKey);
-      let step = secret ? totp.matchCode(secret, code, t * 1000, row.last_step) : null;
-      if (step === null && !enrolling) {
-        const digest = totp.hashRecovery(code);
-        if (digest) {
-          const used = await tx.query(
-            'UPDATE mfa_recovery_codes SET used_at = $1 WHERE operator_id = $2 AND code_hash = $3 AND used_at IS NULL',
-            [t, operatorId, digest]
-          );
-          usedRecovery = used.rowCount > 0;
-        }
-      }
-      if (step === null && !usedRecovery) {
-        const failures = row.failures + 1;
-        const lockedUntil = failures >= MAX_FAILURES ? t + LOCK_S : 0;
-        await tx.query('UPDATE mfa_secrets SET failures = $1, locked_until = $2 WHERE operator_id = $3', [
-          lockedUntil ? 0 : failures,
-          lockedUntil,
-          operatorId,
-        ]);
-        problem = "That code isn't right. Check the time on your phone and try the newest code.";
-        return;
-      }
-      step = step ?? row.last_step;
       await tx.query(
-        'UPDATE mfa_secrets SET failures = 0, locked_until = 0, last_step = $1, ' +
-          'confirmed_at = COALESCE(confirmed_at, $2) WHERE operator_id = $3',
-        [step, t, operatorId]
+        'INSERT INTO operator_keys (operator_id, key_hash, created_at, expires_at) VALUES ($1, $2, $3, $4) ' +
+          'ON CONFLICT (operator_id) DO UPDATE SET key_hash = EXCLUDED.key_hash, created_at = EXCLUDED.created_at, expires_at = EXCLUDED.expires_at',
+        [session.operatorId, sha256(key), t, expiresAt]
       );
-      if (enrolling) {
-        recovery = totp.newRecoveryCodes();
-        await tx.query('DELETE FROM mfa_recovery_codes WHERE operator_id = $1', [operatorId]);
-        for (const r of recovery) {
-          await tx.query('INSERT INTO mfa_recovery_codes (operator_id, code_hash) VALUES ($1, $2)', [
-            operatorId,
-            totp.hashRecovery(r),
-          ]);
-        }
-      }
-      await tx.query('UPDATE sessions SET mfa_at = $1 WHERE token_hash = $2', [t, sha256(token)]);
+      await tx.query('UPDATE operators SET key_failures = 0, key_locked_until = 0 WHERE id = $1', [session.operatorId]);
+      await tx.query('DELETE FROM sessions WHERE operator_id = $1 AND token_hash <> $2', [session.operatorId, sha256(token)]);
+      await tx.query('UPDATE sessions SET key_at = $1, expires_at = $2 WHERE token_hash = $3', [
+        t,
+        t + this.config.sessionTtlS,
+        sha256(token),
+      ]);
     });
-    if (problem) {
-      await this.audit(String(problem).includes("isn't right") ? 'mfa.failed' : 'mfa.refused');
-      throw new UserError(problem);
-    }
-    await this.audit(enrolling ? 'mfa.enrolled' : usedRecovery ? 'mfa.recovery_code_used' : 'mfa.unlocked');
-    return recovery;
+    await this.audit(mode === 'rotate' ? 'key.rotated' : 'key.reset');
+    await this.mailer
+      .send({
+        to: session.email,
+        subject: mode === 'rotate' ? 'Your DevForge access key was rotated' : 'Your DevForge access key was reset',
+        text:
+          `Your access key was ${mode === 'rotate' ? 'rotated' : 'reset'} just now, and every other session was signed out.\n` +
+          `The new key expires in ${Math.round(this.config.keyTtlS / 86400)} days.\n\n` +
+          `If that wasn't you, treat your email account as compromised, secure it, then reset the key again.`,
+      })
+      .catch((err) => console.error('could not send the key notice', err));
+    return { key, expiresAt };
   }
 }

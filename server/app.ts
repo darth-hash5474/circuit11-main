@@ -4,13 +4,14 @@ import { Hono } from 'hono';
 import type { Context } from 'hono';
 import { bodyLimit } from 'hono/body-limit';
 import { deleteCookie, getCookie, setCookie } from 'hono/cookie';
-import { Auth, MFA_REQUIRED_MESSAGE } from './auth.ts';
+import { Auth, LOCKED_MESSAGE } from './auth.ts';
 import type { Session } from './auth.ts';
 import type { Config } from './config.ts';
 import { UserError } from './errors.ts';
 import { Links } from './links.ts';
 import { RateLimiter } from './ratelimit.ts';
 import { loadRedirects } from './redirects.ts';
+import { signSsoToken } from './sso.ts';
 import { serveNotFound, serveStatic } from './static.ts';
 
 export const SESSION_COOKIE = 'ps_session';
@@ -27,7 +28,8 @@ export interface Deps {
 
 export function createApp({ config, auth, links }: Deps): Hono<Env> {
   const app = new Hono<Env>();
-  const loginLimits = new RateLimiter(10, 900, 100); // failed logins and wrong codes, per address
+  const loginLimits = new RateLimiter(10, 900, 100); // wrong codes and wrong keys, per address
+  const codeLimits = new RateLimiter(5, 900, 30); // code requests, per address
   const redirects = loadRedirects(config.staticDir);
 
   const clientIp = (c: Context<Env>): string => {
@@ -89,7 +91,7 @@ export function createApp({ config, auth, links }: Deps): Hono<Env> {
   };
   const needUnlocked = (c: Context<Env>): Session => {
     const { session } = needSession(c);
-    if (!auth.unlocked(session)) throw new UserError(MFA_REQUIRED_MESSAGE, 403);
+    if (!auth.unlocked(session)) throw new UserError(LOCKED_MESSAGE, 403);
     return session;
   };
   /** Wrong guesses from one address are counted together, so guessing codes can't dodge the lockout. */
@@ -104,13 +106,7 @@ export function createApp({ config, auth, links }: Deps): Hono<Env> {
     }
   };
 
-  app.post('/api/auth/login', async (c) => {
-    const body = await readJson(c);
-    const token = await guarded(c, async () => {
-      const made = await auth.login(text(body.email, 254), text(body.password));
-      if (!made) throw new UserError("That email and password don't match.", 401);
-      return made;
-    });
+  const startCookie = (c: Context<Env>, token: string): void => {
     setCookie(c, SESSION_COOKIE, token, {
       httpOnly: true,
       sameSite: 'Lax',
@@ -118,7 +114,43 @@ export function createApp({ config, auth, links }: Deps): Hono<Env> {
       path: '/',
       maxAge: config.sessionTtlS,
     });
+  };
+
+  // Step 1. The same answer whether or not the address is the operator's, so it can't be used to probe.
+  app.post('/api/auth/email', async (c) => {
+    const body = await readJson(c);
+    if (!codeLimits.allow(clientIp(c))) throw new UserError('Too many requests. Please wait 15 minutes and try again.', 429);
+    // Not awaited: the reply takes the same time for any address.
+    void auth.requestCode(text(body.email, 254)).catch((err) => console.error('could not send a sign-in code', err));
+    return c.json({ ok: true, message: 'If that address can sign in, a code is on its way.' });
+  });
+
+  // Step 2. The emailed code starts a session that is still locked.
+  app.post('/api/auth/email/verify', async (c) => {
+    const body = await readJson(c);
+    const token = await guarded(c, () => auth.verifyCode(text(body.email, 254), text(body.code, 20)));
+    startCookie(c, token);
     return c.json({ ok: true });
+  });
+
+  // Step 3. The access key unlocks the dashboard.
+  app.post('/api/auth/key', async (c) => {
+    const { session, token } = needSession(c);
+    const body = await readJson(c);
+    await guarded(c, () => auth.verifyKey(session, token, text(body.key, 100)));
+    return c.json({ unlocked: true });
+  });
+
+  // Rotate while signed in with the current key.
+  app.post('/api/auth/key/rotate', async (c) => {
+    const { session, token } = needSession(c);
+    return c.json(await auth.issueKey(session, token, 'rotate'));
+  });
+
+  // Lost or expired key: the emailed code from step 2 is the proof, so nothing else is needed.
+  app.post('/api/auth/key/reset', async (c) => {
+    const { session, token } = needSession(c);
+    return c.json(await auth.issueKey(session, token, 'reset'));
   });
 
   app.post('/api/auth/logout', async (c) => {
@@ -130,40 +162,25 @@ export function createApp({ config, auth, links }: Deps): Hono<Env> {
   app.get('/api/auth/me', async (c) => {
     const session = c.get('session');
     if (!session) return c.json({ authenticated: false });
+    const left = session.keyExpiresAt === null ? null : Math.floor((session.keyExpiresAt - Date.now() / 1000) / 86400);
     return c.json({
       authenticated: true,
       email: session.email,
       unlocked: auth.unlocked(session),
-      mfa: { ...(await auth.mfaStatus(session.operatorId)), required: config.requireMfa },
+      key: { state: session.keyState, expiresAt: session.keyExpiresAt, daysLeft: left },
+      apps: auth.unlocked(session) ? Object.keys(config.ssoApps) : [],
     });
   });
 
-  app.post('/api/auth/mfa/begin', async (c) => {
-    const { session } = needSession(c);
-    const body = await readJson(c);
-    return c.json(
-      await guarded(c, async () => {
-        if (!(await auth.authenticate(session.email, text(body.password)))) {
-          throw new UserError("That password isn't right.");
-        }
-        const made = await auth.mfaBegin(session.operatorId, session.email);
-        return { secret: made.secret, otpauthUri: made.otpauthUri };
-      })
-    );
-  });
-
-  app.post('/api/auth/mfa/confirm', async (c) => {
-    const { session, token } = needSession(c);
-    const body = await readJson(c);
-    const recoveryCodes = await guarded(c, () => auth.mfaConfirm(session.operatorId, token, text(body.code, 20)));
-    return c.json({ recoveryCodes, unlocked: true });
-  });
-
-  app.post('/api/auth/mfa/verify', async (c) => {
-    const { session, token } = needSession(c);
-    const body = await readJson(c);
-    await guarded(c, () => auth.mfaVerify(session.operatorId, token, text(body.code, 20)));
-    return c.json({ unlocked: true });
+  // Hands a short-lived signed token to another app, so one sign-in here opens it (see sso.ts).
+  app.post('/api/sso/:app', async (c) => {
+    const session = needUnlocked(c);
+    const name = c.req.param('app') ?? '';
+    const target = Object.hasOwn(config.ssoApps, name) ? config.ssoApps[name] : undefined;
+    if (!target) throw new UserError('That app is not connected.', 404);
+    const token = signSsoToken(name, session.email, target.secret, session.keyExpiresAt ?? 0);
+    await auth.audit('sso.issued', { app: name });
+    return c.json({ url: `${target.url}?token=${encodeURIComponent(token)}` });
   });
 
   // ----------------------------------------------------------------------- the links

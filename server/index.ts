@@ -4,13 +4,15 @@ import { createApp } from './app.ts';
 import { Auth } from './auth.ts';
 import { loadConfig } from './config.ts';
 import { Links } from './links.ts';
+import { makeMailer } from './mailer.ts';
 import { migrate } from './migrations.ts';
 import { openDb } from './open-db.ts';
 
 const config = loadConfig();
 const db = await openDb(config);
 await migrate(db);
-const auth = new Auth(db, config);
+const auth = new Auth(db, config, makeMailer(config));
+await auth.ensureOperator();
 const links = new Links(db);
 await links.seedDefaults();
 
