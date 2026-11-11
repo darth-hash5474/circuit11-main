@@ -136,7 +136,7 @@ export const GUIDES: Guide[] = [
     slug: 'small-business-website-checklist',
     title: 'Small Business Website Checklist: 12 Things to Check',
     description:
-      'A practical checklist for small business websites: speed on a phone, clear contact details, accurate hours, a clear next step, security and more. Check your site in ten minutes.',
+      'A practical checklist for small business websites: phone speed, contact details, accurate hours, a clear next step and security. Check your site in ten minutes.',
     h1: 'A small business website checklist',
     published: '2026-11-09',
     updated: '2026-11-09',

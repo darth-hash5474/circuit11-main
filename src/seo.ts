@@ -4,6 +4,11 @@
 
 import { EMAIL, SHARE_IMAGE, SHARE_IMAGE_ALT, SITE_NAME, SITE_URL } from './site';
 import { FAQS } from './data/faqs';
+import {
+  AREAS, GUIDES, HUBS, INDUSTRIES, SERVICES, areaPath, findArea, findGuide, findIndustry, findService,
+  guidePath, industryPath, servicePath,
+} from './data/seo/registry';
+import type { Faq } from './data/seo/types';
 
 const INDEX_ROBOTS = 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
 const NOINDEX_ROBOTS = 'noindex, nofollow';
@@ -19,7 +24,10 @@ export type PageConfig = {
   // Pages with this get the JSON-LD graph.
   orgDescription?: string;
   faq?: boolean;
+  // Extra JSON-LD nodes (Service, Article, BreadcrumbList, FAQPage...) for generated pages.
+  graph?: Record<string, unknown>[];
   noindex?: boolean;
+  ogType?: 'website' | 'article';
   // Only title, description, and robots — no canonical/OG/Twitter tags.
   minimal?: boolean;
 };
@@ -96,9 +104,109 @@ export const PAGES: Record<string, PageConfig> = {
   },
 };
 
-export function getPage(pathname: string): PageConfig {
-  return PAGES[pathname] || PAGES[404];
+const crumbs = (items: [name: string, path: string][]) => ({
+  '@type': 'BreadcrumbList',
+  itemListElement: items.map(([name, path], i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name,
+    item: SITE_URL + (path === '/' ? '/' : path),
+  })),
+});
+
+const faqNode = (path: string, faqs: Faq[]) => ({
+  '@type': 'FAQPage',
+  '@id': `${SITE_URL}${path}#faq`,
+  mainEntity: faqs.map(({ question, answer }) => ({
+    '@type': 'Question',
+    name: question,
+    acceptedAnswer: { '@type': 'Answer', text: answer },
+  })),
+});
+
+// Adds the brand to a title only when it still fits in a search result.
+const brand = (t: string) => (t.length + 15 <= 66 ? `${t} | DevForge ICT` : t);
+
+const ORG_REF = { '@id': `${SITE_URL}/#organization` };
+
+function generatedPage(pathname: string): PageConfig | undefined {
+  const [, section, slug] = pathname.split('/');
+  const base = { orgDescription: ORG_DESCRIPTION };
+
+  if (pathname === '/industries')
+    return { ...base, title: 'Websites for Kansas Industries | DevForge ICT', description: 'Websites and software for Kansas farms, salons, restaurants, contractors, auto shops, retail, wellness practices and churches. Pick your industry to see what your site needs.', graph: [crumbs([['Home', '/'], ['Industries', '/industries']])] };
+  if (pathname === '/areas')
+    return { ...base, title: 'Web Developer Serving Wichita & All of Kansas | DevForge ICT', description: 'Websites and software for small businesses in Wichita, Newton, Hutchinson, Salina, Manhattan, Topeka, Lawrence, Dodge City, Garden City and across Kansas, by Zoom and email.', graph: [crumbs([['Home', '/'], ['Kansas', '/areas']])] };
+  if (pathname === '/guides')
+    return { ...base, title: 'Small Business Website Guides | DevForge ICT', description: 'Plain-language guides for Kansas small businesses: what a website costs, setting up a Google Business Profile, a website checklist, and Facebook versus a website.', graph: [crumbs([['Home', '/'], ['Guides', '/guides']])] };
+
+  if (section === 'services') {
+    const s = findService(slug);
+    if (!s) return undefined;
+    const path = servicePath(s.slug);
+    return {
+      ...base, title: brand(s.title), description: s.description,
+      graph: [
+        { '@type': 'Service', '@id': `${SITE_URL}${path}#service`, name: s.name, serviceType: s.name, description: s.description, url: SITE_URL + path, provider: ORG_REF, areaServed: AREA_SERVED },
+        crumbs([['Home', '/'], ['Services', '/services'], [s.name, path]]),
+        faqNode(path, s.faqs),
+      ],
+    };
+  }
+  if (section === 'industries') {
+    const s = findIndustry(slug);
+    if (!s) return undefined;
+    const path = industryPath(s.slug);
+    return {
+      ...base, title: brand(s.title), description: s.description,
+      graph: [
+        { '@type': 'WebPage', '@id': `${SITE_URL}${path}#page`, name: s.h1, description: s.description, url: SITE_URL + path, about: s.name, isPartOf: { '@id': `${SITE_URL}/#website` } },
+        crumbs([['Home', '/'], ['Industries', '/industries'], [s.name, path]]),
+        faqNode(path, s.faqs),
+      ],
+    };
+  }
+  if (section === 'areas') {
+    const a = findArea(slug);
+    if (!a) return undefined;
+    const path = areaPath(a.slug);
+    return {
+      ...base, title: brand(a.title), description: a.description,
+      graph: [
+        { '@type': 'Service', '@id': `${SITE_URL}${path}#service`, name: `Web design and software for ${a.name}, KS businesses`, description: a.description, url: SITE_URL + path, provider: ORG_REF, areaServed: { '@type': 'City', name: a.name, containedInPlace: { '@type': 'State', name: 'Kansas' }, geo: { '@type': 'GeoCoordinates', latitude: a.lat, longitude: a.lon } } },
+        crumbs([['Home', '/'], ['Kansas', '/areas'], [a.name, path]]),
+        faqNode(path, a.faqs),
+      ],
+    };
+  }
+  if (section === 'guides') {
+    const g = findGuide(slug);
+    if (!g) return undefined;
+    const path = guidePath(g.slug);
+    return {
+      ...base, title: brand(g.title), description: g.description, ogType: 'article',
+      graph: [
+        { '@type': 'Article', '@id': `${SITE_URL}${path}#article`, headline: g.h1, description: g.description, datePublished: g.published, dateModified: g.updated, mainEntityOfPage: SITE_URL + path, author: ORG_REF, publisher: ORG_REF, image: SITE_URL + SHARE_IMAGE },
+        crumbs([['Home', '/'], ['Guides', '/guides'], [g.h1, path]]),
+        faqNode(path, g.faqs),
+      ],
+    };
+  }
+  return undefined;
 }
+
+export function getPage(pathname: string): PageConfig {
+  return PAGES[pathname] || generatedPage(pathname) || (PAGES[404] as PageConfig);
+}
+
+// Every generated path, for tests.
+export const GENERATED_PATHS = [
+  ...HUBS,
+  ...SERVICES.map((s) => servicePath(s.slug)),
+  ...INDUSTRIES.map((s) => industryPath(s.slug)),
+  ...AREAS.map((s) => areaPath(s.slug)),
+  ...GUIDES.map((s) => guidePath(s.slug)),
+];
 
 export function headTags(pathname: string): HeadTag[] {
   const page = getPage(pathname);
@@ -116,7 +224,7 @@ export function headTags(pathname: string): HeadTag[] {
 
   tags.push(
     { tag: 'link', attrs: { rel: 'canonical', href: url } },
-    { tag: 'meta', attrs: { property: 'og:type', content: 'website' } },
+    { tag: 'meta', attrs: { property: 'og:type', content: page.ogType || 'website' } },
     { tag: 'meta', attrs: { property: 'og:site_name', content: SITE_NAME } },
     { tag: 'meta', attrs: { property: 'og:url', content: url } },
     { tag: 'meta', attrs: { property: 'og:title', content: ogTitle } },
@@ -211,6 +319,8 @@ function jsonLd(page: PageConfig) {
       },
     },
   ];
+
+  if (page.graph) graph.push(...page.graph);
 
   if (page.faq) {
     graph.push({

@@ -6,7 +6,7 @@ export const SERVICES: Service[] = [
     name: 'Website design',
     title: 'Website Design for Kansas Small Businesses',
     description:
-      'Fast, custom websites for Kansas small businesses. Built to load quickly on a phone, set up to be found on Google, and yours to keep. Wichita-based, serving all of Kansas over Zoom.',
+      'Fast, custom websites for Kansas small businesses. Quick on a phone, set up for Google, and yours to keep. Wichita-based, working over Zoom statewide.',
     h1: 'Website design for Kansas small businesses',
     lede: 'A custom website that loads fast on a phone, says plainly what you do, and sends customers to your phone or inbox. Built in Wichita, yours to keep.',
     sections: [
@@ -81,7 +81,7 @@ export const SERVICES: Service[] = [
     name: 'Custom web apps',
     title: 'Custom Web Applications & Business Software in Kansas',
     description:
-      'Custom web applications for Kansas businesses: customer logins, online payments, booking and staff dashboards, built once and owned by you. Wichita-based development, remote across Kansas.',
+      'Custom web apps for Kansas businesses: customer logins, online payments, booking and staff dashboards you own. Built in Wichita, remote statewide.',
     h1: 'Custom web applications and business software for Kansas businesses',
     lede: 'When a brochure site is not enough: customer logins, online payments, appointment booking or a private staff dashboard, built around how your business works.',
     sections: [
@@ -151,7 +151,7 @@ export const SERVICES: Service[] = [
     name: 'Local SEO',
     title: 'Local SEO for Kansas Small Businesses',
     description:
-      'Local search setup for Kansas small businesses: site structure, fast pages, Google Business Profile guidance and the signals that help nearby customers find you. No ranking promises, just solid groundwork.',
+      'Local search setup for Kansas small businesses: site structure, fast pages and Google Business Profile guidance so nearby customers find you. No ranking promises.',
     h1: 'Local SEO for Kansas small businesses',
     lede: 'Help the people who are searching for what you do, in your town, find your business instead of a competitor. Honest groundwork, no ranking guarantees.',
     sections: [
@@ -221,7 +221,7 @@ export const SERVICES: Service[] = [
     name: 'Website care plans',
     title: 'Website Care & Maintenance Plans for Small Businesses',
     description:
-      'Optional care plans for your website: hosting, uptime monitoring, small monthly updates and priority support. Kansas-based, cancel any time. Available for any DevForge ICT project.',
+      'Optional website care plans: hosting, uptime monitoring, small monthly updates and priority support. Kansas-based, cancel any time.',
     h1: 'Website care and maintenance plans',
     lede: 'Keep your site running, current and fast without thinking about it. Hosting, monitoring, small updates and a person to call.',
     sections: [

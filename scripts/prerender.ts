@@ -5,6 +5,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import type * as EntryServer from '../src/entry-server';
+import { generatedRoutes, sitemapXml } from '../src/data/seo/registry';
+import { SITE_URL } from '../src/site';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(root, 'dist');
@@ -21,6 +23,7 @@ const ROUTES: [url: string, file: string][] = [
   ['/success', 'success/index.html'],
   ['/dashboard', 'dashboard/index.html'],
   ['/404', '404.html'],
+  ...generatedRoutes().map((r): [string, string] => [r.path, `${r.path.slice(1)}/index.html`]),
 ];
 
 const { render, headTags, headTagsToHtml }: typeof EntryServer = await import(
@@ -38,5 +41,8 @@ for (const [url, file] of ROUTES) {
   fs.writeFileSync(out, html);
   console.log(`prerendered ${url} -> dist/${file}`);
 }
+
+fs.writeFileSync(path.join(dist, 'sitemap.xml'), sitemapXml(SITE_URL));
+console.log('wrote dist/sitemap.xml');
 
 fs.rmSync(ssrDir, { recursive: true, force: true });

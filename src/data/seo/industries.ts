@@ -7,7 +7,7 @@ export const INDUSTRIES: Industry[] = [
     singular: 'farm or ranch',
     title: 'Websites for Kansas Farms, Ranches & Farm Stands',
     description:
-      'Simple, fast websites for Kansas farms, ranches, farm stands and agritourism: seasonal hours, directions to rural addresses, product listings and inquiry forms. Built by a Kansas small business.',
+      'Simple, fast websites for Kansas farms, ranches and farm stands: seasonal hours, rural directions, products and inquiry forms. Built by a Kansas small business.',
     h1: 'Websites for Kansas farms, ranches and farm stands',
     lede: 'Whether you sell beef, sweet corn or pumpkins, or run custom work for neighbors, a clear website means customers find you, know when you are open and can get to a farm road that GPS does not understand.',
     needs: [
@@ -65,7 +65,7 @@ export const INDUSTRIES: Industry[] = [
     singular: 'salon or barbershop',
     title: 'Websites for Kansas Salons & Barbershops',
     description:
-      'Websites and online booking for Kansas salons and barbershops: service menus with prices, stylist profiles, photo galleries and a booking flow that fills your chairs. Wichita-based, serving all of Kansas.',
+      'Websites and online booking for Kansas salons and barbershops: priced service menus, stylist profiles, galleries and easy booking. Wichita-based, statewide.',
     h1: 'Websites and online booking for Kansas salons and barbershops',
     lede: 'Your chairs are your business. A good salon website shows your work, answers "how much?" before the phone rings and makes booking a thirty-second job on a phone.',
     needs: [
@@ -123,7 +123,7 @@ export const INDUSTRIES: Industry[] = [
     singular: 'coffee shop or restaurant',
     title: 'Websites for Kansas Coffee Shops & Restaurants',
     description:
-      'Fast websites for Kansas coffee shops and restaurants: a readable menu, accurate hours, online ordering links, catering inquiries and directions. Wichita-based, serving all of Kansas.',
+      'Fast websites for Kansas coffee shops and restaurants: a readable menu, accurate hours, ordering links, catering inquiries and directions. Wichita-based.',
     h1: 'Websites for Kansas coffee shops and restaurants',
     lede: 'Hungry people are impatient. Your site has to show the menu, say whether you are open right now and get them through the door, all inside a few seconds on a phone.',
     needs: [
@@ -181,7 +181,7 @@ export const INDUSTRIES: Industry[] = [
     singular: 'contractor or trades business',
     title: 'Websites for Kansas Contractors, Plumbers & HVAC Companies',
     description:
-      'Websites for Kansas contractors and trades: service-area pages, estimate request forms, project photos and click-to-call. Built to be found when homeowners search for help nearby.',
+      'Websites for Kansas contractors and trades: service-area pages, estimate forms, project photos and click-to-call, built to be found by nearby homeowners.',
     h1: 'Websites for Kansas contractors, plumbers, electricians and HVAC companies',
     lede: 'People looking for a tradesperson are usually in a hurry and comparing three businesses at once. The site that answers fastest, and looks like a real local company, gets the call.',
     needs: [
@@ -239,7 +239,7 @@ export const INDUSTRIES: Industry[] = [
     singular: 'auto repair shop',
     title: 'Websites for Kansas Auto Repair & Body Shops',
     description:
-      'Websites for Kansas auto repair and body shops: services, makes you work on, appointment requests, warranty details and reviews. Fast pages that win searches from drivers nearby.',
+      'Websites for Kansas auto repair and body shops: services, makes you work on, appointment requests, warranty details and reviews. Fast pages for nearby drivers.',
     h1: 'Websites for Kansas auto repair and body shops',
     lede: 'Drivers search when something is already wrong. Your site should show you work on their make, explain what you offer and let them request an appointment without a phone tag.',
     needs: [
@@ -297,7 +297,7 @@ export const INDUSTRIES: Industry[] = [
     singular: 'retail or boutique shop',
     title: 'Websites for Kansas Retail & Boutique Shops',
     description:
-      'Websites for Kansas retail and boutique shops: hours, featured products, events, local pickup and simple online payment without a heavy store subscription. Wichita-based, serving all of Kansas.',
+      'Websites for Kansas retail and boutique shops: hours, featured products, events, local pickup and simple online payment, with no heavy store subscription.',
     h1: 'Websites for Kansas retail and boutique shops',
     lede: 'Your shop is a reason to come into town. A website should make people feel that, show what is new and help them plan a visit, with online sales only if you actually want them.',
     needs: [
@@ -355,7 +355,7 @@ export const INDUSTRIES: Industry[] = [
     singular: 'health or wellness practice',
     title: 'Websites for Kansas Chiropractors, Massage & Wellness Practices',
     description:
-      'Websites for Kansas chiropractors, massage therapists and wellness practices: clear services, calm design, new-patient information and appointment requests that respect privacy.',
+      'Websites for Kansas chiropractors, massage therapists and wellness practices: clear services, new-patient info and appointment requests that respect privacy.',
     h1: 'Websites for Kansas health and wellness practices',
     lede: 'People look for a practitioner carefully and often while in pain or stress. A calm, clear site that explains what you do and how to start makes that first step easier.',
     needs: [
@@ -413,7 +413,7 @@ export const INDUSTRIES: Industry[] = [
     singular: 'church or nonprofit',
     title: 'Websites for Kansas Churches & Nonprofits',
     description:
-      'Websites for Kansas churches and nonprofits: service times, directions, event calendars, online giving links and volunteer signup. Clear, accessible and easy for volunteers to keep current.',
+      'Websites for Kansas churches and nonprofits: service times, directions, event calendars, giving links and volunteer signup, easy for volunteers to keep current.',
     h1: 'Websites for Kansas churches and nonprofits',
     lede: 'First-time visitors and new volunteers decide in a minute whether they will walk in. A welcoming, current site tells them when, where and what to expect.',
     needs: [
