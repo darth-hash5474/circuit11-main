@@ -1,6 +1,6 @@
 # DevForge ICT - Wichita, KS Web Studio & Software
 
-The marketing site for DevForge ICT, a Wichita, KS web studio that builds custom websites and web apps and also makes its own software (DeskFlyAI, an AI assistant for small-business websites). It's a **React app** (Vite + React Router + Tailwind CSS) that gets **prerendered to static HTML** at build time. Every page ships its real content and SEO tags, and React takes over in the browser. It's hosted on Fly.io behind a small dependency-free Node server (`server/server.ts`) that serves the pages, applies the redirects, and runs the contact form handler (`functions/api/contact.ts`), which sends the lead through Resend.
+The marketing site for DevForge ICT, a Wichita, KS web studio that builds custom websites and web apps and also makes its own software (DeskFlyAI, an AI assistant for small-business websites). It's a **React app** (Vite + React Router + Tailwind CSS) that gets **prerendered to static HTML** at build time. Every page ships its real content and SEO tags, and React takes over in the browser. It's hosted on Fly.io behind one Node server (`server/index.ts`, Hono) that serves the pages, applies the redirects, forwards old hostnames, runs the contact form handler (`functions/api/contact.ts`, which sends the lead through Resend) and hosts the private operator dashboard.
 
 ## Quick start
 
@@ -10,10 +10,10 @@ npm run dev       # dev server with hot reload (client-rendered, no prerender)
 npm run typecheck # type-check the app, scripts, configs, and Pages Function
 npm run build     # typecheck + production build + prerender -> dist/
 npm run preview   # serve dist/ locally (no contact form)
-npm run build:server && npm start   # the real production server on :8080, contact form included
+npm run build:server && npm start   # the real production bundle on :8080, contact form included
 ```
 
-`npm start` needs `RESEND_API_KEY` and `RESEND_FROM` in the environment for the contact form to actually send.
+`npm start` needs `RESEND_API_KEY` and `RESEND_FROM` in the environment for the contact form to actually send. In production the dashboard only turns on when `DATABASE_URL`, `DATA_KEY` and `OPERATOR_EMAIL` are also set; without them the site and contact form run normally and the log says which variables are missing.
 
 ## Project layout
 
@@ -32,7 +32,7 @@ npm run build:server && npm start   # the real production server on :8080, conta
 | `scripts/prerender.ts` | Runs after `vite build`. Renders each route to `dist/<route>/index.html` and `dist/404.html` |
 | `public/` | Copied to `dist/` as-is: `assets/`, `_redirects`, `robots.txt`, `sitemap.xml`, `CNAME` |
 | `functions/api/contact.ts` | Contact form handler. Validates the form and sends it with Resend |
-| `server/server.ts` | Production server for Fly.io (static pages, redirects, contact form) |
+| `server/index.ts` | The one server for Fly.io: static pages, redirects, hostnames, contact form, dashboard API |
 
 ## Demo sites
 
@@ -81,7 +81,7 @@ fly certs add devforgeict.com       # then add the DNS records it prints at your
 fly certs add www.devforgeict.com
 ```
 
-`server/server.ts` replaces what Cloudflare Pages used to do:
+`server/index.ts` replaces what Cloudflare Pages used to do:
 
 - **Clean URLs:** `/faq` serves `dist/faq/index.html`; unknown paths get `dist/404.html` with a 404.
 - **Redirects:** reads `dist/_redirects` (copied from `public/_redirects`), first matching rule wins.
@@ -123,4 +123,4 @@ The first sign-in has no key yet, so after the code you are offered **Create you
 
 Run locally: `npm run build`, then `npm run start:app`. Tests: `npm test` (embedded Postgres, no setup).
 
-**Production note:** `npm start` still runs the older Fly server (`server/server.ts`), which also handles the contact form. The dashboard needs `start:app`; the switch-over happens when the contact form moves into the new backend (Stage 2).
+**Production:** `npm start` runs the same server as `npm run start:app` from a single bundle (`dist-server/server.mjs`, built by `npm run build:server`; the Dockerfile does both). The old dependency-free `server/server.ts` is gone.

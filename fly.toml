@@ -1,5 +1,9 @@
 # DevForge ICT marketing site (devforgeict.com).
-# Secrets (set with `fly secrets set`, never committed): RESEND_API_KEY, RESEND_FROM, CONTACT_TO.
+# Secrets (set with `fly secrets set`, never committed):
+#   Contact form:  RESEND_API_KEY, RESEND_FROM (CONTACT_TO is below)
+#   Dashboard login (all five of these plus the two above must be set, or the dashboard stays OFF and only the site runs):
+#                  DATABASE_URL, DATA_KEY, OPERATOR_EMAIL
+#   Optional:      SSO_APPS (JSON of apps you can open from the dashboard), KEY_TTL_DAYS (default 20)
 app = "devforgeict"
 primary_region = "dfw"
 
@@ -11,6 +15,7 @@ primary_region = "dfw"
   CANONICAL_HOST = "devforgeict.com"
   REDIRECT_HOSTS = "www.devforgeict.com,prairiewebstudio.com,www.prairiewebstudio.com"
   CONTACT_TO = "contact@devforgeict.com"
+  TRUST_PROXY = "1" # Fly is the proxy: use its client address for rate limits
 
 [http_service]
   internal_port = 8080
