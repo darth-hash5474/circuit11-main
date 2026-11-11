@@ -25,6 +25,9 @@ export const HOME_TOWN = 'Wichita';
 
 export const NAV_LINKS: { to: string; label: string }[] = [
   { to: '/services', label: 'Services' },
+  { to: '/industries', label: 'Industries' },
+  { to: '/areas', label: 'Kansas' },
+  { to: '/guides', label: 'Guides' },
   { to: '/ai-assistant', label: 'AI Assistant' },
   { to: '/faq', label: 'FAQ' },
   { to: '/contact', label: 'Contact' },

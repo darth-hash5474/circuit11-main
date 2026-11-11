@@ -27,11 +27,11 @@ export default function Header() {
   }
 
   return (
-    <header className="sticky top-0 z-40 border-b border-ink-200/70 bg-white/90 backdrop-blur">
+    <header className="sticky top-0 z-40 border-b border-ink-200 bg-white">
       <div className="container-site flex h-16 items-center justify-between px-4 sm:px-6 lg:px-8">
         <Logo priority />
 
-        <nav className="hidden items-center gap-8 md:flex" aria-label="Primary">
+        <nav className="hidden items-center gap-5 xl:gap-7 lg:flex" aria-label="Primary">
           {HEADER_LINKS.map(({ to, label }) => (
             <Link key={to} to={to} className="nav-link inline-flex">
               {label}
@@ -40,12 +40,12 @@ export default function Header() {
           <Link to="/contact" className="btn-primary">Contact</Link>
         </nav>
 
-        <div className="flex items-center gap-2 md:hidden">
+        <div className="flex items-center gap-2 lg:hidden">
           <Link to="/contact" className="btn-primary px-4 py-2 text-xs">Contact</Link>
           <button
             ref={toggleRef}
             type="button"
-            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-ink-200 text-ink-700"
+            className="inline-flex h-11 w-11 shrink-0 items-center justify-center border border-ink-300 text-ink-700"
             aria-expanded={open}
             aria-controls="mobile-nav"
             aria-label={open ? 'Close navigation menu' : 'Open navigation menu'}
@@ -63,7 +63,7 @@ export default function Header() {
       <nav
         ref={navRef}
         id="mobile-nav"
-        className={`${open ? '' : 'hidden '}border-t border-ink-100 bg-white px-4 py-4 md:hidden`}
+        className={`${open ? '' : 'hidden '}border-t border-ink-100 bg-white px-4 py-4 lg:hidden`}
         aria-label="Mobile"
         inert={!open}
         onKeyDown={handleNavKeyDown}
@@ -71,7 +71,7 @@ export default function Header() {
         <ul className="flex flex-col gap-1">
           {HEADER_LINKS.map(({ to, label }) => (
             <li key={to}>
-              <Link to={to} className="nav-link flex rounded-lg px-3 py-2 hover:bg-brand-50">
+              <Link to={to} className="nav-link flex px-3 py-2 hover:bg-brand-50">
                 {label}
               </Link>
             </li>

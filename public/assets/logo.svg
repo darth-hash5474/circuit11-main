@@ -1,18 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" role="img" aria-hidden="true">
-  <defs>
-    <linearGradient id="logo-wing" x1="0%" y1="100%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#3482f6"/>
-      <stop offset="100%" stop-color="#bcdaff"/>
-    </linearGradient>
-  </defs>
-  <rect width="48" height="48" rx="11" fill="#0b1220"/>
-  <!-- blueprint grid -->
-  <g stroke="#8ec3ff" stroke-opacity="0.14" stroke-width="1">
-    <path d="M16 0V48M32 0V48M0 16H48M0 32H48"/>
-  </g>
-  <!-- delta-wing jet climbing out -->
-  <path d="M9 27 L39 9 L29 39 L22.5 28.5 Z" fill="url(#logo-wing)"/>
-  <path d="M39 9 L22.5 28.5" stroke="#0b1220" stroke-width="1.6" stroke-linecap="round"/>
-  <!-- runway-light trail -->
-  <path d="M6.5 41.5 L15 33" stroke="#fbbf24" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="2.4 3.2"/>
+  <rect width="48" height="48" rx="6" fill="#0d1828"/>
+  <path d="M10 28 L38 10 L29 38 L23 29 Z" fill="#ffffff"/>
+  <path d="M38 10 L23 29" stroke="#0d1828" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M7 41 L16 33" stroke="#d9ad43" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="2.6 3.4"/>
 </svg>

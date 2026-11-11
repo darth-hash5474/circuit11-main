@@ -1,213 +1,152 @@
 import { Link } from 'react-router';
 import HowWeMeet from '../components/HowWeMeet';
+import { AREAS, INDUSTRIES, SERVICES, areaPath, industryPath, servicePath } from '../data/seo/registry';
 
-const WHY_US = [
-  {
-    title: 'Loads in a Snap',
-    body: 'No clunky page-builders or heavy plugins — just clean, lightweight pages that open quick on any phone or computer.',
-    icon: <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />,
-  },
-  {
-    title: 'Easy to Find on Google',
-    body: 'We set things up so customers nearby find you first — with your name, hours, and location right where Google looks.',
-    icon: (
-      <>
-        <circle cx="12" cy="12" r="10" />
-        <path d="M12 6v6l4 2" />
-      </>
-    ),
-  },
-  {
-    title: 'Works for Everyone',
-    body: 'Built so every customer can use your site with ease — readable, easy to tap, and friendly to screen readers from day one.',
-    icon: <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />,
-  },
+// Kansas outline in lon/lat, drawn to scale so each town sits where it really is.
+const OUTLINE: [number, number][] = [
+  [-102.05, 40.0], [-95.31, 40.0], [-94.9, 39.55], [-94.6, 39.15], [-94.62, 37.0], [-102.05, 37.0],
 ];
+// Labels that would collide or run off the edge sit on the left of their dot, or above it.
+const LEFT = new Set(['hutchinson', 'topeka', 'lawrence', 'manhattan', 'salina', 'garden-city', 'dodge-city']);
+const ABOVE = new Set(['newton']);
+const X0 = -102.05, Y0 = 40.0, SX = 0.7826 * 62, SY = 62;
+const px = (lon: number) => 12 + (lon - X0) * SX;
+const py = (lat: number) => 12 + (Y0 - lat) * SY;
 
-const HIGHLIGHTS = [
-  ['Wichita, KS', 'Kansas-Made, Not Outsourced'],
-  ['You Own It', 'Custom Builds, No License Fees'],
-  ['Zoom & Email', 'No Drive Required'],
-  ['1 Business Day', 'We Get Back to You'],
-];
-
-const PATHS = [
-  {
-    icon: '/assets/build.svg',
-    title: 'Need people to log in, pay, or book something?',
-    body: 'If your business needs members to sign up, customers to pay online, or staff to manage things from a private dashboard, you need a custom web application.',
-    to: '/services#multi-layer',
-    cta: 'See Web App Examples',
-  },
-  {
-    icon: '/assets/simple.svg',
-    title: 'Just need customers to find you and call?',
-    body: 'If you mainly need a great-looking site with your hours, services, and contact info that shows up on Google, a simple site does the job.',
-    to: '/services#simple',
-    cta: 'See Site Examples',
-  },
-  {
-    icon: '/assets/chat.svg',
-    title: 'Answering the same questions all day?',
-    body: "DeskFlyAI, our own AI assistant software, answers your customers' everyday questions on your website, day or night, and hands the tricky ones to you. Free to try, still in early access.",
-    to: '/ai-assistant',
-    cta: 'Meet DeskFlyAI',
-  },
-];
-
-// The hero's right-hand panel: a dashed flight path climbing past the three
-// things the studio does. Purely decorative apart from the labels.
-const LEGS = [
-  { code: '01', label: 'Websites', note: 'Get found on Google' },
-  { code: '02', label: 'Web Apps', note: 'Logins, payments, bookings' },
-  { code: '03', label: 'Software', note: 'DeskFlyAI AI assistant' },
-];
-
-function FlightPanel() {
+function KansasChart() {
+  const w = 12 + 7.45 * SX + 12;
+  const h = 12 + 3 * SY + 12;
+  const pts = OUTLINE.map(([lo, la]) => `${px(lo).toFixed(1)},${py(la).toFixed(1)}`).join(' ');
   return (
-    <div className="relative hidden rounded-2xl border border-brand-900 bg-ink-950/70 p-6 shadow-glow lg:block">
-      <div className="flex items-center justify-between">
-        <span className="mono-label text-brand-300">Flight plan</span>
-        <span className="mono-label text-ink-400">KICT &rarr; your business</span>
-      </div>
-      <svg viewBox="0 0 400 190" className="mt-4 w-full" aria-hidden="true">
-        <path d="M10 175 C 120 170, 190 120, 250 80 S 360 20, 392 14" fill="none" stroke="#3482f6" strokeWidth="2" className="flight-path" />
-        <g fill="#0b1220" stroke="#8ec3ff" strokeWidth="2">
-          <circle cx="70" cy="166" r="6" />
-          <circle cx="200" cy="112" r="6" />
-          <circle cx="318" cy="46" r="6" />
-        </g>
-        <g transform="translate(372 18) rotate(-24)">
-          <path d="M-14 6 L16 0 L-14 -6 L-8 0 Z" fill="#bcdaff" />
-        </g>
-      </svg>
-      <ol className="mt-4 grid grid-cols-3 gap-3">
-        {LEGS.map(({ code, label, note }) => (
-          <li key={code} className="rounded-lg border border-ink-800 bg-ink-900/70 p-3">
-            <span className="mono-label text-signal-400">{code}</span>
-            <p className="mt-1 font-semibold text-white">{label}</p>
-            <p className="mt-0.5 text-xs text-ink-300">{note}</p>
-          </li>
-        ))}
-      </ol>
-    </div>
+    <svg viewBox={`0 0 ${w.toFixed(0)} ${h.toFixed(0)}`} role="img" aria-label="Map of Kansas showing the towns we serve" className="w-full">
+      <polygon points={pts} fill="#f4f7fb" stroke="#1f4687" strokeWidth="1.5" />
+      {AREAS.filter((a) => !a.group).map((a) => (
+        <Link key={a.slug} to={areaPath(a.slug)} aria-label={`${a.name}, Kansas`}>
+          <circle cx={px(a.lon)} cy={py(a.lat)} r={a.slug === 'wichita' ? 6 : 4} fill={a.slug === 'wichita' ? '#d9ad43' : '#1f4687'} stroke="#0d1828" strokeWidth="1.5" />
+          <text
+            x={px(a.lon) + (LEFT.has(a.slug) ? -8 : ABOVE.has(a.slug) ? 0 : 8)}
+            y={py(a.lat) + (ABOVE.has(a.slug) ? -9 : 4)}
+            textAnchor={LEFT.has(a.slug) ? 'end' : ABOVE.has(a.slug) ? 'middle' : 'start'}
+            fontSize="11" fontFamily="B612, sans-serif" fill="#0d1828"
+          >{a.name}</text>
+        </Link>
+      ))}
+    </svg>
   );
 }
+
+const CHECKS = [
+  'Opens in a few seconds on a phone',
+  'Your hours, prices and number up front',
+  'Set up for Google and nearby searches',
+  'One clear way to call, book or ask',
+  'You own it: no license fee, no lock-in',
+];
+
+const STEPS = [
+  ['We talk', 'A free call over Zoom about how your business runs and what you want the site to do.'],
+  ['You send what you have', 'Photos, services, hours, a logo if there is one. We write and fill in the gaps.'],
+  ['We build and you review', 'You see a working site, not a mockup, and tell us what to change.'],
+  ['Launch and hand-off', 'It goes live, you own it, and an optional care plan keeps it updated.'],
+];
 
 export default function Home() {
   return (
     <>
-      {/* Hero */}
-      <section className="hero-air relative overflow-hidden" aria-labelledby="hero-heading">
-        <div className="section-pad relative">
-          <div className="container-site grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
-            <div>
-              <p className="mono-label mb-5 inline-flex items-center gap-2 rounded-md border border-brand-800 bg-brand-950/70 px-3 py-1.5 text-brand-300">
-                <span className="h-2 w-2 animate-pulse rounded-full bg-signal-400" aria-hidden="true" />
-                ICT &middot; Wichita, KS &middot; Serving all of Kansas
-              </p>
-              <h1 id="hero-heading" className="text-4xl font-extrabold leading-tight tracking-tight text-white sm:text-5xl lg:text-[3.25rem] lg:leading-[1.1]">
-                Websites, web apps &amp; software built for
-                <span className="text-brand-300"> local businesses</span>
-              </h1>
-              <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink-200">
-                We're a Wichita web studio and small software company. We build quick, good-looking websites and custom web apps that you own outright, and we make ready-made software that takes busywork off your plate. Honest prices, real conversations over Zoom, and no big-agency runaround.
-              </p>
-              <div className="mt-8 flex flex-wrap gap-4">
-                <Link to="/contact" className="btn-primary">Let's Talk About Your Project</Link>
-                <Link to="/services" className="inline-flex min-h-[2.75rem] items-center justify-center rounded-lg border border-ink-600 px-7 py-3 text-sm font-semibold text-white transition-colors hover:border-brand-300 hover:text-brand-200">See Services</Link>
-              </div>
-              <dl className="mt-10 grid grid-cols-2 gap-4 border-t border-ink-700 pt-8 sm:gap-6">
-                <div>
-                  <dt className="mono-label text-ink-300">Loads Fast</dt>
-                  <dd className="text-2xl font-bold text-brand-300">Every Time</dd>
-                </div>
-                <div>
-                  <dt className="mono-label text-ink-300">Launch In</dt>
-                  <dd className="text-2xl font-bold text-white">7 Days+</dd>
-                </div>
-              </dl>
+      <section className="band-navy" aria-labelledby="hero-heading">
+        <div className="container-site grid gap-10 px-4 py-14 sm:px-6 sm:py-20 lg:grid-cols-5 lg:px-8">
+          <div className="lg:col-span-3">
+            <h1 id="hero-heading" className="text-4xl font-bold leading-tight tracking-tight text-white sm:text-5xl">
+              Web developer and software studio in Wichita, Kansas
+            </h1>
+            <p className="mt-6 max-w-xl text-lg text-ink-200">
+              We build fast websites, booking tools and custom software for the farms, shops, salons, restaurants and trades that keep Kansas running. Owned by a small business owner, for small business owners.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link to="/contact" className="btn-primary bg-signal-400 text-ink-950 hover:bg-signal-300">Book a free call</Link>
+              <Link to="/services" className="btn-secondary">See services</Link>
             </div>
-
-            <FlightPanel />
           </div>
-        </div>
-      </section>
-
-      {/* Why Us */}
-      <section id="why-us" className="section-pad defer-paint bg-brand-950 text-white" aria-labelledby="why-heading">
-        <div className="container-site">
-          <div className="grid items-center gap-12 lg:grid-cols-2">
-            <div>
-              <h2 id="why-heading" className="text-3xl font-bold tracking-tight sm:text-4xl">A neighbor who builds the tools your business runs on.</h2>
-              <p className="mt-4 text-lg text-ink-200">A lot of small-business sites are slow, clunky, and hard to find on Google — and a custom web app can be even harder to get built without big-agency prices. We do two things about it. We build custom sites and web apps that are yours to keep, and we make our own subscription software for the jobs every small business shares, like answering customer questions. Quality worth paying for, priced for Main Street.</p>
-
-              <ul className="mt-8 space-y-5">
-                {WHY_US.map(({ title, body, icon }) => (
-                  <li key={title} className="flex gap-4">
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-brand-800 bg-ink-950/60 text-brand-300" aria-hidden="true">
-                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">{icon}</svg>
-                    </span>
-                    <div>
-                      <h3 className="font-semibold text-white">{title}</h3>
-                      <p className="mt-1 text-sm text-ink-200">{body}</p>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-
-              <p className="mt-8 text-sm text-ink-200">
-                Need something more than a site — logins, dashboards, custom tools?{' '}
-                <Link to="/services#multi-layer" className="text-brand-300 underline underline-offset-2 hover:text-white">See our web application work &rarr;</Link>
-                <br />
-                Tired of answering the same customer questions?{' '}
-                <Link to="/ai-assistant" className="text-brand-300 underline underline-offset-2 hover:text-white">Meet DeskFlyAI, our AI assistant &rarr;</Link>
-              </p>
-            </div>
-
-            <dl className="grid grid-cols-2 gap-4">
-              {HIGHLIGHTS.map(([term, detail]) => (
-                <div key={term} className="rounded-xl border border-brand-800 bg-ink-950/60 p-6 text-center">
-                  <dt className="text-2xl font-extrabold text-brand-300">{term}</dt>
-                  <dd className="mt-1 text-sm font-medium text-ink-200">{detail}</dd>
-                </div>
+          <div className="border border-ink-700 bg-ink-900 p-6 lg:col-span-2">
+            <h2 className="font-sans text-base font-bold text-white">Every site we build has</h2>
+            <ul className="mt-4 divide-y divide-ink-700">
+              {CHECKS.map((c) => (
+                <li key={c} className="flex gap-3 py-2.5 text-ink-100">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#d9ad43" strokeWidth="3" className="mt-1 shrink-0" aria-hidden="true"><path d="M4 12l5 5L20 6" /></svg>
+                  {c}
+                </li>
               ))}
-            </dl>
+            </ul>
           </div>
         </div>
       </section>
 
-      {/* Two paths — which kind of site does this business need */}
-      <section className="section-pad defer-paint" aria-labelledby="paths-heading">
+      <section className="section-pad" aria-labelledby="ind-h">
         <div className="container-site">
-          <div className="mx-auto max-w-2xl text-center">
-            <h2 id="paths-heading" className="text-3xl font-bold tracking-tight text-ink-950 sm:text-4xl">What does your business need?</h2>
-            <p className="mt-4 text-lg text-ink-700">Not sure which one fits? Here's the plain-English version.</p>
-          </div>
-          <div className="mx-auto mt-12 grid max-w-6xl gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {PATHS.map(({ icon, title, body, to, cta }) => (
-              <div key={to} className="card flex flex-col items-start gap-4">
-                <img src={icon} alt="" width="24" height="24" />
-                <div>
-                  <h3 className="text-xl font-bold text-ink-900">{title}</h3>
-                  <p className="mt-1 text-lg text-ink-600">{body}</p>
-                </div>
-                <div className="flex flex-wrap gap-3">
-                  <Link to={to} className="btn-primary">{cta} &rarr;</Link>
-                  <Link to="/contact" className="btn-secondary">{to === '/ai-assistant' ? 'Ask a Question' : 'Get a Free Quote'}</Link>
-                </div>
-              </div>
+          <h2 id="ind-h" className="text-3xl font-bold tracking-tight text-ink-950">Built for the way your business works</h2>
+          <p className="mt-3 max-w-2xl text-ink-700">Pick your kind of business to see what its website needs to do.</p>
+          <ul className="mt-8 grid border-t border-ink-300 sm:grid-cols-2 lg:grid-cols-4">
+            {INDUSTRIES.map((i) => (
+              <li key={i.slug} className="border-b border-ink-300 sm:border-r sm:[&:nth-child(2n)]:border-r-0 lg:[&:nth-child(2n)]:border-r lg:[&:nth-child(4n)]:border-r-0">
+                <Link to={industryPath(i.slug)} className="block px-4 py-5 hover:bg-brand-50">
+                  <span className="font-sans font-bold text-brand-800">{i.name}</span>
+                  <span className="mt-1 block text-sm text-ink-600">{i.needs[0].heading}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="section-pad pt-0" aria-labelledby="off-h">
+        <div className="container-site">
+          <h2 id="off-h" className="text-3xl font-bold tracking-tight text-ink-950">What we build</h2>
+          <div className="mt-8 grid gap-px border border-ink-300 bg-ink-300 md:grid-cols-2 lg:grid-cols-4">
+            {SERVICES.map((s) => (
+              <Link key={s.slug} to={servicePath(s.slug)} className="bg-white p-6 hover:bg-brand-50">
+                <h3 className="text-lg font-bold text-ink-950">{s.name}</h3>
+                <p className="mt-2 text-sm text-ink-700">{s.lede}</p>
+              </Link>
             ))}
           </div>
+          <p className="mt-6 text-ink-700">
+            Tired of answering the same customer questions all day?{' '}
+            <Link to="/ai-assistant" className="text-link">Meet DeskFlyAI, our AI assistant for your website.</Link>
+          </p>
         </div>
       </section>
 
-      {/* How meetings work: Zoom and email, rarely in person, never out of town */}
-      <section className="section-pad pt-0 defer-paint" aria-labelledby="how-we-meet-heading">
+      <section className="section-pad pt-0" aria-labelledby="proc-h">
         <div className="container-site">
-          <div className="mx-auto max-w-3xl">
-            <HowWeMeet />
+          <h2 id="proc-h" className="text-3xl font-bold tracking-tight text-ink-950">How a project goes</h2>
+          <ol className="mt-8 grid gap-6 md:grid-cols-4">
+            {STEPS.map(([t, b], i) => (
+              <li key={t} className="border-t-2 border-brand-700 pt-4">
+                <span className="font-sans text-sm font-bold text-brand-700">Step {i + 1}</span>
+                <h3 className="mt-1 text-lg font-bold text-ink-950">{t}</h3>
+                <p className="mt-2 text-sm text-ink-700">{b}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section className="section-pad pt-0" aria-labelledby="ks-h">
+        <div className="container-site grid items-center gap-10 lg:grid-cols-2">
+          <div>
+            <h2 id="ks-h" className="text-3xl font-bold tracking-tight text-ink-950">Based in Wichita, working across Kansas</h2>
+            <p className="mt-4 text-ink-700">
+              Most of our clients never meet us in person. We work by Zoom, phone and email, so a farm near Dodge City gets the same service as a salon in Wichita.
+            </p>
+            <p className="mt-4"><Link to="/areas" className="text-link">See every town we serve</Link></p>
           </div>
+          <KansasChart />
+        </div>
+      </section>
+
+      <section className="section-pad pt-0" aria-labelledby="how-we-meet-heading">
+        <div className="container-site">
+          <div className="mx-auto max-w-3xl"><HowWeMeet /></div>
         </div>
       </section>
     </>

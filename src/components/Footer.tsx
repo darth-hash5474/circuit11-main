@@ -1,31 +1,40 @@
 import { Link } from 'react-router';
 import Logo from './Logo';
-import { NAV_LINKS } from '../site';
+import { EMAIL } from '../site';
+import { AREAS, INDUSTRIES, SERVICES, areaPath, industryPath, servicePath } from '../data/seo/registry';
+
+const Col = ({ title, items }: { title: string; items: { to: string; label: string }[] }) => (
+  <nav aria-label={title}>
+    <h2 className="font-sans text-sm font-bold text-white">{title}</h2>
+    <ul className="mt-3 space-y-2 text-sm">
+      {items.map(({ to, label }) => (
+        <li key={to}><Link to={to} className="footer-link-light">{label}</Link></li>
+      ))}
+    </ul>
+  </nav>
+);
 
 export default function Footer() {
   return (
-    <footer className="band-navy mt-12 border-t border-brand-900 py-14 sm:mt-16">
+    <footer className="band-navy mt-12 py-14 sm:mt-16">
       <div className="container-site px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col items-start justify-between gap-8 sm:flex-row sm:items-center">
-          <div className="space-y-3">
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-5">
+          <div className="space-y-3 lg:col-span-1">
             <Logo dark />
-            <p className="mono-label text-brand-300">// Wichita, KS &middot; The Air Capital</p>
+            <p className="text-sm text-ink-300">Websites, web apps and software for Kansas small businesses. Based in Wichita, working with the whole state by Zoom.</p>
+            <p className="text-sm"><a href={`mailto:${EMAIL}`} className="footer-link-light">{EMAIL}</a></p>
           </div>
-          <nav aria-label="Footer">
-            <ul className="flex flex-wrap items-center gap-6 text-sm">
-              {NAV_LINKS.map(({ to, label }) => (
-                <li key={to}>
-                  <Link to={to} className="footer-link-light">
-                    {label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
+          <Col title="Services" items={[...SERVICES.map((s) => ({ to: servicePath(s.slug), label: s.name })), { to: '/ai-assistant', label: 'DeskFlyAI assistant' }]} />
+          <Col title="Industries" items={INDUSTRIES.map((s) => ({ to: industryPath(s.slug), label: s.name }))} />
+          <Col title="Wichita area" items={AREAS.filter((a) => a.slug === 'wichita' || a.group === 'wichita').map((a) => ({ to: areaPath(a.slug), label: a.name }))} />
+          <Col title="Across Kansas" items={AREAS.filter((a) => a.slug !== 'wichita' && !a.group).map((a) => ({ to: areaPath(a.slug), label: a.name }))} />
         </div>
-        <p className="mt-10 border-t border-ink-800 pt-6 text-sm text-ink-300">
-          &copy; <time dateTime="2026">2026</time> DevForge ICT. Websites, web apps &amp; software, made in Wichita.
-        </p>
+        <div className="mt-10 flex flex-wrap gap-x-6 gap-y-2 border-t border-ink-800 pt-6 text-sm">
+          <Link to="/guides" className="footer-link-light">Guides</Link>
+          <Link to="/faq" className="footer-link-light">FAQ</Link>
+          <Link to="/contact" className="footer-link-light">Contact</Link>
+        </div>
+        <p className="mt-4 text-sm text-ink-300">&copy; <time dateTime="2026">2026</time> DevForge ICT. Made in Wichita, Kansas.</p>
       </div>
     </footer>
   );

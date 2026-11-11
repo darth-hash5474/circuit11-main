@@ -5,73 +5,67 @@ export default {
   theme: {
     extend: {
       colors: {
-        // Air Capital sky blue: Wichita's aviation heritage, crisp and technical
+        // Cobalt: instrument-panel blue, deep enough for white text at AA
         brand: {
-          50: '#eef6ff',
-          100: '#d9eaff',
-          200: '#bcdaff',
-          300: '#8ec3ff',
-          400: '#59a2fb',
-          500: '#3482f6',
-          600: '#1f66e0',
-          700: '#1a52b8',
-          800: '#1b4694',
-          900: '#1c3c75',
-          950: '#13264a',
+          50: '#edf3fc',
+          100: '#d9e6f9',
+          200: '#b7cef2',
+          300: '#8aaee6',
+          400: '#5a8ad6',
+          500: '#3a6bbf',
+          600: '#2757a8',
+          700: '#1f4687',
+          800: '#1b396d',
+          900: '#172f58',
+          950: '#0f1f3b',
         },
-        // Cool navy slate: the night-sky / blueprint neutral
+        // Cool slate: manual paper and ink
         ink: {
-          50: '#f6f8fb',
-          100: '#e9edf3',
-          200: '#d3dbe6',
-          300: '#b0bdcd',
-          400: '#8496ad',
-          500: '#64778f',
-          600: '#4d5e75',
-          700: '#3d4b5f',
-          800: '#2a3546',
-          900: '#18212f',
-          950: '#0b1220',
+          50: '#f5f7f9',
+          100: '#e8ecf1',
+          200: '#d5dce4',
+          300: '#b3bfcc',
+          400: '#8796a8',
+          500: '#637489',
+          600: '#4a5b70',
+          700: '#364559',
+          800: '#243245',
+          900: '#162235',
+          950: '#0d1828',
         },
-        // Runway-light amber, used sparingly for small highlights
+        // Wheat gold (Kansas field, runway stripe): small marks only
         signal: {
-          300: '#fcd34d',
-          400: '#fbbf24',
-          500: '#f59e0b',
+          300: '#e8c873',
+          400: '#d9ad43',
+          500: '#bf922b',
         },
       },
       fontFamily: {
-        sans: [
-          'Inter',
-          'system-ui',
-          '-apple-system',
-          'BlinkMacSystemFont',
-          '"Segoe UI"',
-          'Roboto',
-          'Oxygen',
-          'Ubuntu',
-          'Cantarell',
-          '"Helvetica Neue"',
-          'Arial',
-          'sans-serif',
-        ],
+        // B612 was designed by Airbus for cockpit displays. Headlines, navigation and controls.
+        sans: ['"B612"', 'system-ui', '-apple-system', '"Segoe UI"', 'Roboto', '"Helvetica Neue"', 'Arial', 'sans-serif'],
+        // Body copy: a sturdy text serif, easy to read on a phone
+        body: ['"Source Serif 4 Variable"', 'Georgia', '"Times New Roman"', 'serif'],
         mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Consolas', '"Liberation Mono"', 'monospace'],
       },
+      borderRadius: {
+        // Machined edges, not pillows
+        DEFAULT: '2px',
+        md: '3px',
+        lg: '4px',
+        xl: '5px',
+        '2xl': '6px',
+      },
       boxShadow: {
-        glow: '0 12px 32px -14px rgba(31, 102, 224, 0.55)',
-        card: '0 4px 22px -6px rgba(11, 18, 32, 0.10)',
-        'card-hover': '0 14px 34px -12px rgba(11, 18, 32, 0.18)',
+        glow: 'none',
+        card: '0 1px 0 rgba(13, 24, 40, 0.05)',
+        'card-hover': '0 6px 18px -8px rgba(13, 24, 40, 0.22)',
       },
       backgroundImage: {
-        // Blueprint grid lines for dark (navy) sections
-        blueprint:
-          'linear-gradient(rgba(142, 195, 255, 0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(142, 195, 255, 0.07) 1px, transparent 1px)',
-        // Faint grid for light sections
-        'grid-pattern':
-          'linear-gradient(rgba(24, 33, 47, 0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(24, 33, 47, 0.045) 1px, transparent 1px)',
+        // Faint chart grid, for the one diagram that earns it
+        grid: 'linear-gradient(rgba(23, 47, 88, 0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(23, 47, 88, 0.06) 1px, transparent 1px)',
       },
       backgroundSize: {
-        grid: '48px 48px',
+        grid: '32px 32px',
       },
     },
   },
