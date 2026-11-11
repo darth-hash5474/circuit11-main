@@ -15,6 +15,11 @@
 //   SSO_APPS                JSON for the apps you can open from the dashboard, each with its own secret (32+ chars):
 //                           {"outreach":{"url":"https://devforge-outreach.fly.dev/sso","secret":"..."}}
 //   STATIC_DIR              the built site. Default ./dist
+//   CANONICAL_HOST / REDIRECT_HOSTS   other hostnames 301 to the canonical one (default devforgeict.com)
+//   CONTACT_TO              where contact-form messages are delivered
+//   HOST                    address to listen on. Default 0.0.0.0 in production, 127.0.0.1 otherwise
+//   In production, if DATABASE_URL, DATA_KEY, OPERATOR_EMAIL, RESEND_API_KEY or RESEND_FROM is missing, the dashboard
+//   is switched off (and says so in the log) but the site and contact form keep running.
 import { randomBytes } from 'node:crypto';
 import { chmodSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
@@ -33,6 +38,13 @@ export interface Config {
   keyTtlS: number;
   ssoApps: Record<string, SsoApp>;
   staticDir: string;
+  host: string;
+  canonicalHost: string;
+  redirectHosts: string[];
+  contactTo: string | undefined;
+  /** False when production is missing what the dashboard needs. The site and contact form still run. */
+  dashboardEnabled: boolean;
+  dashboardMissing: string[];
   sessionTtlS: number;
   pendingSessionTtlS: number;
 }
@@ -42,14 +54,13 @@ type Env = Record<string, string | undefined>;
 export function loadConfig(env: Env = process.env, root: string = process.cwd()): Config {
   const production = env.NODE_ENV === 'production';
   const databaseUrl = env.DATABASE_URL?.trim() || undefined;
-  if (production && !databaseUrl) throw new Error('DATABASE_URL is required when NODE_ENV=production.');
 
   let dataKey: Buffer;
   if (env.DATA_KEY?.trim()) {
     dataKey = Buffer.from(env.DATA_KEY.trim(), 'base64');
     if (dataKey.length !== 32) throw new Error('DATA_KEY must be 32 bytes, base64 encoded.');
   } else if (production) {
-    throw new Error('DATA_KEY is required when NODE_ENV=production.');
+    dataKey = Buffer.alloc(32); // unused: the dashboard is switched off below
   } else {
     // Development convenience: a key file beside the dev database, created once.
     const keyFile = path.join(root, '.data', 'dev.key');
@@ -62,7 +73,17 @@ export function loadConfig(env: Env = process.env, root: string = process.cwd())
   }
 
   const operatorEmail = (env.OPERATOR_EMAIL ?? '').trim().toLowerCase();
-  if (production && !operatorEmail) throw new Error('OPERATOR_EMAIL is required when NODE_ENV=production.');
+  const dashboardMissing = production
+    ? [
+        ['DATABASE_URL', databaseUrl],
+        ['DATA_KEY', env.DATA_KEY?.trim()],
+        ['OPERATOR_EMAIL', operatorEmail],
+        ['RESEND_API_KEY', env.RESEND_API_KEY?.trim()],
+        ['RESEND_FROM', env.RESEND_FROM?.trim()],
+      ]
+        .filter(([, value]) => !value)
+        .map(([name]) => name as string)
+    : [];
 
   const ssoApps: Record<string, SsoApp> = {};
   if (env.SSO_APPS?.trim()) {
@@ -81,6 +102,7 @@ export function loadConfig(env: Env = process.env, root: string = process.cwd())
     }
   }
 
+  const canonicalHost = (env.CANONICAL_HOST || 'devforgeict.com').trim().toLowerCase();
   const keyDays = Number(env.KEY_TTL_DAYS);
   const secureDefault = production ? '1' : '0';
   return {
@@ -96,6 +118,15 @@ export function loadConfig(env: Env = process.env, root: string = process.cwd())
     keyTtlS: (keyDays > 0 ? keyDays : 20) * 24 * 3600,
     ssoApps,
     staticDir: path.resolve(root, env.STATIC_DIR || 'dist'),
+    host: env.HOST?.trim() || (production ? '0.0.0.0' : '127.0.0.1'),
+    canonicalHost,
+    redirectHosts: (env.REDIRECT_HOSTS || `www.${canonicalHost},prairiewebstudio.com,www.prairiewebstudio.com`)
+      .split(',')
+      .map((h) => h.trim().toLowerCase())
+      .filter(Boolean),
+    contactTo: env.CONTACT_TO?.trim() || undefined,
+    dashboardEnabled: dashboardMissing.length === 0,
+    dashboardMissing,
     sessionTtlS: 12 * 3600, // after the key is entered
     pendingSessionTtlS: 30 * 60, // time to enter the key after the emailed code
   };

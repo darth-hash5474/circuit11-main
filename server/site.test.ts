@@ -1,0 +1,159 @@
+// The public side of the server: health check, hostnames, the contact form, and running without the dashboard.
+import assert from 'node:assert/strict';
+import test, { afterEach } from 'node:test';
+import { createApp } from './app.ts';
+import { loadConfig } from './config.ts';
+import { makeWorld, testConfig } from './test-helpers.ts';
+
+const realFetch = globalThis.fetch;
+afterEach(() => {
+  globalThis.fetch = realFetch;
+});
+
+interface Sent {
+  url: string;
+  auth: string | null;
+  body: Record<string, unknown>;
+}
+function stubResend(status = 200): Sent[] {
+  const sent: Sent[] = [];
+  globalThis.fetch = (async (url: string | URL | Request, init?: RequestInit) => {
+    sent.push({
+      url: String(url),
+      auth: new Headers(init?.headers).get('authorization'),
+      body: JSON.parse(String(init?.body)) as Record<string, unknown>,
+    });
+    return new Response('{}', { status });
+  }) as typeof fetch;
+  return sent;
+}
+
+const form = {
+  customerName: 'Ann',
+  business: "Ann's Cafe",
+  email: 'ann@example.com',
+  phone: '555-0100',
+  address: 'Wichita, KS',
+  message: 'I need a site.',
+};
+const post = (app: ReturnType<typeof createApp>, body: unknown, headers: Record<string, string> = {}) =>
+  app.request('/api/contact', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', ...headers },
+    body: JSON.stringify(body),
+  });
+
+test('the health check answers ok and is never cached', async () => {
+  const { app } = await makeWorld();
+  const res = await app.request('/healthz');
+  assert.equal(res.status, 200);
+  assert.equal(await res.text(), 'ok');
+  assert.equal(res.headers.get('cache-control'), 'no-store');
+});
+
+test('other hostnames are redirected to the main one, keeping path and query', async () => {
+  const { app } = await makeWorld();
+  for (const host of ['www.devforgeict.com', 'prairiewebstudio.com']) {
+    const res = await app.request('http://x/services?plan=a', { headers: { host } });
+    assert.equal(res.status, 301);
+    assert.equal(res.headers.get('location'), 'https://devforgeict.com/services?plan=a');
+  }
+  assert.notEqual((await app.request('/healthz', { headers: { host: 'devforgeict.com' } })).status, 301);
+});
+
+test('the contact form needs no sign-in or dashboard header, and sends both emails', async () => {
+  const sent = stubResend();
+  const { app } = await makeWorld({ resendKey: 'rk', resendFrom: 'hi@devforgeict.com' });
+  const res = await post(app, form);
+  assert.equal(res.status, 200);
+  assert.deepEqual(await res.json(), { ok: true });
+  assert.equal(sent.length, 2);
+  assert.equal(sent[0]!.auth, 'Bearer rk');
+  assert.deepEqual(sent[0]!.body.to, ['inbox@example.com']);
+  assert.deepEqual(sent[1]!.body.to, ['ann@example.com']);
+  assert.equal(res.headers.get('cache-control'), 'no-store');
+});
+
+test('the contact form rejects bad input and ignores the honeypot', async () => {
+  const sent = stubResend();
+  const { app } = await makeWorld({ resendKey: 'rk', resendFrom: 'hi@devforgeict.com' });
+  assert.equal((await post(app, { ...form, email: 'nope' })).status, 400);
+  assert.equal((await post(app, { ...form, message: '' })).status, 400);
+  assert.equal((await post(app, [1])).status, 400);
+  assert.equal((await post(app, { ...form, _gotcha: 'bot' })).status, 200);
+  assert.equal(sent.length, 0);
+});
+
+test('a failed lead email is reported, and the form cannot be abused to send forever', async () => {
+  stubResend(500);
+  const { app } = await makeWorld({ resendKey: 'rk', resendFrom: 'hi@devforgeict.com' });
+  assert.equal((await post(app, form)).status, 502);
+  for (let i = 0; i < 4; i++) await post(app, form);
+  assert.equal((await post(app, form)).status, 429);
+});
+
+test('the contact form refuses big bodies and other methods', async () => {
+  stubResend();
+  const { app } = await makeWorld({ resendKey: 'rk', resendFrom: 'hi@devforgeict.com' });
+  assert.equal((await post(app, { ...form, message: 'x'.repeat(70_000) })).status, 413);
+  const get = await app.request('/api/contact');
+  assert.equal(get.status, 405);
+  assert.equal(get.headers.get('allow'), 'POST');
+});
+
+test('the contact form rate limit uses the address Fly reports when behind the proxy', async () => {
+  stubResend();
+  const { app } = await makeWorld({ trustProxy: true, resendKey: 'rk', resendFrom: 'hi@devforgeict.com' });
+  for (let i = 0; i < 5; i++) assert.equal((await post(app, form, { 'fly-client-ip': '1.1.1.1' })).status, 200);
+  assert.equal((await post(app, form, { 'fly-client-ip': '1.1.1.1' })).status, 429);
+  assert.equal((await post(app, form, { 'fly-client-ip': '2.2.2.2', 'x-forwarded-for': '1.1.1.1' })).status, 200);
+});
+
+test('without the dashboard settings the site and contact form still run, and the dashboard says it is off', async () => {
+  const sent = stubResend();
+  const app = createApp({ config: testConfig({ resendKey: 'rk', resendFrom: 'hi@devforgeict.com' }), auth: null, links: null });
+  assert.equal((await app.request('/healthz')).status, 200);
+  assert.equal((await post(app, form)).status, 200);
+  assert.equal(sent.length, 2);
+  for (const path of ['/api/auth/me', '/api/links', '/api/auth/email', '/api/nope']) {
+    const res = await app.request(path, { method: path.endsWith('email') ? 'POST' : 'GET', headers: { 'x-requested-with': 'prairie-dashboard' } });
+    assert.equal(res.status, 503, path);
+  }
+});
+
+test('production without dashboard settings switches the dashboard off instead of crashing', () => {
+  const config = loadConfig({ NODE_ENV: 'production', RESEND_API_KEY: 'k', RESEND_FROM: 'a@b.co' }, '/tmp');
+  assert.equal(config.dashboardEnabled, false);
+  assert.deepEqual(config.dashboardMissing, ['DATABASE_URL', 'DATA_KEY', 'OPERATOR_EMAIL']);
+  assert.equal(config.host, '0.0.0.0');
+});
+
+test('production with everything set turns the dashboard on', () => {
+  const config = loadConfig(
+    {
+      NODE_ENV: 'production',
+      DATABASE_URL: 'postgres://x',
+      DATA_KEY: Buffer.alloc(32, 1).toString('base64'),
+      OPERATOR_EMAIL: 'Me@Example.com',
+      RESEND_API_KEY: 'k',
+      RESEND_FROM: 'a@b.co',
+    },
+    '/tmp'
+  );
+  assert.equal(config.dashboardEnabled, true);
+  assert.equal(config.operatorEmail, 'me@example.com');
+});
+
+test('production adds HSTS, and every response carries the security headers', async () => {
+  const { app } = await makeWorld({ production: true });
+  const res = await app.request('/healthz');
+  assert.match(res.headers.get('strict-transport-security')!, /max-age=31536000/);
+  assert.equal(res.headers.get('permissions-policy'), 'camera=(), microphone=(), geolocation=()');
+});
+
+test('responses are gzipped when the browser asks', async () => {
+  const { app } = await makeWorld();
+  const res = await app.request('/api/links', { headers: { 'accept-encoding': 'gzip' } });
+  assert.ok(res.status === 401);
+  assert.equal(res.headers.get('content-encoding'), 'gzip');
+});

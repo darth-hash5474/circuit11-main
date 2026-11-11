@@ -9,21 +9,29 @@ import { migrate } from './migrations.ts';
 import { openDb } from './open-db.ts';
 
 const config = loadConfig();
-const db = await openDb(config);
-await migrate(db);
-const auth = new Auth(db, config, makeMailer(config));
-await auth.ensureOperator();
-const links = new Links(db);
-await links.seedDefaults();
+let db: Awaited<ReturnType<typeof openDb>> | null = null;
+let auth: Auth | null = null;
+let links: Links | null = null;
+if (config.dashboardEnabled) {
+  db = await openDb(config);
+  await migrate(db);
+  auth = new Auth(db, config, makeMailer(config));
+  await auth.ensureOperator();
+  links = new Links(db);
+  await links.seedDefaults();
+} else {
+  // The public site and the contact form do not depend on any of this, so they keep running.
+  console.warn(`Dashboard is OFF. Set these to turn it on: ${config.dashboardMissing.join(', ')}`);
+}
 
 const app = createApp({ config, auth, links });
-const server = serve({ fetch: app.fetch, port: config.port }, (info) => {
-  console.log(`Prairie Web Studio is listening on port ${info.port}`);
+const server = serve({ fetch: app.fetch, port: config.port, hostname: config.host }, (info) => {
+  console.log(`DevForge ICT is listening on ${config.host}:${info.port} (dashboard ${config.dashboardEnabled ? 'on' : 'off'})`);
 });
 
 const shutdown = (): void => {
   server.close(() => {
-    db.close().finally(() => process.exit(0));
+    (db ? db.close() : Promise.resolve()).finally(() => process.exit(0));
   });
   setTimeout(() => process.exit(0), 5000).unref();
 };

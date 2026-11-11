@@ -3,7 +3,9 @@ import { getConnInfo } from '@hono/node-server/conninfo';
 import { Hono } from 'hono';
 import type { Context } from 'hono';
 import { bodyLimit } from 'hono/body-limit';
+import { compress } from 'hono/compress';
 import { deleteCookie, getCookie, setCookie } from 'hono/cookie';
+import { onRequestPost } from '../functions/api/contact.ts';
 import { Auth, LOCKED_MESSAGE } from './auth.ts';
 import type { Session } from './auth.ts';
 import type { Config } from './config.ts';
@@ -22,18 +24,25 @@ type Env = { Variables: { session: Session | null; token: string | undefined } }
 
 export interface Deps {
   config: Config;
-  auth: Auth;
-  links: Links;
+  /** Null when the dashboard is switched off (see config.dashboardMissing). The site and contact form still work. */
+  auth: Auth | null;
+  links: Links | null;
 }
 
-export function createApp({ config, auth, links }: Deps): Hono<Env> {
+export function createApp({ config, auth: maybeAuth, links: maybeLinks }: Deps): Hono<Env> {
+  // When these are null, the gate on /api/* below answers 503 before anything uses them.
+  const auth = maybeAuth as Auth;
+  const links = maybeLinks as Links;
   const app = new Hono<Env>();
+  const contactLimits = new RateLimiter(5, 3600, 30); // contact form sends, per address
   const loginLimits = new RateLimiter(10, 900, 100); // wrong codes and wrong keys, per address
   const codeLimits = new RateLimiter(5, 900, 30); // code requests, per address
   const redirects = loadRedirects(config.staticDir);
 
   const clientIp = (c: Context<Env>): string => {
     if (config.trustProxy) {
+      const fly = c.req.header('fly-client-ip'); // set by Fly's proxy, so it can't be spoofed like X-Forwarded-For
+      if (fly) return fly;
       const forwarded = c.req.header('x-forwarded-for')?.split(',')[0]?.trim();
       if (forwarded) return forwarded;
     }
@@ -62,11 +71,44 @@ export function createApp({ config, auth, links }: Deps): Hono<Env> {
   });
 
   // ----------------------------------------------------------------------- every response
+  app.use('*', compress());
   app.use('*', async (c, next) => {
     await next();
     c.header('x-content-type-options', 'nosniff');
     c.header('x-frame-options', 'DENY');
     c.header('referrer-policy', 'strict-origin-when-cross-origin');
+    c.header('permissions-policy', 'camera=(), microphone=(), geolocation=()');
+    if (config.production) c.header('strict-transport-security', 'max-age=31536000; includeSubDomains');
+  });
+
+  // ----------------------------------------------------------------------- hostnames and health
+  app.use('*', async (c, next) => {
+    const host = (c.req.header('host') ?? '').split(':')[0]!.toLowerCase();
+    if (config.redirectHosts.includes(host)) {
+      const url = new URL(c.req.url);
+      return c.redirect(`https://${config.canonicalHost}${url.pathname}${url.search}`, 301);
+    }
+    await next();
+  });
+  app.get('/healthz', (c) => c.text('ok', 200, { 'cache-control': 'no-store' }));
+
+  // ----------------------------------------------------------------------- the contact form
+  // Registered before the /api middleware below: it is a public form, so it takes no sign-in and no dashboard header.
+  app.post('/api/contact', bodyLimit({ maxSize: 64 * 1024, onError: (c) => c.json({ error: 'That request is too large.' }, 413) }), async (c) => {
+    if (!contactLimits.allow(clientIp(c))) return c.json({ error: 'Too many messages. Please try again later.' }, 429);
+    const res = await onRequestPost({
+      request: c.req.raw,
+      env: { RESEND_API_KEY: config.resendKey, RESEND_FROM: config.resendFrom, CONTACT_TO: config.contactTo },
+    });
+    res.headers.set('cache-control', 'no-store');
+    return res;
+  });
+  app.all('/api/contact', (c) => c.json({ error: 'Use POST.' }, 405, { allow: 'POST' }));
+
+  // The dashboard needs a database and email; without them it says so, and nothing else is affected.
+  app.use('/api/*', async (c, next) => {
+    if (!maybeAuth || !maybeLinks) return c.json({ error: 'The dashboard is not set up on this server yet.' }, 503);
+    await next();
   });
 
   // ----------------------------------------------------------------------- the API
