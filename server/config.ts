@@ -8,12 +8,17 @@
 //   NODE_ENV=production     turns on Secure cookies and the production checks above
 //   COOKIE_SECURE=0|1       override the Secure-cookie default
 //   TRUST_PROXY=1           read the client address from X-Forwarded-For (only behind a proxy you control)
-//   REQUIRE_OPERATOR_MFA    default 1. 0 turns the authenticator step off (local development only)
-//   MFA_WINDOW_S            how long one authenticator code unlocks a login. Default 14400 (4 hours)
+//   OPERATOR_EMAIL          the one address allowed to sign in. Required in production.
+//   RESEND_API_KEY          sends the sign-in codes and notices. Required in production (with RESEND_FROM).
+//   RESEND_FROM             a sender address on a domain verified with Resend, e.g. "DevForge <login@devforgeict.com>"
+//   KEY_TTL_DAYS            how long an access key lasts. Default 20
+//   SSO_APPS                JSON for the apps you can open from the dashboard, each with its own secret (32+ chars):
+//                           {"outreach":{"url":"https://devforge-outreach.fly.dev/sso","secret":"..."}}
 //   STATIC_DIR              the built site. Default ./dist
 import { randomBytes } from 'node:crypto';
 import { chmodSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
+import type { SsoApp } from './sso.ts';
 
 export interface Config {
   production: boolean;
@@ -22,11 +27,14 @@ export interface Config {
   dataKey: Buffer;
   cookieSecure: boolean;
   trustProxy: boolean;
-  requireMfa: boolean;
-  mfaWindowS: number;
+  operatorEmail: string;
+  resendKey: string;
+  resendFrom: string;
+  keyTtlS: number;
+  ssoApps: Record<string, SsoApp>;
   staticDir: string;
-  scryptN: number;
   sessionTtlS: number;
+  pendingSessionTtlS: number;
 }
 
 type Env = Record<string, string | undefined>;
@@ -53,6 +61,27 @@ export function loadConfig(env: Env = process.env, root: string = process.cwd())
     dataKey = Buffer.from(readFileSync(keyFile, 'utf8').trim(), 'base64');
   }
 
+  const operatorEmail = (env.OPERATOR_EMAIL ?? '').trim().toLowerCase();
+  if (production && !operatorEmail) throw new Error('OPERATOR_EMAIL is required when NODE_ENV=production.');
+
+  const ssoApps: Record<string, SsoApp> = {};
+  if (env.SSO_APPS?.trim()) {
+    let parsed: Record<string, Partial<SsoApp>>;
+    try {
+      parsed = JSON.parse(env.SSO_APPS) as Record<string, Partial<SsoApp>>;
+    } catch {
+      throw new Error('SSO_APPS must be valid JSON.');
+    }
+    for (const [name, app] of Object.entries(parsed)) {
+      const okUrl = typeof app.url === 'string' && (app.url.startsWith('https://') || (!production && app.url.startsWith('http://')));
+      if (!/^[a-z0-9-]{1,30}$/.test(name) || !okUrl || typeof app.secret !== 'string' || app.secret.length < 32) {
+        throw new Error(`SSO_APPS entry "${name}" needs an https url and a secret of at least 32 characters.`);
+      }
+      ssoApps[name] = { url: app.url as string, secret: app.secret };
+    }
+  }
+
+  const keyDays = Number(env.KEY_TTL_DAYS);
   const secureDefault = production ? '1' : '0';
   return {
     production,
@@ -61,10 +90,13 @@ export function loadConfig(env: Env = process.env, root: string = process.cwd())
     dataKey,
     cookieSecure: (env.COOKIE_SECURE ?? secureDefault) === '1',
     trustProxy: env.TRUST_PROXY === '1',
-    requireMfa: (env.REQUIRE_OPERATOR_MFA ?? '1') !== '0',
-    mfaWindowS: env.MFA_WINDOW_S && Number(env.MFA_WINDOW_S) >= 0 ? Number(env.MFA_WINDOW_S) : 4 * 3600,
+    operatorEmail,
+    resendKey: env.RESEND_API_KEY?.trim() ?? '',
+    resendFrom: env.RESEND_FROM?.trim() ?? '',
+    keyTtlS: (keyDays > 0 ? keyDays : 20) * 24 * 3600,
+    ssoApps,
     staticDir: path.resolve(root, env.STATIC_DIR || 'dist'),
-    scryptN: Number(env.SCRYPT_N) || 2 ** 15,
-    sessionTtlS: 7 * 24 * 3600,
+    sessionTtlS: 12 * 3600, // after the key is entered
+    pendingSessionTtlS: 30 * 60, // time to enter the key after the emailed code
   };
 }

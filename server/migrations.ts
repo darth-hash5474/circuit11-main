@@ -52,6 +52,37 @@ const MIGRATIONS: { version: number; statements: string[] }[] = [
        )`,
     ],
   },
+  {
+    // Passwords and authenticator codes are replaced by an emailed one-time code plus a rotating access key.
+    version: 2,
+    statements: [
+      'DELETE FROM sessions',
+      'DROP TABLE mfa_recovery_codes',
+      'DROP TABLE mfa_secrets',
+      'ALTER TABLE operators ALTER COLUMN password_hash DROP NOT NULL',
+      'UPDATE operators SET password_hash = NULL',
+      'ALTER TABLE operators ADD COLUMN key_failures integer NOT NULL DEFAULT 0',
+      'ALTER TABLE operators ADD COLUMN key_locked_until double precision NOT NULL DEFAULT 0',
+      'ALTER TABLE sessions DROP COLUMN mfa_at',
+      'ALTER TABLE sessions ADD COLUMN email_at double precision NOT NULL DEFAULT 0',
+      'ALTER TABLE sessions ADD COLUMN key_at double precision',
+      `CREATE TABLE login_codes (
+         id serial PRIMARY KEY,
+         email text NOT NULL,
+         code_hash text NOT NULL,
+         attempts integer NOT NULL DEFAULT 0,
+         expires_at double precision NOT NULL,
+         used_at double precision,
+         created_at double precision NOT NULL
+       )`,
+      `CREATE TABLE operator_keys (
+         operator_id integer PRIMARY KEY REFERENCES operators(id) ON DELETE CASCADE,
+         key_hash text NOT NULL,
+         created_at double precision NOT NULL,
+         expires_at double precision NOT NULL
+       )`,
+    ],
+  },
 ];
 
 export async function migrate(db: Db): Promise<void> {
