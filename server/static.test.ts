@@ -7,6 +7,7 @@ import { createApp } from './app.ts';
 import { Auth } from './auth.ts';
 import { pgliteDb } from './db.ts';
 import { Links } from './links.ts';
+import { ConsoleMailer } from './mailer.ts';
 import { migrate } from './migrations.ts';
 import { parseRedirects } from './redirects.ts';
 import { testConfig } from './test-helpers.ts';
@@ -31,7 +32,7 @@ async function site() {
   const config = testConfig({ staticDir: dist });
   const db = await pgliteDb();
   await migrate(db);
-  const app = createApp({ config, auth: new Auth(db, config), links: new Links(db) });
+  const app = createApp({ config, auth: new Auth(db, config, new ConsoleMailer()), links: new Links(db) });
   return { app, dist };
 }
 

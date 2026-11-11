@@ -5,10 +5,24 @@ import { Auth } from './auth.ts';
 import type { Config } from './config.ts';
 import { pgliteDb } from './db.ts';
 import { Links } from './links.ts';
+import type { Mail, Mailer } from './mailer.ts';
 import { migrate } from './migrations.ts';
 
 export const EMAIL = 'operator@example.com';
-export const PASSWORD = 'correct horse battery 42';
+export const SSO_SECRET = 'x'.repeat(40);
+
+/** Collects the emails the server would send, so tests can read the code out of them. */
+export class CaptureMailer implements Mailer {
+  sent: Mail[] = [];
+  async send(mail: Mail): Promise<void> {
+    this.sent.push(mail);
+  }
+  lastCode(): string {
+    const m = /sign-in code is ([A-Z0-9]{8})/.exec(this.sent.filter((x) => x.subject.includes('sign-in code')).at(-1)?.text ?? '');
+    if (!m) throw new Error('no sign-in code was emailed');
+    return m[1]!;
+  }
+}
 
 export function testConfig(overrides: Partial<Config> = {}): Config {
   return {
@@ -18,11 +32,14 @@ export function testConfig(overrides: Partial<Config> = {}): Config {
     dataKey: Buffer.alloc(32, 7),
     cookieSecure: false,
     trustProxy: false,
-    requireMfa: true,
-    mfaWindowS: 4 * 3600,
+    operatorEmail: EMAIL,
+    resendKey: '',
+    resendFrom: '',
+    keyTtlS: 20 * 24 * 3600,
+    ssoApps: { outreach: { url: 'https://outreach.example.com/sso', secret: SSO_SECRET } },
     staticDir: '/nonexistent-static-dir',
-    scryptN: 1024, // fast hashing in tests only; production uses 2^15
-    sessionTtlS: 7 * 24 * 3600,
+    sessionTtlS: 12 * 3600,
+    pendingSessionTtlS: 30 * 60,
     ...overrides,
   };
 }
@@ -31,12 +48,13 @@ export async function makeWorld(overrides: Partial<Config> = {}) {
   const config = testConfig(overrides);
   const db = await pgliteDb();
   await migrate(db);
-  const auth = new Auth(db, config);
+  const mailer = new CaptureMailer();
+  const auth = new Auth(db, config, mailer);
+  await auth.ensureOperator();
   const links = new Links(db);
   await links.seedDefaults();
   const app = createApp({ config, auth, links });
-  await auth.createOperator(EMAIL, PASSWORD);
-  return { config, db, auth, links, app, client: () => makeClient(app) };
+  return { config, db, auth, links, app, mailer, client: () => makeClient(app) };
 }
 
 export interface Reply {
@@ -74,6 +92,11 @@ export function makeClient(app: Hono<never> | { request: Hono['request'] }) {
     del: (path: string) => call('DELETE', path),
     /** The raw session token in this client's cookie. */
     token: () => cookie.slice(SESSION_COOKIE.length + 1),
-    login: (password = PASSWORD, email = EMAIL) => call('POST', '/api/auth/login', { email, password }),
+    /** Steps 1 and 2: ask for a code and enter it. The session is still locked afterwards. */
+    emailIn: async (mailer: CaptureMailer, email = EMAIL) => {
+      await call('POST', '/api/auth/email', { email });
+      await new Promise((r) => setTimeout(r, 20)); // the send is not awaited by the route
+      return call('POST', '/api/auth/email/verify', { email, code: mailer.lastCode() });
+    },
   };
 }
