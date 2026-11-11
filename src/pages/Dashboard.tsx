@@ -1,28 +1,24 @@
 import { useCallback, useEffect, useState, type FormEvent } from 'react';
 
 // Private operator dashboard. Client-only: the server refuses every /api/links call
-// unless this browser session has entered an authenticator code.
-interface MfaStatus {
-  enrolled: boolean;
-  lockedForS: number;
-  recoveryCodesLeft: number;
+// until this browser session has entered an emailed code AND a valid access key.
+interface KeyInfo {
+  state: 'none' | 'expired' | 'active';
+  expiresAt: number | null;
+  daysLeft: number | null;
 }
 interface Me {
   authenticated: boolean;
   email?: string;
   unlocked?: boolean;
-  required?: boolean;
-  mfa?: MfaStatus;
+  key?: KeyInfo;
+  apps?: string[];
 }
 interface LinkRow {
   id: number;
   label: string;
   url: string;
   note: string;
-}
-interface Setup {
-  secret: string;
-  otpauthUri: string;
 }
 
 const HEADERS = { 'content-type': 'application/json', 'x-requested-with': 'prairie-dashboard' };
@@ -47,16 +43,31 @@ function ErrorLine({ message }: { message: string }) {
   return message ? <p role="alert" className="text-sm font-medium text-red-700">{message}</p> : null;
 }
 
-function Login({ onDone }: { onDone: () => void }) {
+function EmailSignIn({ onDone }: { onDone: () => void }) {
+  const [email, setEmail] = useState('');
+  const [sent, setSent] = useState(false);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
-  async function submit(e: FormEvent<HTMLFormElement>) {
+
+  async function request(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const form = new FormData(e.currentTarget);
     setBusy(true);
     setError('');
     try {
-      await api('POST', '/api/auth/login', { email: form.get('email'), password: form.get('password') });
+      await api('POST', '/api/auth/email', { email });
+      setSent(true);
+    } catch (err) {
+      setError((err as Error).message);
+    } finally {
+      setBusy(false);
+    }
+  }
+  async function verify(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    setBusy(true);
+    setError('');
+    try {
+      await api('POST', '/api/auth/email/verify', { email, code: new FormData(e.currentTarget).get('code') });
       onDone();
     } catch (err) {
       setError((err as Error).message);
@@ -64,95 +75,163 @@ function Login({ onDone }: { onDone: () => void }) {
       setBusy(false);
     }
   }
-  return (
-    <Panel title="Dashboard sign-in">
-      <form onSubmit={submit} className="space-y-4">
-        <label className="block text-sm font-semibold text-ink-900">Email
-          <input name="email" type="email" required autoComplete="username" className="field-input mt-1" />
-        </label>
-        <label className="block text-sm font-semibold text-ink-900">Password
-          <input name="password" type="password" required autoComplete="current-password" className="field-input mt-1" />
-        </label>
-        <ErrorLine message={error} />
-        <button className="btn-primary w-full" disabled={busy}>{busy ? 'Signing in…' : 'Sign in'}</button>
-      </form>
-    </Panel>
-  );
-}
 
-function Authenticator({ me, onDone }: { me: Me; onDone: () => void }) {
-  const enrolled = !!me.mfa?.enrolled;
-  const [setup, setSetup] = useState<Setup | null>(null);
-  const [recovery, setRecovery] = useState<string[] | null>(null);
-  const [error, setError] = useState('');
-
-  async function begin(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    setError('');
-    try {
-      setSetup(await api<Setup>('POST', '/api/auth/mfa/begin', { password: new FormData(e.currentTarget).get('password') }));
-    } catch (err) {
-      setError((err as Error).message);
-    }
-  }
-  async function code(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    setError('');
-    const value = new FormData(e.currentTarget).get('code');
-    try {
-      if (enrolled) {
-        await api('POST', '/api/auth/mfa/verify', { code: value });
-        onDone();
-      } else {
-        const done = await api<{ recoveryCodes: string[] }>('POST', '/api/auth/mfa/confirm', { code: value });
-        setRecovery(done.recoveryCodes);
-      }
-    } catch (err) {
-      setError((err as Error).message);
-    }
-  }
-
-  if (recovery) {
+  if (!sent) {
     return (
-      <Panel title="Save your recovery codes">
-        <p className="text-sm text-ink-700">Each code works once if you lose your phone. They are shown only now.</p>
-        <ul className="grid grid-cols-2 gap-2 font-mono text-sm text-ink-950">{recovery.map((c) => <li key={c}>{c}</li>)}</ul>
-        <button className="btn-primary w-full" onClick={onDone}>I saved them</button>
-      </Panel>
-    );
-  }
-  if (!enrolled && !setup) {
-    return (
-      <Panel title="Set up your authenticator">
-        <p className="text-sm text-ink-700">The dashboard stays locked until you enter a code from an authenticator app. Confirm your password to begin.</p>
-        <form onSubmit={begin} className="space-y-4">
-          <input name="password" type="password" required autoComplete="current-password" aria-label="Password" className="field-input" />
+      <Panel title="Dashboard sign-in">
+        <form onSubmit={request} className="space-y-4">
+          <label className="block text-sm font-semibold text-ink-900">Email
+            <input value={email} onChange={(e) => setEmail(e.target.value)} type="email" required autoComplete="username" className="field-input mt-1" />
+          </label>
           <ErrorLine message={error} />
-          <button className="btn-primary w-full">Continue</button>
+          <button className="btn-primary w-full" disabled={busy}>{busy ? 'Sending…' : 'Email me a code'}</button>
         </form>
       </Panel>
     );
   }
   return (
-    <Panel title={enrolled ? 'Enter your authenticator code' : 'Add it to your authenticator app'}>
-      {setup && (
-        <div className="space-y-2 text-sm text-ink-700">
-          <p>Add this key to your authenticator app, or open the setup link on your phone.</p>
-          <p className="break-all rounded-lg bg-ink-50 p-3 font-mono text-ink-950">{setup.secret}</p>
-          <a className="font-semibold text-brand-800 underline" href={setup.otpauthUri}>Open in authenticator app</a>
-        </div>
-      )}
-      <form onSubmit={code} className="space-y-4">
-        <input name="code" required inputMode="numeric" autoComplete="one-time-code" aria-label="Authenticator or recovery code" placeholder="123456" className="field-input" />
+    <Panel title="Check your email">
+      <p className="text-sm text-ink-700">If that address can sign in, an 8-character code is on its way. It works once and expires in 10 minutes.</p>
+      <form onSubmit={verify} className="space-y-4">
+        <input name="code" required autoComplete="one-time-code" autoCapitalize="characters" maxLength={12} aria-label="Sign-in code" placeholder="ABCD2345" className="field-input font-mono tracking-widest" />
         <ErrorLine message={error} />
-        <button className="btn-primary w-full">{enrolled ? 'Unlock' : 'Confirm and unlock'}</button>
+        <button className="btn-primary w-full" disabled={busy}>{busy ? 'Checking…' : 'Continue'}</button>
       </form>
-      {enrolled && <p className="text-xs text-ink-600">Lost your phone? Enter a recovery code instead.</p>}
+      <button className="text-sm font-medium text-ink-700 underline" onClick={() => setSent(false)}>Use a different address or get a new code</button>
     </Panel>
   );
 }
 
-function Links() {
+/** Shows a new key exactly once. */
+function KeyReveal({ secret, expiresAt, onDone }: { secret: string; expiresAt: number; onDone: () => void }) {
+  const [saved, setSaved] = useState(false);
+  const [copied, setCopied] = useState(false);
+  return (
+    <Panel title="Your new access key">
+      <p className="text-sm text-ink-700">This is the only time it is shown. Store it in your password manager. It stops working on {new Date(expiresAt * 1000).toLocaleDateString()}.</p>
+      <p className="break-all rounded-lg bg-ink-50 p-3 font-mono text-sm text-ink-950" data-testid="new-key">{secret}</p>
+      <button type="button" className="btn-secondary w-full" onClick={() => navigator.clipboard?.writeText(secret).then(() => setCopied(true), () => undefined)}>
+        {copied ? 'Copied' : 'Copy key'}
+      </button>
+      <label className="flex items-start gap-2 text-sm text-ink-900">
+        <input type="checkbox" checked={saved} onChange={(e) => setSaved(e.target.checked)} className="mt-1" />
+        I saved this key somewhere safe.
+      </label>
+      <button className="btn-primary w-full" disabled={!saved} onClick={onDone}>Continue</button>
+    </Panel>
+  );
+}
+
+function KeyStep({ me, onDone }: { me: Me; onDone: () => void }) {
+  const state = me.key?.state ?? 'none';
+  const [error, setError] = useState('');
+  const [made, setMade] = useState<{ key: string; expiresAt: number } | null>(null);
+  const [confirmReset, setConfirmReset] = useState(false);
+
+  async function unlock(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    setError('');
+    try {
+      await api('POST', '/api/auth/key', { key: new FormData(e.currentTarget).get('key') });
+      onDone();
+    } catch (err) {
+      setError((err as Error).message);
+    }
+  }
+  async function reset() {
+    setError('');
+    try {
+      const out = await api<{ key: string; expiresAt: number }>('POST', '/api/auth/key/reset');
+      setMade(out);
+    } catch (err) {
+      setError((err as Error).message);
+    }
+  }
+
+  if (made) return <KeyReveal secret={made.key} expiresAt={made.expiresAt} onDone={onDone} />;
+  if (state !== 'active') {
+    return (
+      <Panel title={state === 'expired' ? 'Your key has expired' : 'Create your access key'}>
+        <p className="text-sm text-ink-700">
+          {state === 'expired'
+            ? 'Keys last 20 days. You signed in with your email, so you can create a new one now.'
+            : 'You signed in with your email. Create the key you will use from now on.'}
+        </p>
+        <ErrorLine message={error} />
+        <button className="btn-primary w-full" onClick={reset}>Create a new key</button>
+      </Panel>
+    );
+  }
+  return (
+    <Panel title="Enter your access key">
+      <form onSubmit={unlock} className="space-y-4">
+        <input name="key" required type="password" autoComplete="current-password" aria-label="Access key" placeholder="dfk_…" className="field-input font-mono" />
+        <ErrorLine message={error} />
+        <button className="btn-primary w-full">Unlock</button>
+      </form>
+      {!confirmReset ? (
+        <button className="text-sm font-medium text-ink-700 underline" onClick={() => setConfirmReset(true)}>I lost my key</button>
+      ) : (
+        <div className="space-y-2 rounded-lg bg-ink-50 p-3 text-sm text-ink-800">
+          <p>This makes a new key, ends the old one, and signs out every other session. We will email a notice.</p>
+          <button className="btn-secondary" onClick={reset}>Yes, create a new key</button>
+        </div>
+      )}
+    </Panel>
+  );
+}
+
+function KeyPanel({ key_, onRotated }: { key_: KeyInfo; onRotated: () => void }) {
+  const [made, setMade] = useState<{ key: string; expiresAt: number } | null>(null);
+  const [error, setError] = useState('');
+  const days = key_.daysLeft ?? 0;
+  async function rotate() {
+    setError('');
+    try {
+      setMade(await api<{ key: string; expiresAt: number }>('POST', '/api/auth/key/rotate'));
+    } catch (err) {
+      setError((err as Error).message);
+    }
+  }
+  if (made) return <KeyReveal secret={made.key} expiresAt={made.expiresAt} onDone={() => { setMade(null); onRotated(); }} />;
+  return (
+    <div className={`rounded-xl p-4 ring-1 ${days <= 5 ? 'bg-amber-50 ring-amber-300' : 'bg-white ring-ink-200'}`}>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <p className="text-sm text-ink-800">
+          Access key expires {key_.expiresAt ? new Date(key_.expiresAt * 1000).toLocaleDateString() : ''} ({days <= 0 ? 'less than a day' : `${days} day${days === 1 ? '' : 's'}`} left).
+          {days <= 5 && ' Rotate it soon.'}
+        </p>
+        <button className="btn-secondary" onClick={rotate}>Rotate key</button>
+      </div>
+      <ErrorLine message={error} />
+    </div>
+  );
+}
+
+function Apps({ apps }: { apps: string[] }) {
+  const [error, setError] = useState('');
+  async function open(name: string) {
+    setError('');
+    try {
+      const { url } = await api<{ url: string }>('POST', `/api/sso/${encodeURIComponent(name)}`);
+      window.location.assign(url);
+    } catch (err) {
+      setError((err as Error).message);
+    }
+  }
+  if (!apps.length) return null;
+  return (
+    <div className="space-y-2">
+      <h2 className="font-bold text-ink-950">Your apps</h2>
+      <div className="flex flex-wrap gap-3">
+        {apps.map((a) => <button key={a} className="btn-primary" onClick={() => open(a)}>Open {a}</button>)}
+      </div>
+      <ErrorLine message={error} />
+    </div>
+  );
+}
+
+function Links({ me, onRotated }: { me: Me; onRotated: () => void }) {
   const [links, setLinks] = useState<LinkRow[]>([]);
   const [error, setError] = useState('');
   const [editing, setEditing] = useState<number | null>(null);
@@ -204,6 +283,8 @@ function Links() {
   return (
     <div className="mx-auto w-full max-w-3xl space-y-6 text-left">
       <h1 className="text-3xl font-extrabold tracking-tight text-ink-950">Your tools</h1>
+      {me.key && <KeyPanel key_={me.key} onRotated={onRotated} />}
+      <Apps apps={me.apps ?? []} />
       <ErrorLine message={error} />
       <ul className="grid gap-3 sm:grid-cols-2">
         {links.map((l) =>
@@ -260,9 +341,9 @@ export default function Dashboard() {
   let body: React.ReactNode;
   if (error) body = <ErrorLine message={error} />;
   else if (!me) body = <p className="text-ink-600">Loading…</p>;
-  else if (!me.authenticated) body = <Login onDone={refresh} />;
-  else if (!me.unlocked) body = <Authenticator me={me} onDone={refresh} />;
-  else body = <Links />;
+  else if (!me.authenticated) body = <EmailSignIn onDone={refresh} />;
+  else if (!me.unlocked) body = <KeyStep me={me} onDone={refresh} />;
+  else body = <Links me={me} onRotated={refresh} />;
 
   return (
     <div className="space-y-6">
