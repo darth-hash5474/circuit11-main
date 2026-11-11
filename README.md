@@ -94,7 +94,14 @@ fly certs add www.devforgeict.com
 
 `/dashboard` is a private launchpad of links to your tools (Fly, Stripe, GitHub, DeskFlyAI operator). You can add, edit and delete links. It is served by the Node backend in `server/` (Hono + Postgres) and is not linked from the site, is `noindex`, and is disallowed in `robots.txt`.
 
-**Sign-in has two steps.** Your own email and password, then a 6-digit code from an authenticator app. Until the code is entered, every `/api/links` call returns 403. Each new login starts locked; an unlock lasts 4 hours (`MFA_WINDOW_S`). Five wrong codes lock it for 15 minutes. Eight single-use recovery codes are shown once at setup. The authenticator secret is encrypted at rest (AES-256-GCM, `DATA_KEY`).
+**Sign-in has three steps, and no password.**
+1. Enter your email. A one-time 8-character code is sent to `OPERATOR_EMAIL` only (any other address gets the same on-screen answer and nothing is sent). It works once, expires in 10 minutes, and five wrong guesses burn it.
+2. Enter the code. That starts a session that is still **locked** (30 minutes to finish).
+3. Enter your **access key** (`dfk_...`). That unlocks the dashboard for 12 hours.
+
+The access key is shown once when it is made and stored only as a hash. It **expires after 20 days** (`KEY_TTL_DAYS`); an open session locks the moment it expires, and the dashboard warns you from 5 days out. While unlocked you can **Rotate key**. If you lose it or it expires, **create a new one** after the emailed code. Every rotation or reset signs out all other sessions and emails a notice. Five wrong keys lock the account for 15 minutes. Because the emailed code alone is enough to reset a lost key, protect that mailbox with two-step verification.
+
+**Bridge to other apps.** Once unlocked, `SSO_APPS` lists the apps you can open with one click. The server signs a token (HMAC-SHA256, 60 seconds, single use, one secret per app, session capped at 8 hours and never past the key's expiry) and the app starts its own session. The outreach tool uses this; see its README. Each app gets its own secret.
 
 Environment (see `server/config.ts`):
 
@@ -102,14 +109,17 @@ Environment (see `server/config.ts`):
 | --- | --- |
 | `DATABASE_URL` | Postgres/Neon connection string. If unset (dev only), an embedded database is used in `.data/` |
 | `DATA_KEY` | 32 random bytes, base64. Required in production. Generate: `openssl rand -base64 32` |
+| `OPERATOR_EMAIL` | The one address that can sign in. Required in production |
+| `RESEND_API_KEY`, `RESEND_FROM` | Send the codes and notices. Required in production. In development the code is printed to the console instead |
+| `KEY_TTL_DAYS` | Access key lifetime. Default 20 |
+| `SSO_APPS` | JSON of apps and secrets: `{"outreach":{"url":"https://devforge-outreach.fly.dev/sso","secret":"<40+ chars>"}}` |
 | `COOKIE_SECURE`, `TRUST_PROXY` | Set both to `1` behind HTTPS and a proxy |
-| `REQUIRE_OPERATOR_MFA` | Defaults on. `0` disables the code, for local development only |
 
-Create the one operator account (the password prompt is hidden):
+The first sign-in has no key yet, so after the code you are offered **Create your access key**. Emergency tools (run where `DATABASE_URL` is set):
 
-    npm run operator -- create you@example.com
-    npm run operator -- set-password          # signs out every session
-    npm run operator -- reset-authenticator   # lost phone and recovery codes
+    npm run operator -- status            # who can sign in and when the key expires
+    npm run operator -- revoke-sessions   # sign everyone out
+    npm run operator -- revoke-key        # delete the key; the next sign-in creates a new one
 
 Run locally: `npm run build`, then `npm run start:app`. Tests: `npm test` (embedded Postgres, no setup).
 
