@@ -33,7 +33,6 @@ export default function Footer() {
           <Link to="/guides" className="footer-link-light">Guides</Link>
           <Link to="/faq" className="footer-link-light">FAQ</Link>
           <Link to="/contact" className="footer-link-light">Contact</Link>
-          <a href="https://portal.devforgeict.com" rel="nofollow" className="footer-link-light">Client portal</a>
           <Link to="/dashboard" rel="nofollow" className="footer-link-light opacity-60">Operator</Link>
         </div>
         <p className="mt-4 text-sm text-ink-300">&copy; <time dateTime="2026">2026</time> DevForge ICT. Made in Wichita, Kansas.</p>
