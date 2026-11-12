@@ -158,7 +158,7 @@ export const AREAS: Area[] = [
     ],
     searchers:
       'Searchers here look for a place by name, by category and by "near me" while traveling. Accurate hours, a clear menu or service list and directions turn travelers into customers.',
-    industries: ['coffee-shops-and-restaurants', 'retail-and-boutique-shops', 'churches-and-nonprofits'],
+    industries: ['coffee-shops-and-restaurants', 'retail-and-boutique-shops', 'nonprofits-and-community-groups'],
     faqs: [
       {
         question: 'Do you work with Newton businesses?',
@@ -282,7 +282,7 @@ export const AREAS: Area[] = [
     ],
     searchers:
       'Topeka searchers compare many options, so clear differences in service, price and hours matter. We help your site make that case in a few seconds.',
-    industries: ['health-and-wellness-practices', 'coffee-shops-and-restaurants', 'churches-and-nonprofits'],
+    industries: ['health-and-wellness-practices', 'coffee-shops-and-restaurants', 'nonprofits-and-community-groups'],
     faqs: [
       {
         question: 'Do you work with Topeka businesses?',

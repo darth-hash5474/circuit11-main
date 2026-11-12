@@ -134,7 +134,7 @@ function generatedPage(pathname: string): PageConfig | undefined {
   const base = { orgDescription: ORG_DESCRIPTION };
 
   if (pathname === '/industries')
-    return { ...base, title: 'Websites for Kansas Industries | DevForge ICT', description: 'Websites and software for Kansas farms, salons, restaurants, contractors, auto shops, retail, wellness practices and churches. Pick your industry to see what your site needs.', graph: [crumbs([['Home', '/'], ['Industries', '/industries']])] };
+    return { ...base, title: 'Websites for Kansas Industries | DevForge ICT', description: 'Websites and software for Kansas farms, salons, restaurants, contractors, auto shops, retail, wellness practices and nonprofits. See what your site needs.', graph: [crumbs([['Home', '/'], ['Industries', '/industries']])] };
   if (pathname === '/areas')
     return { ...base, title: 'Web Developer Serving Wichita & All of Kansas | DevForge ICT', description: 'Websites and software for small businesses in Wichita, Newton, Hutchinson, Salina, Manhattan, Topeka, Lawrence, Dodge City, Garden City and across Kansas, by Zoom and email.', graph: [crumbs([['Home', '/'], ['Kansas', '/areas']])] };
   if (pathname === '/guides')

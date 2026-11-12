@@ -269,6 +269,6 @@ export const SERVICES: Service[] = [
           'The plan is offered for projects we build. If you already have a site and want help with it, get in touch and we will tell you what we can do.',
       },
     ],
-    related: { industries: ['churches-and-nonprofits', 'retail-and-boutique-shops'], guides: ['small-business-website-checklist'] },
+    related: { industries: ['nonprofits-and-community-groups', 'retail-and-boutique-shops'], guides: ['small-business-website-checklist'] },
   },
 ];
