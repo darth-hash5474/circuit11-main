@@ -135,6 +135,27 @@ function bot(spec: BotSpec, audience: 'competitive' | 'casual', n: number): List
 }
 
 LISTINGS.push(
+  {
+    slug: 'botguard', part: 'AI-00', name: 'BotGuard', category: 'league', games: ['cs2'], audience: 'competitive', maker: 'Circuit11', status: 'Coming soon',
+    title: 'BotGuard: 10-Player CS2 Matchmaking for Discord',
+    description: 'BotGuard is a Discord bot that runs 10-player CS2 lobbies: queue, ready check, balanced 5v5 teams, voice moving and rated results. Request early access.',
+    h1: 'BotGuard: balanced 5v5 lobbies, run by a Discord bot',
+    lede: 'Players queue in your Discord server, ready up, and BotGuard splits them into two teams as close to even as the numbers allow, moves them into voice and keeps a rating for every player.',
+    what: [
+      'Runs a 10-player queue with a ready check that drops anyone who goes AFK',
+      'Splits the 10 into two teams with the closest possible win chance, using each player\'s skill rating',
+      'Can take player role preferences into account so a team is not stacked with one role',
+      'Moves each team into its own voice channel, then back to the lobby when the match ends',
+      'Confirms results by admin click or a 6-of-10 player vote, then updates every rating and the leaderboard',
+    ],
+    bestFor: ['CS2 community servers that run their own 10-man lobbies', 'League and scrim organizers who balance teams by hand today', 'Admins who want fair teams and a leaderboard without a spreadsheet'],
+    price: 'Pricing posted at launch',
+    faqs: [
+      { question: 'Is BotGuard available yet?', answer: 'Not yet. It is coming soon, and you can request early access.' },
+      { question: 'Does it work during a match?', answer: 'No. BotGuard runs the lobby before the match and records the result after it. It never reads or acts on the game itself.' },
+      { question: 'Which games does it support?', answer: 'Counter-Strike 2 (5v5) first. Other games are planned and will be announced when they are ready.' },
+    ],
+  },
   ...BOT_SPECS.map((s, i) => bot(s, 'competitive', 1 + i * 2)),
   ...BOT_SPECS.map((s, i) => bot(s, 'casual', 2 + i * 2)),
 );
