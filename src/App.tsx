@@ -3,7 +3,6 @@ import { MinimalLayout, SiteLayout } from './components/Layouts';
 import PageHead from './components/PageHead';
 import ScrollManager from './components/ScrollManager';
 import Home from './pages/Home';
-import AiAssistant from './pages/AiAssistant';
 import Faq from './pages/Faq';
 import Contact from './pages/Contact';
 import Success from './pages/Success';
@@ -30,7 +29,6 @@ export default function App() {
           <Route path="/games/:slug" element={<GamePage />} />
           <Route path="/guides" element={<GuidesHub />} />
           <Route path="/guides/:slug" element={<GuidePage />} />
-          <Route path="/ai-assistant" element={<AiAssistant />} />
           <Route path="/faq" element={<Faq />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/cart" element={<Cart />} />

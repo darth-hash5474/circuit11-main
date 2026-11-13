@@ -107,7 +107,6 @@ export function ListingPage() {
               <a href={l.tryUrl} target="_blank" rel="noopener" className="btn-primary mt-5 w-full ">{l.tryLabel ?? 'Try it'}</a>
             )}
             {l.demoUrl && <a href={l.demoUrl} target="_blank" rel="noopener" className="btn-secondary mt-3 w-full">Try a live demo</a>}
-            {l.slug === 'circuit11-ai' && <Link to="/ai-assistant" className="text-link mt-4 block text-sm">Read the full details, including what is still being built</Link>}
           </aside>
         </div>
       </section>

@@ -1,6 +1,6 @@
 # Circuit11: AI bots & tools for competitive gaming
 
-The site for Circuit11, a fully remote, self-serve store for Circuit11's own AI bots and tools (sold by subscription, no third-party sellers) for competitive and casual gaming communities in **CS2, League of Legends, VALORANT and Marvel Rivals**. There are no calls or meetings: everything is a form and email. It lists game-specific bots (competitive for leagues and teams, casual for clubs and communities) plus Circuit11 AI, the company's own assistant. It's a **React app** (Vite + React Router + Tailwind CSS) that gets **prerendered to static HTML** at build time. Every page ships its real content and SEO tags, and React takes over in the browser. It's hosted on Fly.io behind one Node server (`server/index.ts`, Hono) that serves the pages, applies the redirects, forwards old hostnames, runs the contact form handler (`functions/api/contact.ts`, which sends the message through Resend) and hosts the private operator dashboard.
+The site for Circuit11, a fully remote, self-serve store for Circuit11's own AI bots and tools (sold by subscription, no third-party sellers) for competitive and casual gaming communities in **CS2, League of Legends, VALORANT and Marvel Rivals**. There are no calls or meetings: everything is a form and email. It lists game-specific bots (competitive for leagues and teams, casual for clubs and communities). It's a **React app** (Vite + React Router + Tailwind CSS) that gets **prerendered to static HTML** at build time. Every page ships its real content and SEO tags, and React takes over in the browser. It's hosted on Fly.io behind one Node server (`server/index.ts`, Hono) that serves the pages, applies the redirects, forwards old hostnames, runs the contact form handler (`functions/api/contact.ts`, which sends the message through Resend) and hosts the private operator dashboard.
 
 ## Quick start
 
@@ -22,7 +22,7 @@ npm run build:server && npm start   # the real production bundle on :8080, conta
 | `index.html` | Vite HTML template. Holds the site-wide `<head>` tags; per-page tags are injected at `<!--app-head-->` |
 | `src/main.tsx` | Browser entry. Hydrates the prerendered HTML |
 | `src/entry-server.jsx` | Build-time entry used by the prerender script |
-| `src/App.tsx` | Routes (`/`, `/bots`, `/bots/:slug`, `/games`, `/games/:slug`, `/guides`, `/ai-assistant`, `/faq`, `/contact`, `/success`, 404) |
+| `src/App.tsx` | Routes (`/`, `/bots`, `/bots/:slug`, `/games`, `/games/:slug`, `/guides`, `/faq`, `/contact`, `/success`, 404) |
 | `src/pages/` | One component per page |
 | `src/components/` | Header (with the mobile menu), footer, layouts, skip link, head/scroll helpers |
 | `src/site.ts` | Email, nav links, share image: shared site details |
@@ -42,7 +42,6 @@ npm run build:server && npm start   # the real production bundle on :8080, conta
 - **Email, nav links:** `src/site.ts`. The header, footer, and contact page all pick up changes.
 - **Games:** `src/data/games.ts`. Add an entry and it gets its own page, sitemap entry and links.
 - **Bots:** `src/data/bots.ts`. Add a bot to `LISTINGS`, or add a game to `BOT_SPECS` to generate its competitive and casual bots. Bots marked `Coming soon` have no buy or try button; set `status` and `tryUrl` when one launches. Only list things that really exist, and only things Circuit11 itself makes.
-- **Circuit11 AI (our assistant software):** `src/pages/AiAssistant.tsx`. Keep its "working today" and "still on the workbench" lists in line with what ai.circuit11.com really does.
 - **FAQ:** edit `src/data/faqs.ts`. The page and the structured data both update.
 - **Guides:** `src/data/seo/guides.ts`.
 - **Page titles / descriptions / social previews:** `PAGES` in `src/seo.ts`.

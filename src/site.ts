@@ -23,7 +23,6 @@ export const NAV_LINKS: { to: string; label: string }[] = [
   { to: '/bots', label: 'Bots' },
   { to: '/games', label: 'Games' },
   { to: '/guides', label: 'Guides' },
-  { to: '/ai-assistant', label: 'Circuit11 AI' },
   { to: '/faq', label: 'FAQ' },
   { to: '/contact', label: 'Support' },
 ];

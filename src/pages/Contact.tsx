@@ -98,7 +98,7 @@ export default function Contact() {
         <div className="grid gap-12 lg:grid-cols-2">
           <div>
             <h1 id="contact-heading" className="text-3xl font-bold tracking-tight text-ink-950 sm:text-4xl">Get in touch</h1>
-            <p className="mt-4 text-lg text-ink-600">Looking for an AI tool, want to list your own, or have a question about Circuit11 AI? Send a note and we'll reply within one business day.</p>
+            <p className="mt-4 text-lg text-ink-600">Have a question about a bot, or want early access? Send a note and we'll reply within one business day.</p>
 
             <address className="mt-8 space-y-4 not-italic">
               <InfoItem

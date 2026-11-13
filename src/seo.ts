@@ -65,19 +65,10 @@ export const PAGES: Record<string, PageConfig> = {
     ogDescription: 'AI bots and tools for CS2, League of Legends, VALORANT and Marvel Rivals.',
     orgDescription: ORG_DESCRIPTION,
   },
-  '/ai-assistant': {
-    title: 'Circuit11 AI: The Bot Behind Every Game Desk',
-    description:
-      'Circuit11 AI answers league and community questions from your own rules and info, day or night. It says it is an AI and hands the rest to you. Free to try.',
-    ogTitle: 'Circuit11 AI: Let Your Bot Answer the Easy Questions',
-    ogDescription:
-      'An AI assistant for leagues and gaming communities. Answers from your rules, always says it is an AI, and hands tricky questions to you. Free to try.',
-    orgDescription: ORG_DESCRIPTION,
-  },
   '/faq': {
     title: 'Circuit11 FAQ: Bots, Games & Subscriptions',
     description:
-      'Answers about our AI bots: which games, competitive versus casual bots, rules compliance, pricing, support and Circuit11 AI.',
+      'Answers about our AI bots: which games, competitive versus casual bots, rules compliance, pricing and support.',
     ogTitle: 'FAQ | Circuit11',
     ogDescription: 'Common questions about our game bots and how support works without calls.',
     orgDescription: ORG_DESCRIPTION,
@@ -152,7 +143,7 @@ function generatedPage(pathname: string): PageConfig | undefined {
     if (!l) return undefined;
     const path = listingPath(l.slug);
     return {
-      ...base, title: brand(l.title), description: l.description,
+      ...base, title: brand(l.title), description: l.description, noindex: l.testOnly,
       graph: [
         { '@type': 'Product', '@id': `${SITE_URL}${path}#product`, name: l.name, description: l.description, url: SITE_URL + path, brand: ORG_REF, category: findCategory(l.category)?.name },
         crumbs([['Home', '/'], ['Bots', '/bots'], [l.name, path]]),
@@ -248,7 +239,7 @@ export function headTags(pathname: string): HeadTag[] {
 const AREA_SERVED = { '@type': 'Country', name: 'United States' };
 
 // Offers listed in the catalog. Prices are deliberately left out.
-const OFFERS: [name: string, description: string][] = LISTINGS.map((l) => [l.name, l.description]);
+const OFFERS: [name: string, description: string][] = LISTINGS.filter((l) => !l.testOnly).map((l) => [l.name, l.description]);
 
 function jsonLd(page: PageConfig) {
   const orgId = `${SITE_URL}/#organization`;

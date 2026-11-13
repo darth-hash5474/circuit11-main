@@ -24,7 +24,7 @@
 # Marketplace retired: Circuit11 sells only its own bots.
 /marketplace /bots 301
 /sell /bots 301
-/marketplace/circuit11-ai /bots/circuit11-ai 301
+/marketplace/circuit11-ai /bots 301
 /marketplace/cs2-league-desk /bots/cs2-league-desk 301
 /marketplace/cs2-community-guide /bots/cs2-community-guide 301
 /marketplace/league-of-legends-league-desk /bots/league-of-legends-league-desk 301
@@ -33,3 +33,5 @@
 /marketplace/valorant-community-guide /bots/valorant-community-guide 301
 /marketplace/marvel-rivals-league-desk /bots/marvel-rivals-league-desk 301
 /marketplace/marvel-rivals-community-guide /bots/marvel-rivals-community-guide 301
+/ai-assistant /bots 301
+/bots/circuit11-ai /bots 301
