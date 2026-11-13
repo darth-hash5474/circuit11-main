@@ -7,6 +7,7 @@ import { compress } from 'hono/compress';
 import { deleteCookie, getCookie, setCookie } from 'hono/cookie';
 import { onRequestPost } from '../functions/api/contact.ts';
 import { Auth, LOCKED_MESSAGE } from './auth.ts';
+import { toolsProxy } from './tools.ts';
 import type { Session } from './auth.ts';
 import type { Config } from './config.ts';
 import { UserError } from './errors.ts';
@@ -90,6 +91,7 @@ export function createApp({ config, auth: maybeAuth, links: maybeLinks }: Deps):
     }
     await next();
   });
+  app.use('*', toolsProxy(config, clientIp));
   app.get('/healthz', (c) => c.text('ok', 200, { 'cache-control': 'no-store' }));
 
   // ----------------------------------------------------------------------- the contact form
