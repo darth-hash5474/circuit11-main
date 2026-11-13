@@ -1,12 +1,11 @@
 // The Circuit11 bot catalog: AI bots sold by Circuit11 only (CS2, League of Legends, VALORANT, Marvel Rivals). Each entry becomes a real, prerendered,
 // indexable page at /bots/<slug>. Only list things that really exist: no placeholder products. There are no third-party sellers.
 // To add a bot, add an entry to LISTINGS below. A category with no bots yet shows "Nothing here yet."
-import { DESKFLYAI_DEMOS_URL, DESKFLYAI_URL } from '../site';
 import type { Faq } from './seo/types';
 
 /** Checkout is closed until this is true: while it is false there are no cart buttons and /api/checkout refuses. Flip it
  *  once a listing has a price (priceCents / monthlyCents) and Stripe is configured on the server. */
-export const SHOP_OPEN = false;
+export const SHOP_OPEN = true;
 
 export interface Category {
   slug: string;
@@ -43,6 +42,8 @@ export interface Listing {
   tryLabel?: string;
   demoUrl?: string;
   faqs: Faq[];
+  /** A temporary item for testing checkout: kept out of the sitemap, search results and structured data. Delete it when done. */
+  testOnly?: boolean;
 }
 
 export const CATEGORIES: Category[] = [
@@ -54,33 +55,19 @@ export const CATEGORIES: Category[] = [
   { slug: 'data', name: 'Stats, models & APIs', blurb: 'Match data, models and APIs for esports analysis.' },
 ];
 
-const ALL_GAMES = ['cs2', 'league-of-legends', 'valorant', 'marvel-rivals'];
 
-export const LISTINGS: Listing[] = [
-  {
-    slug: 'circuit11-ai', part: 'AI-01', name: 'Circuit11 AI', category: 'league', games: ALL_GAMES, audience: 'all', maker: 'Circuit11', status: 'Early access',
-    title: 'Circuit11 AI: A Rules & Sign-Up Assistant for Leagues',
-    description: 'Circuit11 AI answers your league and community questions from your own rules, schedule and sign-up info, day or night. It says it is an AI and hands the rest to you.',
-    h1: 'Circuit11 AI: the assistant that answers your league\'s questions',
-    lede: 'Teach it your rules, schedule, sign-up steps and policies. It answers players and captains around the clock, and anything it cannot answer goes to an organizer.',
-    what: [
-      'Answers questions from the rules, schedule and sign-up info you give it',
-      'Always tells people it is an AI',
-      'Hands disputes, rulings and anything sensitive to an organizer by email',
-      'Works on a league or community website with one line of code',
-      'Can run on its own hosted chat page if you have no site',
-    ],
-    bestFor: ['League and tournament organizers who answer the same questions every week', 'Team managers and community owners', 'Any CS2, League, VALORANT or Marvel Rivals community'],
-    price: 'Free to build, test and put on your site', billing: 'Free to start',
-    tryUrl: DESKFLYAI_URL, tryLabel: 'Build one free', demoUrl: DESKFLYAI_DEMOS_URL,
-    faqs: [
-      { question: 'Is Circuit11 AI finished?', answer: "Not yet, and we'd rather say so plainly. It works today and real organizations can use it, but it is in early access and improving every week. The Circuit11 AI page lists exactly what it can and cannot do." },
-      { question: 'Does it make rulings?', answer: 'No. It answers from the rules you give it and hands anything that needs judgment, such as disputes and penalties, to a person.' },
-    ],
-  },
-];
+// TEMPORARY: a $1 item for testing Stripe checkout (use test-mode card 4242 4242 4242 4242). Delete this entry when done.
+const PAYMENT_TEST: Listing = {
+  slug: 'payment-test', part: 'AI-00', name: 'Payment test', category: 'community', games: ['cs2'], audience: 'all', maker: 'Circuit11', status: 'Test only',
+  title: 'Payment Test Item', description: 'A one-dollar item used to test the cart and Stripe checkout on Circuit11. It is not a real product and nothing is delivered.',
+  h1: 'Payment test item', lede: 'A temporary $1 item for testing checkout. It is not a real product and nothing is delivered.',
+  what: ['Lets us test the cart, Stripe checkout and order records'], bestFor: ['Circuit11 testing checkout'],
+  price: '$1 (test)', priceCents: 100, billing: 'One-time', faqs: [], testOnly: true,
+};
 
-// Game bots: Circuit11 AI tuned for one game and one audience. Each starts from a template of the questions that
+export const LISTINGS: Listing[] = [];
+
+// Game bots: one game and one audience each. Each starts from a template of the questions that
 // community asks, and the organizer adds their own rules. They are listed as "Coming soon" until they are live,
 // so nothing here claims to exist before it does. Flip `status` and set `tryUrl` as each one launches.
 interface BotSpec {
@@ -144,15 +131,16 @@ function bot(spec: BotSpec, audience: 'competitive' | 'casual', n: number): List
       : [`${spec.name} clubs, servers and friend groups`, 'Moderators who answer the same new-player questions', 'Communities that want a friendly front door'],
     price: 'Pricing posted at launch', billing: 'Free to start',
     faqs: [
-      { question: 'Is this bot available yet?', answer: `Not yet. ${name} is coming soon. You can ask for early access, or start today with the general Circuit11 AI assistant and teach it your own ${comp ? 'rules' : 'community info'}.` },
+      { question: 'Is this bot available yet?', answer: `Not yet. ${name} is coming soon. You can request early access and we will let you know when it opens.` },
       { question: 'What would it be asked?', answer: `Questions like: ${t.asks.join(' ')}` },
     ],
   };
 }
 
 LISTINGS.push(
-  ...BOT_SPECS.map((s, i) => bot(s, 'competitive', 2 + i * 2)),
-  ...BOT_SPECS.map((s, i) => bot(s, 'casual', 3 + i * 2)),
+  PAYMENT_TEST,
+  ...BOT_SPECS.map((s, i) => bot(s, 'competitive', 1 + i * 2)),
+  ...BOT_SPECS.map((s, i) => bot(s, 'casual', 2 + i * 2)),
 );
 
 export const listingPath = (slug: string) => `/bots/${slug}`;

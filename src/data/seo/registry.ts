@@ -23,6 +23,7 @@ export interface GeneratedRoute {
   kind: Kind;
   lastmod: string;
   priority: number;
+  noindex?: boolean;
 }
 
 const BUILT = '2026-11-13';
@@ -31,7 +32,7 @@ export function generatedRoutes(): GeneratedRoute[] {
   return [
     ...HUBS.map((p) => ({ path: p, kind: 'hub' as const, lastmod: BUILT, priority: p === '/bots' || p === '/games' ? 0.9 : 0.7 })),
     ...GAMES.map((g) => ({ path: gamePath(g.slug), kind: 'game' as const, lastmod: BUILT, priority: 0.9 })),
-    ...LISTINGS.map((l) => ({ path: listingPath(l.slug), kind: 'listing' as const, lastmod: BUILT, priority: 0.8 })),
+    ...LISTINGS.map((l) => ({ path: listingPath(l.slug), kind: 'listing' as const, lastmod: BUILT, priority: 0.8, noindex: l.testOnly })),
     ...GUIDES.map((s) => ({ path: guidePath(s.slug), kind: 'guide' as const, lastmod: s.updated, priority: 0.6 })),
   ];
 }
@@ -39,13 +40,12 @@ export function generatedRoutes(): GeneratedRoute[] {
 // Static pages that are not generated.
 export const STATIC_SITEMAP: { path: string; lastmod: string; priority: number }[] = [
   { path: '/', lastmod: BUILT, priority: 1.0 },
-  { path: '/ai-assistant', lastmod: BUILT, priority: 0.7 },
   { path: '/faq', lastmod: BUILT, priority: 0.7 },
   { path: '/contact', lastmod: BUILT, priority: 0.7 },
 ];
 
 export function sitemapXml(siteUrl: string): string {
-  const all = [...STATIC_SITEMAP, ...generatedRoutes()];
+  const all = [...STATIC_SITEMAP, ...generatedRoutes().filter((r) => !r.noindex)];
   const urls = all
     .map(
       (r) =>

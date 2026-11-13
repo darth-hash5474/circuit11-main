@@ -48,7 +48,7 @@ export const GUIDES: Guide[] = [
       { question: 'Is AI VOD review allowed?', answer: 'Reviewing footage after the match is fine. Anything that gives you live information or an advantage during a match is not, and breaks game and league rules. Circuit11 only lists review and prep tools.' },
       { question: 'Can it replace a coach?', answer: 'No. It finds patterns quickly, but a coach understands your goals, comms and context. Many players use both: AI to find the moments, a human to interpret them.' },
     ],
-    listings: ['circuit11-ai'],
+    listings: ['cs2-community-guide', 'league-of-legends-community-guide', 'valorant-community-guide', 'marvel-rivals-community-guide'],
   },
   {
     slug: 'run-a-league-with-less-admin',
@@ -89,7 +89,7 @@ export const GUIDES: Guide[] = [
       { question: 'Will players mind talking to an AI?', answer: 'Not if it answers quickly and correctly, says plainly that it is an AI, and makes it easy to reach a person for anything that matters.' },
       { question: 'How long does setup take?', answer: 'Often an evening: gather your rules, paste them in, test with real questions from past seasons, then put it on your site. Expect to tune it for a few weeks.' },
     ],
-    listings: ['circuit11-ai'],
+    listings: ['cs2-community-guide', 'league-of-legends-community-guide', 'valorant-community-guide', 'marvel-rivals-community-guide'],
   },
   {
     slug: 'how-to-choose-an-esports-ai-tool',
@@ -130,6 +130,6 @@ export const GUIDES: Guide[] = [
       { question: 'Is a tool that overlays info during matches okay?', answer: 'Often not. Anything that gives live information or automates play can break the game\'s rules and get accounts banned. Circuit11 does not make tools that act during a match.' },
       { question: 'How fresh does a tool need to be?', answer: 'Games patch often and metas move. Look for a tool that states which game version it was last updated for.' },
     ],
-    listings: ['circuit11-ai'],
+    listings: ['cs2-community-guide', 'league-of-legends-community-guide', 'valorant-community-guide', 'marvel-rivals-community-guide'],
   },
 ];

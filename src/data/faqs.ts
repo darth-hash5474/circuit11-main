@@ -21,7 +21,7 @@ export const FAQS: Faq[] = [
   {
     question: 'Are the game bots available now?',
     answer:
-      'Not yet. They are listed as coming soon, and you can request early access. Today you can build your own on Circuit11 AI, which is free to start and is what the game bots are built on.',
+      'Not yet. They are listed as coming soon, and you can request early access.',
   },
   {
     question: 'Are these tools allowed in matches?',
@@ -46,21 +46,6 @@ export const FAQS: Faq[] = [
   {
     question: 'Is checkout open?',
     answer:
-      "Not yet for hosted purchases on Circuit11 itself. Today, bot pages link to where you can try it, and Circuit11 AI is free to start. When on-site checkout opens, it runs through Stripe and Circuit11 never sees your card.",
-  },
-  {
-    question: 'What is Circuit11 AI?',
-    answer:
-      "Circuit11 AI is our own AI chat assistant and the engine under the game bots. You teach it your rules, schedule and policies, and it answers players' everyday questions day or night. It always says it is an AI, and anything tricky goes to you.",
-  },
-  {
-    question: 'Is Circuit11 AI finished?',
-    answer:
-      "Not yet, and we'd rather say so plainly. It works today and real communities can use it, but it is in early access and we are improving it every week. The Circuit11 AI page lists exactly what it can and cannot do.",
-  },
-  {
-    question: 'Do I need a particular website to use Circuit11 AI?',
-    answer:
-      "No. Circuit11 AI works on most websites, including Wix, Squarespace, WordPress and Shopify, by pasting one line of code, and it can run on its own hosted chat page if you don't have a site at all.",
+      "Not yet for hosted purchases on Circuit11 itself. When on-site checkout opens, it runs through Stripe and Circuit11 never sees your card.",
   },
 ];
