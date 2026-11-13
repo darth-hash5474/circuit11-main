@@ -62,15 +62,6 @@ export const CATEGORIES: Category[] = [
 ];
 
 
-// TEMPORARY: a $1 item for testing Stripe checkout (use test-mode card 4242 4242 4242 4242). Delete this entry when done.
-const PAYMENT_TEST: Listing = {
-  slug: 'payment-test', part: 'AI-00', name: 'Payment test', category: 'community', games: ['cs2'], audience: 'all', maker: 'Circuit11', status: 'Test only',
-  title: 'Payment Test Item', description: 'A one-dollar item used to test the cart and Stripe checkout on Circuit11. It is not a real product and nothing is delivered.',
-  h1: 'Payment test item', lede: 'A temporary $1 item for testing checkout. It is not a real product and nothing is delivered.',
-  what: ['Lets us test the cart, Stripe checkout and order records'], bestFor: ['Circuit11 testing checkout'],
-  price: '$1 (test)', priceCents: 100, billing: 'One-time', faqs: [], testOnly: true,
-};
-
 export const LISTINGS: Listing[] = [];
 
 // Game bots: one game and one audience each. Each starts from a template of the questions that
@@ -144,7 +135,6 @@ function bot(spec: BotSpec, audience: 'competitive' | 'casual', n: number): List
 }
 
 LISTINGS.push(
-  PAYMENT_TEST,
   ...BOT_SPECS.map((s, i) => bot(s, 'competitive', 1 + i * 2)),
   ...BOT_SPECS.map((s, i) => bot(s, 'casual', 2 + i * 2)),
 );
