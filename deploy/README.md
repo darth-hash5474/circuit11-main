@@ -1,6 +1,6 @@
 # The Circuit11 assistant ("Forge")
 
-One Circuit11 AI assistant that lives on circuit11.com. It answers questions about the marketplace, the game bots and about Circuit11 AI,
+One Circuit11 AI assistant that lives on circuit11.com. It answers questions about the Circuit11 bots and about Circuit11 AI,
 collects early-access requests and listing inquiries, and hands every serious visitor to us as a **ticket**. There are no
 calls: we reply by email within one business day.
 
@@ -38,7 +38,7 @@ When `src/data/faqs.ts` changes, update the matching text in `agents.json` so th
 ## Stripe products and payment links
 
 `stripe-catalog.json` lists what Circuit11 sells (the managed agent and a
-"customer enters the amount" link). The old custom-website items were removed when the business moved to the esports AI marketplace. `setup-stripe.py` creates them in Stripe and prints a block to paste into Forge's
+"customer enters the amount" link). The old custom-website items were removed when the business moved to the esports AI bots store. `setup-stripe.py` creates them in Stripe and prints a block to paste into Forge's
 *Payment link* info. Run it with a **test** key first:
 
     STRIPE_SECRET_KEY=sk_test_... python3 deploy/setup-stripe.py --dry-run

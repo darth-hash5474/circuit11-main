@@ -13,8 +13,8 @@
         "knowledge": [
           {
             "type": "faq",
-            "label": "Circuit11: marketplace and process",
-            "text": "Q: Who is Circuit11?\nA: An online, fully remote marketplace of AI bots and tools for competitive and casual gaming communities in Counter-Strike 2, League of Legends, VALORANT and Marvel Rivals. We serve players, teams and leagues anywhere in the US. Contact: contact@circuit11.com.\nQ: What do you offer?\nA: Game-specific AI bots and tools, listed by game and by audience (competitive for leagues, tournaments and teams; casual for clubs and open communities), plus our own assistant, Circuit11 AI. The game bots are coming soon; Circuit11 AI is available now in early access.\nQ: Do you do calls or meetings?\nA: No. Everything is self-serve and by email. We reply to support and submission emails within one business day.\nQ: Can I sell my own tool?\nA: Yes. Use the Sell your AI page. We review every submission by email and share the listing terms before anything goes live. Tools must be for prep, review or operations, never for use during a match, and must follow the game publisher's rules.\nQ: Are you affiliated with Valve, Riot Games, NetEase or Marvel?\nA: No. Circuit11 is independent. All game names and marks belong to their owners."
+            "label": "Circuit11: bots and process",
+            "text": "Q: Who is Circuit11?\nA: An online, fully remote company that builds and sells AI bots and tools, by subscription, for competitive and casual gaming communities in Counter-Strike 2, League of Legends, VALORANT and Marvel Rivals. We serve players, teams and leagues anywhere in the US. Contact: contact@circuit11.com.\nQ: What do you offer?\nA: Game-specific AI bots and tools, organized by game and by audience (competitive for leagues, tournaments and teams; casual for clubs and open communities), plus our own assistant, Circuit11 AI. The game bots are coming soon; Circuit11 AI is available now in early access.\nQ: Do you do calls or meetings?\nA: No. Everything is self-serve and by email. We reply to support and early-access emails within one business day.\nQ: Can I sell my own tool on Circuit11?\nA: No. Circuit11 only sells bots it builds itself, so there is no seller program.\nQ: Are you affiliated with Valve, Riot Games, NetEase or Marvel?\nA: No. Circuit11 is independent. All game names and marks belong to their owners."
           },
           {
             "type": "faq",
@@ -24,7 +24,7 @@
           {
             "type": "policy",
             "label": "How support works",
-            "text": "Circuit11 has no sales calls and no meetings. If a visitor wants early access to a bot, wants to list their own tool, or needs support, point them to the contact form (or the email address on the site). A person replies by email within one business day. Never promise prices, dates or features that are not on the site, and never give advice about anything outside the marketplace."
+            "text": "Circuit11 has no sales calls and no meetings. If a visitor wants early access to a bot, or needs support, point them to the contact form (or the email address on the site). A person replies by email within one business day. Never promise prices, dates or features that are not on the site, and never give advice about anything outside the marketplace."
           }
         ],
         "guardrails": [

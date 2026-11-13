@@ -35,7 +35,7 @@ export function GuidePage() {
         </Prose>
       </section>
       <LinkList
-        heading="Try it on the marketplace"
+        heading="Try it on Circuit11"
         items={g.listings.flatMap((id) => { const x = findListing(id); return x ? [{ to: listingPath(x.slug), label: x.name, note: x.status }] : []; })}
       />
       <FaqList faqs={g.faqs} />

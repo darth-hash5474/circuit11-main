@@ -15,6 +15,11 @@ export class RateLimiter {
     return (this.hits.get(key) ?? []).filter((t) => nowS - t < 86400);
   }
 
+  /** Drops keys with no hits in the last day, so a flood of distinct addresses can't grow the map forever. */
+  private prune(nowS: number): void {
+    for (const [k, v] of this.hits) if (!v.some((t) => nowS - t < 86400)) this.hits.delete(k);
+  }
+
   /** True if `key` is over a limit. Does not count this check as a hit. */
   blocked(key: string): boolean {
     const nowS = Date.now() / 1000;
@@ -29,6 +34,7 @@ export class RateLimiter {
     const over = hits.filter((t) => nowS - t < this.windowS).length >= this.perWindow || hits.length >= this.perDay;
     if (!over) hits.push(nowS);
     this.hits.set(key, hits);
+    if (this.hits.size > 10_000) this.prune(nowS);
     return !over;
   }
 }

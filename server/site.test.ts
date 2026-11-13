@@ -282,3 +282,22 @@ test('the real forwarder gives the tool the public Host, the path without its pr
     server.close();
   }
 });
+
+test('visitor text cannot inject headers or extra recipients into the notification email', async () => {
+  const sent = stubResend();
+  const { app } = await makeWorld({ resendKey: 'rk', resendFrom: 'hi@circuit11.com' });
+  const res = await post(app, { ...form, customerName: 'Eve\r\nBcc: x@evil.test <a@b.c>', business: 'Co\nSubject: hi' });
+  assert.equal(res.status, 200);
+  const { subject, reply_to } = sent[0]!.body as { subject: string; reply_to: string };
+  assert.doesNotMatch(subject, /[\r\n]/);
+  assert.doesNotMatch(String(reply_to).replace(/ <ann@example\.com>$/, ''), /[\r\n<>,]/);
+  assert.equal((await post(app, { ...form, email: 'a@b.c, d@e.f' })).status, 400);
+  assert.equal((await post(app, { ...form, email: `${'a'.repeat(250)}@b.cd` })).status, 400);
+});
+
+test('every response blocks framing and plugins with a content security policy', async () => {
+  const { app } = await makeWorld();
+  const csp = (await app.request('/healthz')).headers.get('content-security-policy') ?? '';
+  assert.match(csp, /frame-ancestors 'none'/);
+  assert.match(csp, /object-src 'none'/);
+});

@@ -40,7 +40,10 @@ const TOPICS: Record<string, string> = {
   partner: 'Partnership or press',
   other: 'Something else',
 };
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const EMAIL_RE = /^[^\s@<>",;]+@[^\s@<>",;]+\.[^\s@<>",;]+$/;
+const MAX_EMAIL_LENGTH = 254;
+// Visitor text that ends up in an email header (reply-to, subject): no line breaks or address punctuation.
+const headerSafe = (s: string): string => s.replace(/[\r\n<>",;]+/g, ' ').replace(/\s+/g, ' ').trim();
 
 export async function onRequestPost({ request, env }: PagesContext): Promise<Response> {
   let body: Record<string, unknown>;
@@ -71,7 +74,7 @@ export async function onRequestPost({ request, env }: PagesContext): Promise<Res
     );
   }
 
-  if (!EMAIL_RE.test(email)) {
+  if (email.length > MAX_EMAIL_LENGTH || !EMAIL_RE.test(email)) {
     return Response.json({ error: "That email address doesn't look valid." }, { status: 400 });
   }
 
@@ -101,8 +104,8 @@ export async function onRequestPost({ request, env }: PagesContext): Promise<Res
       body: JSON.stringify({
         from: `Circuit11 contact form <${env.RESEND_FROM}>`,
         to: [to],
-        reply_to: `${customerName} <${email}>`,
-        subject: `[${topic}] New message from ${customerName}${business ? ` (${business})` : ''}`,
+        reply_to: `${headerSafe(customerName) || 'Customer'} <${email}>`,
+        subject: `[${topic}] New message from ${headerSafe(customerName)}${business ? ` (${headerSafe(business)})` : ''}`,
         text: leadText,
         html: `<p><strong>Name:</strong> ${escapeHtml(customerName)}</p><p><strong>Topic:</strong> ${escapeHtml(topic)}</p><p><strong>Company/product:</strong> ${escapeHtml(business || '(not given)')}</p><p><strong>Email:</strong> ${escapeHtml(email)}</p><p>${escapeHtml(message).replace(/\n/g, '<br>')}</p>`,
       }),
