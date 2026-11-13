@@ -1,21 +1,28 @@
-# DevForge Template Hangar: build spec
+# DevForge Tech Shop: build spec
 
-A store on devforgeict.com where local businesses pick a ready-made site template by genre, add plugins, pay once at a cart
-checkout with a saved card, and get a "My shop" page of everything they own. DevForge customizes and launches every site (no
-self-serve hosting).
+A store on devforgeict.com for the local tech shop that sells **websites and the software that goes with them**: ready-made
+site templates by business type, add-ons and software (DeskFlyAI assistant, online booking, review requests, menu editor, care
+plan), one cart, one checkout with a saved card, and a "My shop" page of everything a client owns.
 
-**Look and feel.** It must read as a local Wichita shop, not a tech company, a government portal or a copy of a game store.
-So: genres are brass-style *aisle plates* across the top (no left sidebar); templates are *hang tags* on a pegboard (punched
-hole, `TPL-nn` tag, price at the bottom); specs read like cockpit instruments (a nod to the Air Capital); headings are a
-sturdy slab serif, with B612 and B612 Mono for interface and readouts. Two looks share one token set and a visible switch:
-**Black** is warm glossy black over visible wood grain with smoked-glass panels and sunflower-gold actions (a trade-shop
-and guitar-finish feel), and **Wheat** is cream paper with brick and rust (friendlier for cafes and salons). Neither uses
-cold navy. Copy is plain-spoken and local: "made in Wichita", the towns served, a real phone number, a real person answers.
-Decide the default look with customers in front of you; the switch exists to make that comparison easy.
+## Scope rules (this is a one-person business)
+
+- **Everything is sold, built and supported online.** Work happens by email and Zoom; nothing needs a site visit, and nothing is remote-desktop IT repair. There is no "fixes and setup" department, no hourly tech help, no on-site anything.
+- **Capacity is a product feature.** The store shows "build slots" per month (for example 3 of 4 open) and the order panel says when the next slot opens. When slots are full, ordering still works but the start date moves out. Set the real number from how many launches you can deliver, not from the 5-day promise.
+- **Add-ons stay productized.** Software that runs on its own (DeskFlyAI, booking, review requests) scales; anything that needs your hands per customer does not belong on the shelf.
+
+## Look and feel
+
+It must read as a local tech shop: friendly, a bit geeky, "here for what you need", not a government portal, a corporate IT
+vendor or a copy of a game store. The visual language is a circuit board: cards are little boards with copper mounting
+holes and part numbers (`TPL-01`, `PLG-01`), dividers are copper traces with vias, labels read like silkscreen, spec readouts
+like instruments. There is no sidebar of genres. Three looks share one token set and a visible switch so the choice can be made
+with customers: **Circuit** (solder-mask green, copper gold, silkscreen white; the recommendation), **Terminal** (black with
+amber phosphor and monospaced headings), **Maker** (charcoal with safety orange). All pass contrast (lowest pairing 7.2:1).
+Copy is plain-spoken and local: Wichita and Kansas, "by email and Zoom", posted prices, one real person answers.
 
 A clickable mockup of every screen below was made alongside this file.
 
-## Genres and first catalog
+## Websites: genres and first catalog
 
 Genres are the unit of expansion. Launch with three, three templates each (placeholder names):
 
@@ -30,9 +37,10 @@ quotes and portals, not a storefront. A "vote for the next genre" list on the Ho
 
 ## Screens
 
-- `/templates` store: aisle plates for genres, feature filter chips (booking, menu, quote form, catalog, gallery), search, a "shop favorite" panel, a grid of template cards each with a `TPL-nn` tag, a screenshot, tags, price and a spec readout (pages, build time, booking).
+- `/` shop home: a large "What do you need?" search with quick chips, two departments (Websites, Add-ons & software), popular items, the build-slots counter, and an "Ask a person" box for anyone unsure.
+- `/templates` Websites: aisle plates for genres, feature filter chips (booking, menu, quote form, catalog, gallery), search, a "shop favorite" panel, a grid of template cards each with a `TPL-nn` tag, a screenshot, tags, price and a spec readout (pages, build time, booking).
 - `/templates/:slug` detail: browser-framed preview and screenshots, what is included, add-ons compatible with the genre, and an order panel (due today, then monthly) with Add to cart and Buy now.
-- `/plugins`: every add-on, filterable by genre.
+- `/addons` Add-ons & software: every add-on, with the genres it fits.
 - `/cart`, `/checkout`, `/thanks`: cart, payment, then the intake form and a "flight plan" timeline.
 - `/shop` "My shop" (signed in): sites with status, plugins with next charge and cancel, payment methods, receipts, "Manage billing".
 - `/how`: four steps plus genre voting.
@@ -75,7 +83,7 @@ a styled page from its own site, logo and notes.
 ## Plugins
 
 Sold on the side and addable later from the library. Placeholders: DeskFlyAI assistant (monthly), online booking, review
-requests, Google Business setup, menu editor, TLC care plan (monthly). Each lists the genres it fits. DeskFlyAI plugins link
+requests, menu editor, TLC care plan (monthly). Each lists the genres it fits. DeskFlyAI plugins link
 to the client's DeskFlyAI workspace through the existing single sign-on.
 
 ## Build order
@@ -91,4 +99,4 @@ to the client's DeskFlyAI workspace through the existing single sign-on.
 - **Refunds.** When can a client get money back: before work starts only, or partly after the first draft?
 - **Sales tax.** Whether and how to charge Kansas sales tax on these services (Stripe Tax can calculate it).
 - **Domains.** Who buys and owns the client's domain, and who renews it.
-- **Capacity.** How many launches per week you can really deliver at the promised 5 days.
+- **Capacity.** How many launches per month you can really deliver, which sets the build-slots number and the promised turnaround.
