@@ -7,6 +7,11 @@ import type { Faq } from './seo/types';
  *  once a listing has a price (priceCents / monthlyCents) and Stripe is configured on the server. */
 export const SHOP_OPEN = true;
 
+/** Stripe product tax code sent with every checkout item (Stripe's Managed Payments refuses items without one).
+ *  txcd_10103001 = software as a service, business use. Override per listing with `taxCode`. Confirm the right code for each
+ *  product at https://docs.stripe.com/tax/tax-categories. */
+export const DEFAULT_TAX_CODE = 'txcd_10103001';
+
 export interface Category {
   slug: string;
   name: string;
@@ -44,6 +49,7 @@ export interface Listing {
   faqs: Faq[];
   /** A temporary item for testing checkout: kept out of the sitemap, search results and structured data. Delete it when done. */
   testOnly?: boolean;
+  taxCode?: string; // Stripe product tax code; defaults to DEFAULT_TAX_CODE
 }
 
 export const CATEGORIES: Category[] = [

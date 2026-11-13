@@ -53,6 +53,8 @@ test('a cart with a monthly item is a subscription, anything else a one-time pay
   assert.equal(sub.get('mode'), 'subscription');
   assert.equal(sub.get('line_items[0][price_data][unit_amount]'), '90000');
   assert.equal(sub.get('line_items[0][price_data][recurring][interval]'), null);
+  assert.match(sub.get('line_items[0][price_data][product_data][tax_code]') ?? '', /^txcd_\d+$/);
+  assert.match(sub.get('line_items[1][price_data][product_data][tax_code]') ?? '', /^txcd_\d+$/);
   assert.equal(sub.get('line_items[1][price_data][unit_amount]'), '10000');
   assert.equal(sub.get('line_items[1][price_data][recurring][interval]'), 'month');
   assert.equal(sub.get('metadata[items]'), 'listing:chair,listing:care-plan');

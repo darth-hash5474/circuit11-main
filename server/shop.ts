@@ -3,7 +3,7 @@
 // Prices only ever come from the catalog here, never from the browser, so a visitor can't change what something costs.
 // Stripe is called over plain HTTPS (no SDK), and its webhook is checked with its signature before anything is believed.
 import crypto from 'node:crypto';
-import { LISTINGS, SHOP_OPEN, type Listing } from '../src/data/bots.ts';
+import { DEFAULT_TAX_CODE, LISTINGS, SHOP_OPEN, type Listing } from '../src/data/bots.ts';
 import type { Config } from './config.ts';
 import type { Db } from './db.ts';
 import type { Mailer } from './mailer.ts';
@@ -24,10 +24,11 @@ export interface PricedLine extends CartLine {
   name: string;
   onceCents: number;
   monthlyCents: number;
+  taxCode: string;
 }
 export interface Catalog {
   open: boolean;
-  listings: Pick<Listing, 'slug' | 'name' | 'priceCents' | 'monthlyCents'>[];
+  listings: Pick<Listing, 'slug' | 'name' | 'priceCents' | 'monthlyCents' | 'taxCode'>[];
 }
 export const realCatalog: Catalog = { open: SHOP_OPEN, listings: LISTINGS };
 
@@ -51,7 +52,7 @@ export function priceCart(catalog: Catalog, raw: unknown): PricedLine[] {
     const once = found.priceCents ?? 0;
     const monthly = found.monthlyCents ?? 0;
     if (once <= 0 && monthly <= 0) throw new ShopError(`${found.name} can't be bought online yet. Ask us about it instead.`);
-    lines.push({ kind, slug, name: found.name, onceCents: once, monthlyCents: monthly });
+    lines.push({ kind, slug, name: found.name, onceCents: once, monthlyCents: monthly, taxCode: found.taxCode ?? DEFAULT_TAX_CODE });
   }
   return lines;
 }
@@ -66,17 +67,18 @@ export function checkoutParams(lines: PricedLine[], base: string): URLSearchPara
   p.set('billing_address_collection', 'auto');
   if (!subscription) p.set('customer_creation', 'always');
   let i = 0;
-  const add = (name: string, cents: number, monthly: boolean): void => {
+  const add = (name: string, cents: number, monthly: boolean, taxCode: string): void => {
     p.set(`line_items[${i}][quantity]`, '1');
     p.set(`line_items[${i}][price_data][currency]`, 'usd');
     p.set(`line_items[${i}][price_data][unit_amount]`, String(cents));
     p.set(`line_items[${i}][price_data][product_data][name]`, name);
+    p.set(`line_items[${i}][price_data][product_data][tax_code]`, taxCode);
     if (monthly) p.set(`line_items[${i}][price_data][recurring][interval]`, 'month');
     i++;
   };
   for (const l of lines) {
-    if (l.onceCents > 0) add(l.name, l.onceCents, false);
-    if (l.monthlyCents > 0) add(`${l.name} (monthly)`, l.monthlyCents, true);
+    if (l.onceCents > 0) add(l.name, l.onceCents, false, l.taxCode);
+    if (l.monthlyCents > 0) add(`${l.name} (monthly)`, l.monthlyCents, true, l.taxCode);
   }
   p.set('metadata[items]', lines.map((l) => `${l.kind}:${l.slug}`).join(',').slice(0, 480));
   return p;
