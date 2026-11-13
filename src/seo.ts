@@ -9,6 +9,7 @@ import {
   guidePath, industryPath, servicePath,
 } from './data/seo/registry';
 import type { Faq } from './data/seo/types';
+import { ADDONS, TEMPLATES, addonPath, findAddon, findTemplate, templatePath } from './data/catalog';
 
 const INDEX_ROBOTS = 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
 const NOINDEX_ROBOTS = 'noindex, nofollow';
@@ -140,6 +141,35 @@ function generatedPage(pathname: string): PageConfig | undefined {
   if (pathname === '/guides')
     return { ...base, title: 'Small Business Website Guides | Circuit11', description: 'Plain-language guides for small businesses: what a website costs, setting up a Google Business Profile, a website checklist, and Facebook versus a website.', graph: [crumbs([['Home', '/'], ['Guides', '/guides']])] };
 
+  if (pathname === '/templates')
+    return { ...base, title: 'Ready-Made Website Templates for Small Business | Circuit11', description: 'Website templates for auto shops, plumbers, salons, groomers, cafes and more. We set one up with your name and photos, and you own it. Add software like booking.', graph: [crumbs([['Home', '/'], ['Templates', '/templates']])] };
+  if (pathname === '/addons')
+    return { ...base, title: 'Website Add-ons: AI Assistant, Booking & More | Circuit11', description: 'Software that goes with your website: an AI assistant, online booking, review requests, a menu editor and a care plan. Works with our templates or your own site.', graph: [crumbs([['Home', '/'], ['Add-ons', '/addons']])] };
+  if (section === 'templates') {
+    const t = findTemplate(slug);
+    if (!t) return undefined;
+    const path = templatePath(t.slug);
+    return {
+      ...base, title: brand(t.title), description: t.description,
+      graph: [
+        { '@type': 'Product', '@id': `${SITE_URL}${path}#product`, name: `${t.name} website template`, description: t.description, url: SITE_URL + path, brand: ORG_REF },
+        crumbs([['Home', '/'], ['Templates', '/templates'], [t.name, path]]),
+        faqNode(path, t.faqs),
+      ],
+    };
+  }
+  if (section === 'addons') {
+    const a = findAddon(slug);
+    if (!a) return undefined;
+    const path = addonPath(a.slug);
+    return {
+      ...base, title: brand(a.title), description: a.description,
+      graph: [
+        { '@type': 'Product', '@id': `${SITE_URL}${path}#product`, name: a.name, description: a.description, url: SITE_URL + path, brand: ORG_REF },
+        crumbs([['Home', '/'], ['Add-ons', '/addons'], [a.name, path]]),
+      ],
+    };
+  }
   if (section === 'services') {
     const s = findService(slug);
     if (!s) return undefined;
@@ -202,6 +232,10 @@ export function getPage(pathname: string): PageConfig {
 // Every generated path, for tests.
 export const GENERATED_PATHS = [
   ...HUBS,
+  '/templates',
+  '/addons',
+  ...TEMPLATES.map((t) => templatePath(t.slug)),
+  ...ADDONS.map((a) => addonPath(a.slug)),
   ...SERVICES.map((s) => servicePath(s.slug)),
   ...INDUSTRIES.map((s) => industryPath(s.slug)),
   ...AREAS.map((s) => areaPath(s.slug)),
