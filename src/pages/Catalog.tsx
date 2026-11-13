@@ -1,8 +1,9 @@
 import { Link, useParams } from 'react-router';
 import NotFound from './NotFound';
+import { AddToCart } from '../cart';
 import { CtaBand, FaqList, PageHeader } from '../components/Parts';
 import {
-  ADDONS, GENRES, TEMPLATES, addonPath, findAddon, findGenre, findTemplate, templatePath,
+  ADDONS, GENRES, SHOP_OPEN, TEMPLATES, addonPath, findAddon, findGenre, findTemplate, templatePath,
   type Addon, type Template,
 } from '../data/catalog';
 
@@ -123,7 +124,8 @@ export function TemplatePage() {
               {t.price ?? 'Template pricing is confirmed on a short free call.'}{' '}
               <Link to="/services" className="text-link">See what we charge today</Link>.
             </p>
-            <Link to="/contact" className="btn-primary mt-5 w-full bg-signal-400 text-[#1a1204] hover:bg-signal-300">Ask about {t.name}</Link>
+            <AddToCart item={{ kind: 'template', slug: t.slug }} />
+            {!(SHOP_OPEN && t.priceCents) && <Link to="/contact" className="btn-primary mt-5 w-full bg-signal-400 text-[#1a1204] hover:bg-signal-300">Ask about {t.name}</Link>}
             <p className="mt-3 text-xs text-ink-600">Set up and supported online. You own the site.</p>
           </aside>
         </div>
@@ -186,7 +188,8 @@ export function AddonPage() {
             <Part>{a.part}</Part>
             <h2 className="mt-1 text-xl font-bold text-ink-950">{a.name}</h2>
             <p className="mt-2 font-mono text-sm text-ink-700">{a.price ?? 'Priced on your free call'} · {a.billing}</p>
-            <Link to="/contact" className="btn-primary mt-5 w-full bg-signal-400 text-[#1a1204] hover:bg-signal-300">Ask about {a.name}</Link>
+            <AddToCart item={{ kind: 'addon', slug: a.slug }} />
+            {!(SHOP_OPEN && (a.monthlyCents || a.onceCents)) && <Link to="/contact" className="btn-primary mt-5 w-full bg-signal-400 text-[#1a1204] hover:bg-signal-300">Ask about {a.name}</Link>}
           </aside>
         </div>
       </section>

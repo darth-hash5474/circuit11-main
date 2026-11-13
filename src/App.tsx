@@ -8,6 +8,7 @@ import AiAssistant from './pages/AiAssistant';
 import Faq from './pages/Faq';
 import Contact from './pages/Contact';
 import Success from './pages/Success';
+import Cart from './pages/Cart';
 import NotFound from './pages/NotFound';
 import Dashboard from './pages/Dashboard';
 import { AddonPage, AddonsHub, TemplatePage, TemplatesHub } from './pages/Catalog';
@@ -38,6 +39,7 @@ export default function App() {
           <Route path="/ai-assistant" element={<AiAssistant />} />
           <Route path="/faq" element={<Faq />} />
           <Route path="/contact" element={<Contact />} />
+          <Route path="/cart" element={<Cart />} />
         </Route>
         <Route element={<MinimalLayout />}>
           <Route path="/success" element={<Success />} />

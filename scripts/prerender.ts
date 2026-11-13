@@ -20,6 +20,7 @@ const ROUTES: [url: string, file: string][] = [
   ['/ai-assistant', 'ai-assistant/index.html'],
   ['/faq', 'faq/index.html'],
   ['/contact', 'contact/index.html'],
+  ['/cart', 'cart/index.html'],
   ['/success', 'success/index.html'],
   ['/dashboard', 'dashboard/index.html'],
   ['/404', '404.html'],

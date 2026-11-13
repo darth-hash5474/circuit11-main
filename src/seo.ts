@@ -86,6 +86,11 @@ export const PAGES: Record<string, PageConfig> = {
       'Need a website, a web app, or help answering customer questions? We work with small businesses anywhere in the US by Zoom and email, and we answer fast.',
     orgDescription: ORG_DESCRIPTION,
   },
+  '/cart': {
+    title: 'Your Cart | Circuit11',
+    description: 'Your cart at Circuit11. Review what you picked and check out securely with Stripe.',
+    noindex: true,
+  },
   '/success': {
     title: 'Thank You | Circuit11',
     description: 'Your payment was successful. Thank you for choosing Circuit11.',

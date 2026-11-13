@@ -8,6 +8,7 @@ import { deleteCookie, getCookie, setCookie } from 'hono/cookie';
 import { onRequestPost } from '../functions/api/contact.ts';
 import { Auth, LOCKED_MESSAGE } from './auth.ts';
 import { toolsProxy, type Forward } from './tools.ts';
+import { Shop, ShopError } from './shop.ts';
 import type { Session } from './auth.ts';
 import type { Config } from './config.ts';
 import { UserError } from './errors.ts';
@@ -30,9 +31,11 @@ export interface Deps {
   links: Links | null;
   /** How requests reach the tools. Tests replace it. */
   toolsForward?: Forward;
+  /** The cart's checkout and Stripe webhook. Without one, checkout still works but orders are not recorded. */
+  shop?: Shop;
 }
 
-export function createApp({ config, auth: maybeAuth, links: maybeLinks, toolsForward }: Deps): Hono<Env> {
+export function createApp({ config, auth: maybeAuth, links: maybeLinks, toolsForward, shop: maybeShop }: Deps): Hono<Env> {
   // When these are null, the gate on /api/* below answers 503 before anything uses them.
   const auth = maybeAuth as Auth;
   const links = maybeLinks as Links;
@@ -41,6 +44,8 @@ export function createApp({ config, auth: maybeAuth, links: maybeLinks, toolsFor
   const loginLimits = new RateLimiter(10, 900, 100); // wrong codes and wrong keys, per address
   const codeLimits = new RateLimiter(5, 900, 30); // code requests, per address
   const redirects = loadRedirects(config.staticDir);
+  const shop = maybeShop ?? new Shop({ db: null, config });
+  const checkoutLimits = new RateLimiter(20, 3600, 30); // checkout attempts, per address
 
   const clientIp = (c: Context<Env>): string => {
     if (config.trustProxy) {
@@ -109,6 +114,27 @@ export function createApp({ config, auth: maybeAuth, links: maybeLinks, toolsFor
   });
   app.all('/api/contact', (c) => c.json({ error: 'Use POST.' }, 405, { allow: 'POST' }));
 
+  // The shop. Both routes are public and sit before the dashboard gate below: a customer is not signed in, and Stripe sends
+  // no dashboard header. The webhook is believed only after its signature checks out against the exact bytes Stripe sent.
+  const shopReply = async (c: Context<Env>, run: () => Promise<unknown>): Promise<Response> => {
+    try {
+      return c.json((await run()) as object, 200, { 'cache-control': 'no-store' });
+    } catch (err) {
+      if (err instanceof ShopError) return c.json({ error: err.message }, err.status as 400, { 'cache-control': 'no-store' });
+      throw err;
+    }
+  };
+  app.post('/api/checkout', bodyLimit({ maxSize: 8 * 1024, onError: (c) => c.json({ error: 'That request is too large.' }, 413) }), async (c) => {
+    if (c.req.header(CSRF_HEADER) !== CSRF_VALUE) return c.json({ error: 'That request was blocked.' }, 403);
+    if (!checkoutLimits.allow(clientIp(c))) return c.json({ error: 'Too many tries. Please wait a while and try again.' }, 429);
+    const body = await readJson(c);
+    return shopReply(c, () => shop.checkout(body.items));
+  });
+  app.post('/api/stripe/webhook', bodyLimit({ maxSize: 1024 * 1024, onError: (c) => c.json({ error: 'Too large.' }, 413) }), async (c) => {
+    const raw = await c.req.text();
+    return shopReply(c, async () => ({ received: true, ...(await shop.handleWebhook(raw, c.req.header('stripe-signature'))) }));
+  });
+
   // The dashboard needs a database and email; without them it says so, and nothing else is affected.
   app.use('/api/*', async (c, next) => {
     if (!maybeAuth || !maybeLinks) return c.json({ error: 'The dashboard is not set up on this server yet.' }, 503);
@@ -135,6 +161,10 @@ export function createApp({ config, auth: maybeAuth, links: maybeLinks, toolsFor
     if (!session || !token) throw new UserError('Please sign in first.', 401);
     return { session, token };
   };
+  app.get('/api/orders', async (c) => {
+    needUnlocked(c);
+    return c.json({ orders: await shop.orders() });
+  });
   const needUnlocked = (c: Context<Env>): Session => {
     const { session } = needSession(c);
     if (!auth.unlocked(session)) throw new UserError(LOCKED_MESSAGE, 403);

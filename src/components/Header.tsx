@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { Link, useLocation } from 'react-router';
 import Logo from './Logo';
 import { NAV_LINKS } from '../site';
+import { CartLink } from '../cart';
 
 // Contact gets the button instead of a plain link, so leave it out of the list.
 const HEADER_LINKS = NAV_LINKS.filter(({ to }) => to !== '/contact');
@@ -37,6 +38,7 @@ export default function Header() {
               {label}
             </Link>
           ))}
+          <CartLink />
           <Link to="/contact" className="btn-primary">Contact</Link>
         </nav>
 

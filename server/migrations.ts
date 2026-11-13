@@ -83,6 +83,32 @@ const MIGRATIONS: { version: number; statements: string[] }[] = [
        )`,
     ],
   },
+  {
+    // The shop: one row per Stripe Checkout, and the ids of Stripe events already handled (so a retry changes nothing).
+    version: 3,
+    statements: [
+      `CREATE TABLE orders (
+         id serial PRIMARY KEY,
+         stripe_session_id text UNIQUE NOT NULL,
+         payment_intent text,
+         email text NOT NULL DEFAULT '',
+         name text NOT NULL DEFAULT '',
+         mode text NOT NULL,
+         amount_cents integer NOT NULL DEFAULT 0,
+         currency text NOT NULL DEFAULT 'usd',
+         status text NOT NULL,
+         items jsonb NOT NULL DEFAULT '[]'::jsonb,
+         created_at double precision NOT NULL,
+         updated_at double precision NOT NULL
+       )`,
+      'CREATE INDEX orders_payment_intent ON orders (payment_intent)',
+      `CREATE TABLE stripe_events (
+         id text PRIMARY KEY,
+         type text NOT NULL,
+         received_at double precision NOT NULL
+       )`,
+    ],
+  },
 ];
 
 export async function migrate(db: Db): Promise<void> {
