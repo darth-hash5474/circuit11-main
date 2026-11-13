@@ -1,6 +1,6 @@
-# DevForge Tech Shop: build spec
+# DevForge ICT Shop: build spec
 
-A store on devforgeict.com for the local tech shop that sells **websites and the software that goes with them**: ready-made
+A store on devforgeict.com, run by DevForge ICT as a local tech shop, that sells **websites and the software that goes with them**: ready-made
 site templates by business type, add-ons and software (DeskFlyAI assistant, online booking, review requests, menu editor, care
 plan), one cart, one checkout with a saved card, and a "My shop" page of everything a client owns.
 
@@ -16,8 +16,12 @@ It must read as a local tech shop: friendly, a bit geeky, "here for what you nee
 vendor or a copy of a game store. The visual language is a circuit board: cards are little boards with copper mounting
 holes and part numbers (`TPL-01`, `PLG-01`), dividers are copper traces with vias, labels read like silkscreen, spec readouts
 like instruments. There is no sidebar of genres. Three looks share one token set and a visible switch so the choice can be made
-with customers: **Circuit** (solder-mask green, copper gold, silkscreen white; the recommendation), **Terminal** (black with
-amber phosphor and monospaced headings), **Maker** (charcoal with safety orange). All pass contrast (lowest pairing 7.2:1).
+with customers.
+**Decision: Circuit.** (Terminal, Maker and a light Prairie look were compared and set aside.) Circuit tokens: background
+`#06140e`, band `#040d09`, card `#0d2f20` / `#11382a`, border `#1d4a33` / `#2f7a52`, text `#eaf6ee`, muted `#a9c9b6`, copper
+gold `#e6b34a` (the one action color; button text `#1a1204`), link mint `#7ee0a6`, ok `#5ee38f`. B612 headings and body, B612
+Mono for readouts, part numbers and prices. A faint 28px grid pattern on the background. Lowest text pairing is 7.2:1.
+The company is **DevForge ICT**; the shop is a section of it, so the header reads "DevForge ICT" with "Tech Shop" under it.
 Copy is plain-spoken and local: Wichita and Kansas, "by email and Zoom", posted prices, one real person answers.
 
 A clickable mockup of every screen below was made alongside this file.
