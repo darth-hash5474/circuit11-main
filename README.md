@@ -81,6 +81,14 @@ The site is the `circuit11` web service in `render.yaml` (a Docker service built
 4. **Verify the client-IP header** (see `render.yaml`): send the contact form 6 times from one browser; the 6th must be refused, and a different network must still get through. If everyone is blocked together, `CLIENT_IP_HEADER` is wrong.
 5. Cut over: add `circuit11.com` and `www.circuit11.com` under **Settings > Custom Domains**, change the DNS records at your registrar to what Render shows, point the Stripe webhook URL at the same domain (it doesn't change), and only then shut down the Fly app.
 
+### Stripe webhook events
+
+The endpoint `https://circuit11.com/api/stripe/webhook` must receive these events (Stripe dashboard > Developers > Webhooks):
+`checkout.session.completed`, `checkout.session.async_payment_succeeded`, `checkout.session.async_payment_failed`, `charge.refunded`, and for BotGuard subscriptions
+`customer.subscription.created`, `customer.subscription.updated`, `customer.subscription.deleted`.
+
+BotGuard (the Discord bot in `tools/botguard`) starts its own Checkout sessions tagged with the Discord server id. The webhook is the only thing that switches a server to Pro (until the subscription's period end plus 3 days) or back to Free. It upserts the billing columns of the bot's `guild_settings` table, which lives in the same Postgres database as `orders` (the bot creates the table when it starts).
+
 `fly.toml` stays in the repo until the cutover is done, so you can roll back by pointing DNS at Fly again; delete it afterwards.
 
 `server/index.ts` replaces what Cloudflare Pages used to do:

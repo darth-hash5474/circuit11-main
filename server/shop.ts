@@ -5,7 +5,7 @@
 import crypto from 'node:crypto';
 import { DEFAULT_TAX_CODE, LISTINGS, SHOP_OPEN, type Listing } from '../src/data/bots.ts';
 import type { Config } from './config.ts';
-import type { Db } from './db.ts';
+import type { Db, Queryable } from './db.ts';
 import type { Mailer } from './mailer.ts';
 
 export class ShopError extends Error {
@@ -109,6 +109,77 @@ interface StripeEvent {
 }
 const str = (v: unknown): string => (typeof v === 'string' ? v : '');
 
+// ----------------------------------------------------------------------------- BotGuard subscriptions
+// BotGuard (the Discord bot) creates its own Checkout sessions tagged with the Discord server id. Those server ids
+// arrive here, in the signed webhook, and are the only thing that switches a server to Pro or back to Free. The bot
+// owns the `guild_settings` table (it creates it on start); this server only upserts the billing columns.
+const BIGINT_MAX = 9223372036854775807n;
+const GRACE_S = 3 * 24 * 3600; // keep Pro a little past the period end, so a late renewal webhook never cuts a paying server off
+const PROVISIONAL_S = 45 * 24 * 3600; // until the subscription event gives the real period end
+
+/** The Discord server id from Stripe metadata, or null. Kept as a string: ids are bigger than JS numbers. */
+export function guildIdOf(metadata: unknown): string | null {
+  const m = (metadata ?? {}) as Record<string, unknown>;
+  if (m.product !== 'botguard') return null;
+  const id = str(m.guild_id);
+  if (!/^\d{5,20}$/.test(id) || BigInt(id) > BIGINT_MAX) return null;
+  return id;
+}
+
+const iso = (epochS: number): string => new Date(epochS * 1000).toISOString();
+
+/** Period end in epoch seconds, from either Stripe API shape (top-level, or on the first subscription item). */
+function periodEnd(sub: Record<string, unknown>): number | null {
+  if (typeof sub.current_period_end === 'number') return sub.current_period_end;
+  const first = ((sub.items as { data?: unknown[] } | undefined)?.data ?? [])[0] as Record<string, unknown> | undefined;
+  return typeof first?.current_period_end === 'number' ? first.current_period_end : null;
+}
+
+async function botguardCheckoutDone(tx: Queryable, guildId: string, session: Record<string, unknown>, now: number): Promise<void> {
+  await tx.query(
+    `INSERT INTO guild_settings (guild_id, tier, tier_expires_at, stripe_customer_id, stripe_sub_id, trial_used, created_at, updated_at)
+     VALUES ($1, 'pro', $2, $3, $4, $5, $6, $6)
+     ON CONFLICT (guild_id) DO UPDATE SET
+       tier = 'pro',
+       -- the subscription event may already have set the exact period end for this subscription: keep it
+       tier_expires_at = CASE WHEN guild_settings.stripe_sub_id = EXCLUDED.stripe_sub_id AND guild_settings.tier_expires_at IS NOT NULL
+                              THEN guild_settings.tier_expires_at ELSE EXCLUDED.tier_expires_at END,
+       stripe_customer_id = COALESCE(EXCLUDED.stripe_customer_id, guild_settings.stripe_customer_id),
+       stripe_sub_id = COALESCE(EXCLUDED.stripe_sub_id, guild_settings.stripe_sub_id),
+       trial_used = GREATEST(guild_settings.trial_used, EXCLUDED.trial_used),
+       updated_at = EXCLUDED.updated_at`,
+    [guildId, iso(now + PROVISIONAL_S), str(session.customer) || null, str(session.subscription) || null, 0, iso(now)],
+  );
+}
+
+async function botguardSubscriptionChanged(tx: Queryable, type: string, sub: Record<string, unknown>, now: number): Promise<void> {
+  const guildId = guildIdOf(sub.metadata);
+  if (!guildId) return; // not a BotGuard subscription (for example one from this site's own cart)
+  const subId = str(sub.id);
+  const status = str(sub.status);
+  const ended = type === 'customer.subscription.deleted' || ['canceled', 'unpaid', 'incomplete_expired', 'paused'].includes(status);
+  if (ended) {
+    // Only the subscription the server currently has can downgrade it; an old cancelled one must not.
+    await tx.query(
+      `UPDATE guild_settings SET tier = 'free', tier_expires_at = NULL, updated_at = $3 WHERE guild_id = $1 AND stripe_sub_id = $2`,
+      [guildId, subId, iso(now)],
+    );
+    return;
+  }
+  if (!['active', 'trialing', 'past_due'].includes(status)) return; // 'incomplete': nothing paid yet
+  const end = periodEnd(sub);
+  const expires = iso((end ?? now + PROVISIONAL_S) + GRACE_S);
+  await tx.query(
+    `INSERT INTO guild_settings (guild_id, tier, tier_expires_at, stripe_customer_id, stripe_sub_id, trial_used, created_at, updated_at)
+     VALUES ($1, 'pro', $2, $3, $4, $5, $6, $6)
+     ON CONFLICT (guild_id) DO UPDATE SET tier = 'pro', tier_expires_at = EXCLUDED.tier_expires_at,
+       stripe_customer_id = COALESCE(EXCLUDED.stripe_customer_id, guild_settings.stripe_customer_id),
+       stripe_sub_id = EXCLUDED.stripe_sub_id,
+       trial_used = GREATEST(guild_settings.trial_used, EXCLUDED.trial_used), updated_at = EXCLUDED.updated_at`,
+    [guildId, expires, str(sub.customer) || null, subId, sub.trial_end ? 1 : 0, iso(now)],
+  );
+}
+
 export class Shop {
   private db: Db | null;
   private config: Config;
@@ -178,8 +249,15 @@ export class Shop {
            str(o.currency) || 'usd', paid ? 'paid' : 'pending', JSON.stringify(items), now],
         );
         if (paid) notify = { email: str(details.email), name: str(details.name), amount, items: items.join(', ') };
+        // A trial checkout owes nothing today ('no_payment_required'): the server still gets Pro, and the order email still goes out.
+        const trialStart = o.payment_status === 'no_payment_required';
+        const guildId = guildIdOf(o.metadata);
+        if (guildId && (paid || trialStart)) await botguardCheckoutDone(tx, guildId, o, now);
+        if (guildId && trialStart && !notify) notify = { email: str(details.email), name: str(details.name), amount, items: `${items.join(', ')} (free trial started)` };
       } else if (event.type === 'checkout.session.async_payment_failed') {
         await tx.query("UPDATE orders SET status = 'failed', updated_at = $2 WHERE stripe_session_id = $1", [str(o.id), now]);
+      } else if (event.type.startsWith('customer.subscription.')) {
+        await botguardSubscriptionChanged(tx, event.type, o, now);
       } else if (event.type === 'charge.refunded') {
         await tx.query("UPDATE orders SET status = 'refunded', updated_at = $2 WHERE payment_intent = $1 AND $3::boolean", [str(o.payment_intent), now, o.refunded === true]);
       }
