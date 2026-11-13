@@ -1,8 +1,12 @@
+import { useEffect } from 'react';
 import { Link } from 'react-router';
+import { useCart } from '../cart';
 import { EMAIL } from '../site';
 
 // Stripe Checkout redirects here after a successful payment.
 export default function Success() {
+  const { clear } = useCart();
+  useEffect(clear, [clear]); // the order went through, so the cart starts fresh
   return (
     <>
       <div className="mx-auto mb-8 flex h-16 w-16 items-center justify-center rounded-full bg-brand-900/50 ring-1 ring-brand-800" aria-hidden="true">

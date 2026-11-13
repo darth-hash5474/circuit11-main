@@ -44,6 +44,8 @@ export function testConfig(overrides: Partial<Config> = {}): Config {
     redirectHosts: ['www.circuit11.com', 'devforgeict.com', 'prairiewebstudio.com'],
     toolsHost: 'tools.example.com',
     tools: { receptionist: 'http://receptionist.test', outreach: 'http://outreach.test' },
+    stripeSecretKey: '',
+    stripeWebhookSecret: '',
     contactTo: 'inbox@example.com',
     dashboardEnabled: true,
     dashboardMissing: [],

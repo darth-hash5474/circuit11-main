@@ -45,7 +45,7 @@ test('sitemap lists every indexable page once', () => {
   const locs = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]);
   assert.equal(new Set(locs).size, locs.length);
   for (const r of generatedRoutes()) assert.ok(locs.includes('https://circuit11.com' + r.path), r.path);
-  assert.ok(!locs.some((l) => /dashboard|success/.test(l ?? '')));
+  assert.ok(!locs.some((l) => /dashboard|success|cart/.test(l ?? '')));
 });
 
 test('generated pages emit canonical, breadcrumbs and FAQ markup', () => {

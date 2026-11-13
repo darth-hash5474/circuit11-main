@@ -4,6 +4,10 @@
 // confirmed on the free call; set `price` on a template to show it.
 import type { Faq } from './seo/types';
 
+/** The shop is closed until this is true: while it is false there are no cart buttons and /api/checkout refuses. Flip it
+ *  once template prices (priceCents) are set and Stripe is configured on the server. */
+export const SHOP_OPEN = false;
+
 export interface Genre {
   slug: string;
   name: string;
@@ -23,7 +27,8 @@ export interface Template {
   pages: string[];
   features: string[];
   addons: string[]; // Addon slugs
-  price?: string;
+  price?: string; // shown on the page
+  priceCents?: number; // one-time, in US cents. A template without one cannot be put in the cart.
   faqs: Faq[];
 }
 
@@ -37,7 +42,9 @@ export interface Addon {
   lede: string;
   what: string[]; // what it does
   fits: string[]; // Genre slugs
-  price?: string;
+  price?: string; // shown on the page
+  monthlyCents?: number; // US cents per month. An add-on with neither price cannot be put in the cart.
+  onceCents?: number;
   billing: string; // "Monthly" | "One-time"
 }
 
@@ -197,7 +204,7 @@ export const ADDONS: Addon[] = [
     h1: 'A care plan that keeps your site current',
     lede: 'Hosting checks, updates and small changes each month, so the site stays current without you thinking about it.',
     what: ['Hosting and uptime checks', 'Updates and small changes', 'Text, hours, prices and photo swaps', 'Bigger changes are quoted separately'],
-    fits: ['trades', 'personal-services', 'shops-and-food'], price: '$100 per month', billing: 'Monthly',
+    fits: ['trades', 'personal-services', 'shops-and-food'], price: '$100 per month', monthlyCents: 10000, billing: 'Monthly',
   },
 ];
 
