@@ -1,0 +1,87 @@
+# DevForge Template Hangar: build spec
+
+A store on devforgeict.com where local businesses pick a ready-made site template by genre, add plugins, pay once at a cart
+checkout with a saved card, and get a library of everything they own. DevForge customizes and launches every site (no
+self-serve hosting). The visual direction is a hangar parts catalog read off an instrument panel: B612 type, square
+machined edges, mono spec readouts, gold runway-stripe dividers, on the shared dark palette. It borrows the shape of a game
+store (genres on the left, a grid of cards, an order panel, a library) without copying one.
+
+A clickable mockup of every screen below was made alongside this file.
+
+## Genres and first catalog
+
+Genres are the unit of expansion. Launch with three, three templates each (placeholder names):
+
+| Genre | Templates | Who it is for |
+|---|---|---|
+| Trades | Torque (auto and diesel), Forge (plumbing, HVAC, electrical), Crew (roofing, landscaping, contractors) | Crews that live on calls and quote requests |
+| Personal services | Chair (salons, barbers), Studio Hours (nails, lashes, spa), Wag (pet groomers) | Appointments and regulars |
+| Shops & Food | Corner Shop (retail), Daily Grind (cafes, bakeries), Menu Board (restaurants, food trucks) | Hours, a menu or catalog, foot traffic |
+
+Warehouses and other B2B businesses are deliberately left for a later "Industrial & B2B" genre: a different buyer who wants
+quotes and portals, not a storefront. A "vote for the next genre" list on the How it works page collects demand for new genres.
+
+## Screens
+
+- `/templates` store: genre list (with indicator lights), feature filters (booking, menu, quote form, catalog, gallery), search, a "today's pick" panel, a grid of template cards each with a `TPL-nn` tag, a screenshot, tags, price and a spec readout (pages, build time, booking).
+- `/templates/:slug` detail: browser-framed preview and screenshots, what is included, add-ons compatible with the genre, and an order panel (due today, then monthly) with Add to cart and Buy now.
+- `/plugins`: every add-on, filterable by genre.
+- `/cart`, `/checkout`, `/thanks`: cart, payment, then the intake form and a "flight plan" timeline.
+- `/library` (signed in): sites with status, plugins with next charge and cancel, payment methods, receipts, "Manage billing".
+- `/how`: four steps plus genre voting.
+
+Template and plugin data live in code (`src/data/templates.ts`) and are prerendered like the rest of the site, so each
+template page is static and indexable. No catalog database is needed for version one.
+
+## Payments, the way a game store does it
+
+What makes that kind of checkout feel good is a persistent account: one cart, one checkout, a card saved once, and a library
+that remembers what you own. Mapped to Stripe, so DevForge never touches card data:
+
+1. **One Stripe Customer per client**, created at first checkout. Clients sign in with the existing emailed 6-digit code (no password); the server already has `login_codes`.
+2. **Cart to one Checkout Session.** Hosted Stripe Checkout. When the cart has monthly plugins the session is in subscription mode with the one-time template and plugin prices as extra line items; a cart with no monthly items is a one-time payment.
+3. **Saved card.** The card is saved on the Customer (subscription mode does this automatically; one-time carts set `setup_future_usage`). Returning clients see their saved card in Checkout, and plugin renewals and later add-ons charge it.
+4. **Library from webhooks.** `checkout.session.completed`, `invoice.paid`, `customer.subscription.updated`, `customer.subscription.deleted` and `charge.refunded` keep orders, projects and plugin subscriptions in our database current. The library is read from our database, never trusted from the browser.
+5. **Manage billing** opens a Stripe Billing Portal session: update a card, view invoices, cancel a plugin.
+6. **Receipts** come from Stripe and are listed in the library.
+7. **Test mode first.** Build and demo against Stripe test keys, as DeskFlyAI does, before live keys.
+
+Phase 0 needs none of this: each template is a Stripe product with a Payment Link, created by the existing
+`deploy/stripe-catalog.json` and `deploy/setup-stripe.py`, and `/success` already exists.
+
+## Data (Postgres, new migrations)
+
+- `customers(id, email, stripe_customer_id, created_at)`
+- `orders(id, customer_id, stripe_session_id, status, total_once_cents, created_at)`
+- `order_items(id, order_id, kind template|plugin, ref, price_once_cents, price_monthly_cents)`
+- `projects(id, order_id, template_id, status paid|intake|drafting|review|revisions|live, intake jsonb, preview_url, domain, revisions_left)`
+- `subscriptions(id, customer_id, stripe_subscription_id, plugin_id, status, current_period_end)`
+- `genre_votes(genre, count)` and `genre_requests(text, email, created_at)`
+
+## Fulfillment (the part clients are really buying)
+
+Paid, then intake form, then first draft in about 5 business days, then two rounds of changes, then launch (domain, hosting,
+handoff notes). The operator dashboard gets an Orders board with one column per project status. The first draft starts from
+the chosen template and can be produced with the outreach tool's MVP generator, which already researches a business and builds
+a styled page from its own site, logo and notes.
+
+## Plugins
+
+Sold on the side and addable later from the library. Placeholders: DeskFlyAI assistant (monthly), online booking, review
+requests, Google Business setup, menu editor, TLC care plan (monthly). Each lists the genres it fits. DeskFlyAI plugins link
+to the client's DeskFlyAI workspace through the existing single sign-on.
+
+## Build order
+
+0. **Catalog and Payment Links** (days): templates data file, `/templates` pages, one Payment Link per template, intake by email form. Sells the first sites with no accounts.
+1. **Cart, Checkout, accounts, library**: customers, email-code sign-in, Checkout Sessions, webhooks, orders and projects tables, read-only library, operator Orders board.
+2. **Plugins and billing**: plugin subscriptions, Billing Portal, add a plugin to an existing site, DeskFlyAI link.
+3. **Growth**: genre voting results in the operator dashboard, outreach tool feeding drafts, reviews and case studies.
+
+## Open decisions
+
+- **Prices and what "launch" includes.** Everything in the mockup is placeholder.
+- **Refunds.** When can a client get money back: before work starts only, or partly after the first draft?
+- **Sales tax.** Whether and how to charge Kansas sales tax on these services (Stripe Tax can calculate it).
+- **Domains.** Who buys and owns the client's domain, and who renews it.
+- **Capacity.** How many launches per week you can really deliver at the promised 5 days.
