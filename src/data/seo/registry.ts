@@ -15,6 +15,8 @@ export const industryPath = (slug: string) => `/industries/${slug}`;
 export const areaPath = (slug: string) => `/areas/${slug}`;
 export const guidePath = (slug: string) => `/guides/${slug}`;
 
+import { ADDONS, TEMPLATES, addonPath, templatePath } from '../catalog';
+
 export const HUBS = ['/industries', '/areas', '/guides'] as const;
 
 export const findService = (slug?: string) => SERVICES.find((s) => s.slug === slug);
@@ -22,7 +24,7 @@ export const findIndustry = (slug?: string) => INDUSTRIES.find((s) => s.slug ===
 export const findArea = (slug?: string) => AREAS.find((s) => s.slug === slug);
 export const findGuide = (slug?: string) => GUIDES.find((s) => s.slug === slug);
 
-export type Kind = 'service' | 'industry' | 'area' | 'guide' | 'hub';
+export type Kind = 'service' | 'industry' | 'area' | 'guide' | 'hub' | 'template' | 'addon';
 
 export interface GeneratedRoute {
   path: string;
@@ -36,6 +38,9 @@ const BUILT = '2026-11-09';
 export function generatedRoutes(): GeneratedRoute[] {
   return [
     ...SERVICES.map((s) => ({ path: servicePath(s.slug), kind: 'service' as const, lastmod: BUILT, priority: 0.9 })),
+    ...['/templates', '/addons'].map((p) => ({ path: p, kind: 'hub' as const, lastmod: BUILT, priority: 0.9 })),
+    ...TEMPLATES.map((t) => ({ path: templatePath(t.slug), kind: 'template' as const, lastmod: BUILT, priority: 0.8 })),
+    ...ADDONS.map((a) => ({ path: addonPath(a.slug), kind: 'addon' as const, lastmod: BUILT, priority: 0.7 })),
     ...HUBS.map((p) => ({ path: p, kind: 'hub' as const, lastmod: BUILT, priority: 0.7 })),
     ...INDUSTRIES.map((s) => ({ path: industryPath(s.slug), kind: 'industry' as const, lastmod: BUILT, priority: 0.8 })),
     ...AREAS.map((s) => ({

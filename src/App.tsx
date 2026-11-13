@@ -10,6 +10,7 @@ import Contact from './pages/Contact';
 import Success from './pages/Success';
 import NotFound from './pages/NotFound';
 import Dashboard from './pages/Dashboard';
+import { AddonPage, AddonsHub, TemplatePage, TemplatesHub } from './pages/Catalog';
 import { AreaPage, AreasHub, GuidePage, GuidesHub, IndustriesHub, IndustryPage, ServicePage } from './pages/seo/Pages';
 
 // Each path here also needs an entry in PAGES (src/seo.js) and ROUTES
@@ -24,6 +25,10 @@ export default function App() {
           <Route path="/" element={<Home />} />
           <Route path="/services" element={<Services />} />
           <Route path="/services/:slug" element={<ServicePage />} />
+          <Route path="/templates" element={<TemplatesHub />} />
+          <Route path="/templates/:slug" element={<TemplatePage />} />
+          <Route path="/addons" element={<AddonsHub />} />
+          <Route path="/addons/:slug" element={<AddonPage />} />
           <Route path="/industries" element={<IndustriesHub />} />
           <Route path="/industries/:slug" element={<IndustryPage />} />
           <Route path="/areas" element={<AreasHub />} />

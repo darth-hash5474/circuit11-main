@@ -1,5 +1,6 @@
 import { Link } from 'react-router';
 import HowWeMeet from '../components/HowWeMeet';
+import { GENRES, TEMPLATES } from '../data/catalog';
 import { INDUSTRIES, SERVICES, industryPath, servicePath } from '../data/seo/registry';
 
 const CHECKS = [
@@ -62,6 +63,24 @@ export default function Home() {
               </li>
             ))}
           </ul>
+        </div>
+      </section>
+
+      <section className="section-pad pt-0" aria-labelledby="tpl-h">
+        <div className="container-site">
+          <h2 id="tpl-h" className="text-3xl font-bold tracking-tight text-ink-950">Start from a template</h2>
+          <p className="mt-3 max-w-2xl text-ink-700">Ready-made sites for {TEMPLATES.length} kinds of business. We set one up with your name, photos and prices.</p>
+          <ul className="mt-8 grid gap-px border border-ink-300 bg-ink-300 md:grid-cols-3">
+            {GENRES.map((g) => (
+              <li key={g.slug} className="bg-ink-100">
+                <Link to={`/templates#${g.slug}`} className="block h-full p-6 hover:bg-ink-200">
+                  <h3 className="text-lg font-bold text-ink-950">{g.name}</h3>
+                  <p className="mt-2 text-sm text-ink-700">{g.blurb}</p>
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-6"><Link to="/templates" className="text-link">See all templates</Link> or <Link to="/addons" className="text-link">browse add-ons</Link>.</p>
         </div>
       </section>
 

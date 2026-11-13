@@ -1,6 +1,7 @@
 import { Link } from 'react-router';
 import Logo from './Logo';
 import { EMAIL } from '../site';
+import { TEMPLATES, templatePath } from '../data/catalog';
 import { INDUSTRIES, SERVICES, industryPath, servicePath } from '../data/seo/registry';
 
 const Col = ({ title, items }: { title: string; items: { to: string; label: string }[] }) => (
@@ -18,13 +19,14 @@ export default function Footer() {
   return (
     <footer className="band-navy mt-12 py-14 sm:mt-16">
       <div className="container-site px-4 sm:px-6 lg:px-8">
-        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           <div className="space-y-3 lg:col-span-1">
             <Logo dark />
             <p className="text-sm text-ink-700">Ready-made websites and software for small businesses. Everything is set up by Zoom, phone and email.</p>
             <p className="text-sm"><a href={`mailto:${EMAIL}`} className="footer-link-light">{EMAIL}</a></p>
           </div>
           <Col title="Services" items={[...SERVICES.map((s) => ({ to: servicePath(s.slug), label: s.name })), { to: '/ai-assistant', label: 'Circuit11 AI assistant' }]} />
+          <Col title="Templates" items={[...TEMPLATES.map((t) => ({ to: templatePath(t.slug), label: t.name })), { to: '/addons', label: 'All add-ons' }]} />
           <Col title="Industries" items={INDUSTRIES.map((s) => ({ to: industryPath(s.slug), label: s.name }))} />
         </div>
         <div className="mt-10 flex flex-wrap gap-x-6 gap-y-2 border-t border-ink-200 pt-6 text-sm">
