@@ -130,7 +130,7 @@ export function loadConfig(env: Env = process.env, root: string = process.cwd())
     staticDir: path.resolve(root, env.STATIC_DIR || 'dist'),
     host: env.HOST?.trim() || (production ? '0.0.0.0' : '127.0.0.1'),
     canonicalHost,
-    redirectHosts: (env.REDIRECT_HOSTS || `www.${canonicalHost},prairiewebstudio.com,www.prairiewebstudio.com`)
+    redirectHosts: (env.REDIRECT_HOSTS || `www.${canonicalHost},devforgeict.com,www.devforgeict.com,prairiewebstudio.com,www.prairiewebstudio.com`)
       .split(',')
       .map((h) => h.trim().toLowerCase())
       .filter(Boolean),
