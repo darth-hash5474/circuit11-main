@@ -1,10 +1,17 @@
 # DevForge Template Hangar: build spec
 
 A store on devforgeict.com where local businesses pick a ready-made site template by genre, add plugins, pay once at a cart
-checkout with a saved card, and get a library of everything they own. DevForge customizes and launches every site (no
-self-serve hosting). The visual direction is a hangar parts catalog read off an instrument panel: B612 type, square
-machined edges, mono spec readouts, gold runway-stripe dividers, on the shared dark palette. It borrows the shape of a game
-store (genres on the left, a grid of cards, an order panel, a library) without copying one.
+checkout with a saved card, and get a "My shop" page of everything they own. DevForge customizes and launches every site (no
+self-serve hosting).
+
+**Look and feel.** It must read as a local Wichita shop, not a tech company, a government portal or a copy of a game store.
+So: genres are brass-style *aisle plates* across the top (no left sidebar); templates are *hang tags* on a pegboard (punched
+hole, `TPL-nn` tag, price at the bottom); specs read like cockpit instruments (a nod to the Air Capital); headings are a
+sturdy slab serif, with B612 and B612 Mono for interface and readouts. Two looks share one token set and a visible switch:
+**Black** is warm glossy black over visible wood grain with smoked-glass panels and sunflower-gold actions (a trade-shop
+and guitar-finish feel), and **Wheat** is cream paper with brick and rust (friendlier for cafes and salons). Neither uses
+cold navy. Copy is plain-spoken and local: "made in Wichita", the towns served, a real phone number, a real person answers.
+Decide the default look with customers in front of you; the switch exists to make that comparison easy.
 
 A clickable mockup of every screen below was made alongside this file.
 
@@ -23,11 +30,11 @@ quotes and portals, not a storefront. A "vote for the next genre" list on the Ho
 
 ## Screens
 
-- `/templates` store: genre list (with indicator lights), feature filters (booking, menu, quote form, catalog, gallery), search, a "today's pick" panel, a grid of template cards each with a `TPL-nn` tag, a screenshot, tags, price and a spec readout (pages, build time, booking).
+- `/templates` store: aisle plates for genres, feature filter chips (booking, menu, quote form, catalog, gallery), search, a "shop favorite" panel, a grid of template cards each with a `TPL-nn` tag, a screenshot, tags, price and a spec readout (pages, build time, booking).
 - `/templates/:slug` detail: browser-framed preview and screenshots, what is included, add-ons compatible with the genre, and an order panel (due today, then monthly) with Add to cart and Buy now.
 - `/plugins`: every add-on, filterable by genre.
 - `/cart`, `/checkout`, `/thanks`: cart, payment, then the intake form and a "flight plan" timeline.
-- `/library` (signed in): sites with status, plugins with next charge and cancel, payment methods, receipts, "Manage billing".
+- `/shop` "My shop" (signed in): sites with status, plugins with next charge and cancel, payment methods, receipts, "Manage billing".
 - `/how`: four steps plus genre voting.
 
 Template and plugin data live in code (`src/data/templates.ts`) and are prerendered like the rest of the site, so each
@@ -41,7 +48,7 @@ that remembers what you own. Mapped to Stripe, so DevForge never touches card da
 1. **One Stripe Customer per client**, created at first checkout. Clients sign in with the existing emailed 6-digit code (no password); the server already has `login_codes`.
 2. **Cart to one Checkout Session.** Hosted Stripe Checkout. When the cart has monthly plugins the session is in subscription mode with the one-time template and plugin prices as extra line items; a cart with no monthly items is a one-time payment.
 3. **Saved card.** The card is saved on the Customer (subscription mode does this automatically; one-time carts set `setup_future_usage`). Returning clients see their saved card in Checkout, and plugin renewals and later add-ons charge it.
-4. **Library from webhooks.** `checkout.session.completed`, `invoice.paid`, `customer.subscription.updated`, `customer.subscription.deleted` and `charge.refunded` keep orders, projects and plugin subscriptions in our database current. The library is read from our database, never trusted from the browser.
+4. **My shop from webhooks.** `checkout.session.completed`, `invoice.paid`, `customer.subscription.updated`, `customer.subscription.deleted` and `charge.refunded` keep orders, projects and plugin subscriptions in our database current. My shop is read from our database, never trusted from the browser.
 5. **Manage billing** opens a Stripe Billing Portal session: update a card, view invoices, cancel a plugin.
 6. **Receipts** come from Stripe and are listed in the library.
 7. **Test mode first.** Build and demo against Stripe test keys, as DeskFlyAI does, before live keys.
