@@ -15,6 +15,7 @@
 //   SSO_APPS                JSON for the apps you can open from the dashboard, each with its own secret (32+ chars):
 //                           {"outreach":{"url":"https://devforge-outreach.fly.dev/sso","secret":"..."}}
 //   STATIC_DIR              the built site. Default ./dist
+//   TOOLS_HOST / RECEPTIONIST_URL / OUTREACH_URL   the tools.circuit11.com host and where each tool runs (private Fly addresses)
 //   CANONICAL_HOST / REDIRECT_HOSTS   other hostnames 301 to the canonical one (default circuit11.com)
 //   CONTACT_TO              where contact-form messages are delivered
 //   HOST                    address to listen on. Default 0.0.0.0 in production, 127.0.0.1 otherwise
@@ -42,6 +43,9 @@ export interface Config {
   host: string;
   canonicalHost: string;
   redirectHosts: string[];
+  /** tools.circuit11.com: the host that serves the add-on tools, and where each tool (by its path name) really runs. */
+  toolsHost: string;
+  tools: Record<string, string>;
   contactTo: string | undefined;
   /** False when production is missing what the dashboard needs. The site and contact form still run. */
   dashboardEnabled: boolean;
@@ -134,6 +138,11 @@ export function loadConfig(env: Env = process.env, root: string = process.cwd())
       .split(',')
       .map((h) => h.trim().toLowerCase())
       .filter(Boolean),
+    toolsHost: (env.TOOLS_HOST || 'tools.circuit11.com').trim().toLowerCase(),
+    tools: {
+      receptionist: (env.RECEPTIONIST_URL || 'http://deskflyai.internal:8080').trim().replace(/\/+$/, ''),
+      outreach: (env.OUTREACH_URL || 'http://devforge-outreach.internal:8080').trim().replace(/\/+$/, ''),
+    },
     contactTo: env.CONTACT_TO?.trim() || undefined,
     dashboardEnabled: dashboardMissing.length === 0,
     dashboardMissing,

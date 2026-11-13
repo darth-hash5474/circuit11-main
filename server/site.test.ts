@@ -176,3 +176,72 @@ test('a bad SSO_APPS value never stops the server from loading its config', () =
     assert.doesNotThrow(() => loadConfig({ ...base, SSO_APPS: odd }, '/tmp'), odd);
   }
 });
+
+// ------------------------------------------------------------------------- tools.circuit11.com
+interface Hit {
+  url: string;
+  method: string;
+  host: string | null;
+  forwarded: string | null;
+  body: string;
+}
+function stubTool(reply: () => Response): Hit[] {
+  const hits: Hit[] = [];
+  globalThis.fetch = (async (url: string | URL | Request, init?: RequestInit) => {
+    const h = new Headers(init?.headers);
+    hits.push({
+      url: String(url), method: String(init?.method), host: h.get('host'), forwarded: h.get('x-forwarded-for'),
+      body: init?.body ? new TextDecoder().decode(init.body as ArrayBuffer) : '',
+    });
+    return reply();
+  }) as typeof fetch;
+  return hits;
+}
+
+test('a tool is reached at tools.<host>/<tool>, with the prefix removed and the host kept', async () => {
+  const { app } = await makeWorld();
+  const hits = stubTool(() => new Response('<p>hi</p>', { status: 200, headers: { 'content-type': 'text/html' } }));
+  const res = await app.request('http://x/receptionist/businesses/3?msg=a', { headers: { host: 'tools.example.com' } });
+  assert.equal(res.status, 200);
+  assert.equal(await res.text(), '<p>hi</p>');
+  assert.equal(hits[0]!.url, 'http://receptionist.test/businesses/3?msg=a');
+  assert.equal(hits[0]!.host, 'tools.example.com');
+});
+
+test('posts, cookies and redirects pass through a tool unchanged', async () => {
+  const { app } = await makeWorld();
+  const hits = stubTool(
+    () => new Response(null, { status: 303, headers: { location: '/outreach/campaigns/1', 'set-cookie': 'outreach_session=abc; Path=/outreach; HttpOnly' } }),
+  );
+  const res = await app.request('http://x/outreach/campaigns', {
+    method: 'POST', headers: { host: 'tools.example.com', 'content-type': 'application/x-www-form-urlencoded' }, body: 'name=t',
+  });
+  assert.equal(res.status, 303);
+  assert.equal(res.headers.get('location'), '/outreach/campaigns/1');
+  assert.match(res.headers.get('set-cookie') ?? '', /outreach_session=abc; Path=\/outreach/);
+  assert.equal(hits[0]!.method, 'POST');
+  assert.equal(hits[0]!.body, 'name=t');
+});
+
+test('the tools host only serves known tools, and other hosts never reach them', async () => {
+  const { app } = await makeWorld();
+  const hits = stubTool(() => new Response('x'));
+  assert.equal((await app.request('http://x/nothing', { headers: { host: 'tools.example.com' } })).status, 404);
+  const root = await app.request('http://x/', { headers: { host: 'tools.example.com' } });
+  assert.equal(root.status, 302);
+  assert.equal(root.headers.get('location'), 'https://circuit11.com/addons');
+  const bare = await app.request('http://x/outreach', { headers: { host: 'tools.example.com' } });
+  assert.equal(bare.status, 301);
+  assert.equal(bare.headers.get('location'), '/outreach/');
+  await app.request('http://x/outreach/', { headers: { host: 'circuit11.test' } });
+  assert.equal(hits.length, 0);
+});
+
+test('a tool that is down gives a plain message, not a crash', async () => {
+  const { app } = await makeWorld();
+  globalThis.fetch = (async () => {
+    throw new Error('connect ECONNREFUSED');
+  }) as typeof fetch;
+  const res = await app.request('http://x/receptionist/', { headers: { host: 'tools.example.com' } });
+  assert.equal(res.status, 502);
+});
