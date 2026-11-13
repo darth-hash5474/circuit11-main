@@ -14,7 +14,7 @@ const INDEX_ROBOTS = 'index, follow, max-image-preview:large, max-snippet:-1, ma
 const NOINDEX_ROBOTS = 'noindex, nofollow';
 
 const ORG_DESCRIPTION =
-  'Circuit11 is a Wichita, KS tech shop. We build fast, affordable websites and custom web applications for small businesses anywhere in the US, and we make Circuit11 AI, an AI assistant that answers customer questions on your website.';
+  'Circuit11 sells ready-made websites and software for small businesses anywhere in the US, and we make Circuit11 AI, an AI assistant that answers customer questions on your website.';
 
 export type PageConfig = {
   title: string;
@@ -42,10 +42,10 @@ export const PAGES: Record<string, PageConfig> = {
   '/': {
     title: 'Websites, Web Apps & Software for Small Business | Circuit11',
     description:
-      'Circuit11 is a Wichita, KS tech shop. We build fast websites and web apps for small businesses anywhere in the US, plus Circuit11 AI, an AI assistant. Posted prices.',
+      'Circuit11 sells ready-made websites and software for small businesses: sites for your kind of business, plus Circuit11 AI, an AI assistant. Posted prices, set up online.',
     ogTitle: 'Circuit11: Websites & Software for Small Business',
     ogDescription:
-      'Websites and web apps you own, plus an AI assistant for your site. Quick to load, easy to find on Google, priced in plain sight. A Wichita tech shop that works with you anywhere.',
+      'Websites and web apps you own, plus an AI assistant for your site. Quick to load, easy to find on Google, priced in plain sight, and set up for you online.',
     orgDescription: ORG_DESCRIPTION,
   },
   '/services': {
@@ -60,10 +60,10 @@ export const PAGES: Record<string, PageConfig> = {
   '/ai-assistant': {
     title: 'Circuit11 AI: An AI Assistant for Small Business Websites | Circuit11',
     description:
-      'Circuit11 AI is an AI assistant for small-business websites, made in Wichita by Circuit11. It answers customer questions from your info and hands tricky ones to you.',
+      'Circuit11 AI is an AI assistant for small-business websites, made by Circuit11. It answers customer questions from your info and hands tricky ones to you.',
     ogTitle: 'Circuit11 AI — Let Your Website Answer the Easy Questions',
     ogDescription:
-      'An AI assistant for small-business websites, made in Wichita. Answers from your info, always says it\'s an AI, and hands tricky questions to you. Free to try.',
+      'An AI assistant for small-business websites. Answers from your info, always says it\'s an AI, and hands tricky questions to you. Free to try.',
     orgDescription: ORG_DESCRIPTION,
   },
   '/faq': {
@@ -77,7 +77,7 @@ export const PAGES: Record<string, PageConfig> = {
     faq: true,
   },
   '/contact': {
-    title: 'Contact Circuit11 | Wichita, KS',
+    title: 'Contact Circuit11 | Questions & Free Call',
     description:
       'Get in touch with Circuit11 for a free website or web app quote, or questions about Circuit11 AI. We work with small businesses anywhere in the US by Zoom and email.',
     ogTitle: 'Contact | Circuit11',

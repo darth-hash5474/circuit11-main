@@ -1,8 +1,5 @@
-import { HOME_TOWN } from '../site';
-
 // How meetings work. Shown on the home and contact pages so the policy reads
-// the same everywhere: Zoom and email by default, in person only in HOME_TOWN
-// and only when it's truly needed, never in person out of town.
+// the same everywhere: everything is remote, by Zoom and email.
 const POINTS = [
   {
     title: 'Zoom & email, start to finish',
@@ -15,8 +12,8 @@ const POINTS = [
     ),
   },
   {
-    title: `In person in ${HOME_TOWN}, only when it's truly needed`,
-    body: `If something really can't be handled on a screen, we can sometimes set up a face-to-face meeting here in ${HOME_TOWN}. That's the rare exception, not the plan.`,
+    title: 'No visits, no travel',
+    body: 'Everything is set up and supported online. Nothing needs a site visit, so you never wait on a schedule or pay for travel.',
     icon: (
       <>
         <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
@@ -25,8 +22,8 @@ const POINTS = [
     ),
   },
   {
-    title: `Outside ${HOME_TOWN}? Always Zoom.`,
-    body: `We don't travel for meetings. If your business is outside ${HOME_TOWN}, whether that's Great Bend, Hays, Salina, or across the state, every meeting happens over Zoom. No exceptions.`,
+    title: 'Wherever you are, same service',
+    body: 'A plumber in Phoenix and a salon in Boston get the same process, the same prices and the same person answering.',
     icon: (
       <>
         <circle cx="12" cy="12" r="10" />

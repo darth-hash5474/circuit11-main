@@ -83,9 +83,9 @@ export function CtaBand() {
     <section className="section-pad pt-0">
       <div className="container-site">
         <div className="border border-ink-300 bg-ink-100 p-8 sm:p-10">
-          <h2 className="text-2xl font-bold tracking-tight text-ink-950">Talk it over with a Kansas small business owner</h2>
+          <h2 className="text-2xl font-bold tracking-tight text-ink-950">Talk it over with a small business owner</h2>
           <p className="mt-3 max-w-2xl text-ink-700">
-            Circuit11 is a small studio in Wichita. The first call is free, and we will tell you plainly what you need and what you do not.
+            Circuit11 is a small studio. The first call is free, and we will tell you plainly what you need and what you do not.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <Link to="/contact" className="btn-primary">Book a free call</Link>

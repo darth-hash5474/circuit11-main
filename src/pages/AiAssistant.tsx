@@ -75,7 +75,7 @@ export default function AiAssistant() {
               Let your website answer the easy questions.
             </h1>
             <p className="mt-6 text-xl text-ink-600">
-              <strong>Circuit11 AI</strong> is an AI assistant for small-business websites, built and run by Circuit11 here in Wichita.
+              <strong>Circuit11 AI</strong> is an AI assistant for small-business websites, built and run by Circuit11.
               It answers your customers' everyday questions from the information you give it, day or night, and hands anything tricky
               to a real person: you.
             </p>
