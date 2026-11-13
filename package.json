@@ -13,7 +13,8 @@
     "start": "node dist-server/server.mjs",
     "start:app": "node server/index.ts",
     "operator": "node server/operator-cli.ts",
-    "test": "node --test \"server/**/*.test.ts\" && tsx --test server/seo.check.ts"
+    "test": "node --test \"server/**/*.test.ts\" && tsx --test server/seo.check.ts",
+    "deploy:all": "bash scripts/deploy-all.sh"
   },
   "dependencies": {
     "@fontsource-variable/source-serif-4": "^5.3.1",

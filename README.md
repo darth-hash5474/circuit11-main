@@ -72,6 +72,8 @@ Required environment variables (Fly secrets):
 
 ## Deployment (Fly.io)
 
+> **Automation:** pushes to `main` deploy this site after the tests pass, a *Deploy all* button deploys all three DevForge apps, and a health check watches them. See [docs/workflows.md](docs/workflows.md). From a terminal, `npm run deploy:all` does the same.
+
 The app is `devforgeict` on Fly (`fly.toml`, `Dockerfile`). The Docker build runs `npm run build` and `npm run build:server`, then ships only `dist/` and `dist-server/`.
 
 ```bash
