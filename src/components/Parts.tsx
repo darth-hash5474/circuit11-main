@@ -26,8 +26,8 @@ export function PageHeader({ trail, h1, lede }: { trail: [string, string?][]; h1
         <h1 className="mt-6 max-w-3xl text-3xl font-bold tracking-tight text-white sm:text-5xl">{h1}</h1>
         <p className="mt-5 max-w-2xl text-lg text-ink-800">{lede}</p>
         <div className="mt-8 flex flex-wrap gap-3">
-          <Link to="/contact" className="btn-primary bg-signal-400 text-[#1a1204] hover:bg-signal-300">Book a free call</Link>
-          <Link to="/services" className="btn-secondary">See services</Link>
+          <Link to="/bots" className="btn-primary">See the bots</Link>
+          <Link to="/contact?topic=access" className="btn-secondary">Request early access</Link>
         </div>
       </div>
     </section>
@@ -82,14 +82,14 @@ export function CtaBand() {
   return (
     <section className="section-pad pt-0">
       <div className="container-site">
-        <div className="border border-ink-300 bg-ink-100 p-8 sm:p-10">
-          <h2 className="text-2xl font-bold tracking-tight text-ink-950">Talk it over with a small business owner</h2>
+        <div className="hud p-8 sm:p-10">
+          <h2 className="text-2xl font-bold tracking-tight text-ink-950">Ready to queue up?</h2>
           <p className="mt-3 max-w-2xl text-ink-700">
-            Circuit11 is a small studio. The first call is free, and we will tell you plainly what you need and what you do not.
+            Pick the bot for your game and your crowd. Everything is self-serve: no calls, no meetings, just email if you need us.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
-            <Link to="/contact" className="btn-primary">Book a free call</Link>
-            <Link to="/faq" className="btn-secondary">Read the FAQ</Link>
+            <Link to="/bots" className="btn-primary">See the bots</Link>
+            <Link to="/contact?topic=access" className="btn-secondary">Request early access</Link>
           </div>
         </div>
       </div>

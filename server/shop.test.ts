@@ -9,13 +9,11 @@ import { makeWorld } from './test-helpers.ts';
 const SECRET = 'whsec_test_secret';
 const catalog: Catalog = {
   open: true,
-  templates: [
+  listings: [
     { slug: 'chair', name: 'Chair', priceCents: 90000 },
     { slug: 'torque', name: 'Torque' }, // no price: can't be bought online
-  ],
-  addons: [
     { slug: 'care-plan', name: 'Care plan', monthlyCents: 10000 },
-    { slug: 'setup', name: 'Setup', onceCents: 5000 },
+    { slug: 'setup', name: 'Setup', priceCents: 5000 },
   ],
 };
 
@@ -40,26 +38,26 @@ const post = (app: { request: (u: string, i?: RequestInit) => Response | Promise
 
 // ------------------------------------------------------------------------- pricing
 test('a cart is priced from the catalog and refuses what cannot be bought', () => {
-  const lines = priceCart(catalog, [{ kind: 'template', slug: 'chair' }, { kind: 'addon', slug: 'care-plan' }, { kind: 'template', slug: 'chair' }]);
+  const lines = priceCart(catalog, [{ kind: 'listing', slug: 'chair' }, { kind: 'listing', slug: 'care-plan' }, { kind: 'listing', slug: 'chair' }]);
   assert.deepEqual(lines.map((l) => [l.slug, l.onceCents, l.monthlyCents]), [['chair', 90000, 0], ['care-plan', 0, 10000]]); // the duplicate is dropped
   assert.throws(() => priceCart(catalog, []), /empty/);
   assert.throws(() => priceCart(catalog, 'x'), /empty/);
-  assert.throws(() => priceCart(catalog, [{ kind: 'template', slug: 'torque' }]), /can't be bought online/);
-  assert.throws(() => priceCart(catalog, [{ kind: 'template', slug: 'nope' }]), /no longer available/);
+  assert.throws(() => priceCart(catalog, [{ kind: 'listing', slug: 'torque' }]), /can't be bought online/);
+  assert.throws(() => priceCart(catalog, [{ kind: 'listing', slug: 'nope' }]), /no longer available/);
   assert.throws(() => priceCart(catalog, [{ kind: 'gift', slug: 'chair' }]), /not recognised/);
-  assert.throws(() => priceCart(catalog, Array.from({ length: 11 }, () => ({ kind: 'addon', slug: 'setup' }))), /too many/);
+  assert.throws(() => priceCart(catalog, Array.from({ length: 11 }, () => ({ kind: 'listing', slug: 'setup' }))), /too many/);
 });
 
 test('a cart with a monthly item is a subscription, anything else a one-time payment', () => {
-  const sub = checkoutParams(priceCart(catalog, [{ kind: 'template', slug: 'chair' }, { kind: 'addon', slug: 'care-plan' }]), 'https://circuit11.com');
+  const sub = checkoutParams(priceCart(catalog, [{ kind: 'listing', slug: 'chair' }, { kind: 'listing', slug: 'care-plan' }]), 'https://circuit11.com');
   assert.equal(sub.get('mode'), 'subscription');
   assert.equal(sub.get('line_items[0][price_data][unit_amount]'), '90000');
   assert.equal(sub.get('line_items[0][price_data][recurring][interval]'), null);
   assert.equal(sub.get('line_items[1][price_data][unit_amount]'), '10000');
   assert.equal(sub.get('line_items[1][price_data][recurring][interval]'), 'month');
-  assert.equal(sub.get('metadata[items]'), 'template:chair,addon:care-plan');
+  assert.equal(sub.get('metadata[items]'), 'listing:chair,listing:care-plan');
   assert.equal(sub.get('success_url'), 'https://circuit11.com/success?session_id={CHECKOUT_SESSION_ID}');
-  const once = checkoutParams(priceCart(catalog, [{ kind: 'template', slug: 'chair' }]), 'https://circuit11.com');
+  const once = checkoutParams(priceCart(catalog, [{ kind: 'listing', slug: 'chair' }]), 'https://circuit11.com');
   assert.equal(once.get('mode'), 'payment');
   assert.equal(once.get('customer_creation'), 'always');
 });
@@ -67,7 +65,7 @@ test('a cart with a monthly item is a subscription, anything else a one-time pay
 // ------------------------------------------------------------------------- checkout
 test('checkout asks Stripe for a session priced by the server, whatever the browser claims', async () => {
   const { app, calls } = await shopWorld();
-  const res = await post(app, '/api/checkout', { items: [{ kind: 'template', slug: 'chair', priceCents: 1 }] }, { [CSRF_HEADER]: CSRF_VALUE });
+  const res = await post(app, '/api/checkout', { items: [{ kind: 'listing', slug: 'chair', priceCents: 1 }] }, { [CSRF_HEADER]: CSRF_VALUE });
   assert.equal(res.status, 200);
   assert.deepEqual(await res.json(), { url: 'https://checkout.stripe.com/c/pay/abc' });
   assert.equal(calls[0]!.url, 'https://api.stripe.com/v1/checkout/sessions');
@@ -77,12 +75,12 @@ test('checkout asks Stripe for a session priced by the server, whatever the brow
 
 test('checkout is refused while the shop is closed, without the browser header, and for a cart that cannot be bought', async () => {
   const closed = await shopWorld({ open: false });
-  assert.equal((await post(closed.app, '/api/checkout', { items: [{ kind: 'template', slug: 'chair' }] }, { [CSRF_HEADER]: CSRF_VALUE })).status, 503);
+  assert.equal((await post(closed.app, '/api/checkout', { items: [{ kind: 'listing', slug: 'chair' }] }, { [CSRF_HEADER]: CSRF_VALUE })).status, 503);
   const nokey = await shopWorld({ key: '' });
-  assert.equal((await post(nokey.app, '/api/checkout', { items: [{ kind: 'template', slug: 'chair' }] }, { [CSRF_HEADER]: CSRF_VALUE })).status, 503);
+  assert.equal((await post(nokey.app, '/api/checkout', { items: [{ kind: 'listing', slug: 'chair' }] }, { [CSRF_HEADER]: CSRF_VALUE })).status, 503);
   const { app, calls } = await shopWorld();
-  assert.equal((await post(app, '/api/checkout', { items: [{ kind: 'template', slug: 'chair' }] })).status, 403);
-  assert.equal((await post(app, '/api/checkout', { items: [{ kind: 'template', slug: 'torque' }] }, { [CSRF_HEADER]: CSRF_VALUE })).status, 400);
+  assert.equal((await post(app, '/api/checkout', { items: [{ kind: 'listing', slug: 'chair' }] })).status, 403);
+  assert.equal((await post(app, '/api/checkout', { items: [{ kind: 'listing', slug: 'torque' }] }, { [CSRF_HEADER]: CSRF_VALUE })).status, 400);
   assert.equal(calls.length, 0);
 });
 
@@ -105,7 +103,7 @@ const completed = (over: Record<string, unknown> = {}, id = 'evt_1') =>
   JSON.stringify({
     id, type: 'checkout.session.completed',
     data: { object: { id: 'cs_1', payment_intent: 'pi_1', mode: 'payment', payment_status: 'paid', amount_total: 90000, currency: 'usd',
-      customer_details: { email: 'ann@example.com', name: 'Ann' }, metadata: { items: 'template:chair' }, ...over } },
+      customer_details: { email: 'ann@example.com', name: 'Ann' }, metadata: { items: 'listing:chair' }, ...over } },
   });
 const hook = (app: Parameters<typeof post>[0], body: string, header = sign(body)) => post(app, '/api/stripe/webhook', body, { 'stripe-signature': header });
 
@@ -116,7 +114,7 @@ test('a paid checkout is saved as an order and the operator is emailed once', as
   assert.equal(res.status, 200);
   const rows = (await db.query<{ email: string; status: string; amount_cents: number; items: string[] }>('SELECT * FROM orders')).rows;
   assert.equal(rows.length, 1);
-  assert.deepEqual([rows[0]!.email, rows[0]!.status, rows[0]!.amount_cents, rows[0]!.items], ['ann@example.com', 'paid', 90000, ['template:chair']]);
+  assert.deepEqual([rows[0]!.email, rows[0]!.status, rows[0]!.amount_cents, rows[0]!.items], ['ann@example.com', 'paid', 90000, ['listing:chair']]);
   const order = mailer.sent.filter((m) => m.subject.startsWith('New order'));
   assert.equal(order.length, 1);
   assert.match(order[0]!.text, /Ann <ann@example.com>/);

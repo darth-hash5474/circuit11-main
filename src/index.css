@@ -5,6 +5,7 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    color-scheme: dark;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -23,35 +24,40 @@
   :focus-visible {
     outline-width: 2px;
     outline-offset: 2px;
-    outline-color: theme('colors.brand.400');
+    outline-color: theme('colors.brand.300');
   }
 
+  /* Scoreboard headings: condensed, uppercase, tight. */
   h1,
   h2,
   h3,
   h4 {
     font-family: theme('fontFamily.sans');
-    letter-spacing: -0.012em;
+    font-weight: 700;
+    letter-spacing: 0.015em;
+    text-transform: uppercase;
+    line-height: 1.08;
     text-wrap: balance;
   }
-
-  html {
-    color-scheme: dark;
-  }
+  h1 { font-size-adjust: none; }
 
   /* Tailwind's ring offset defaults to white; on a dark page that would draw a white gap around focus rings. */
   *,
   ::before,
   ::after {
-    --tw-ring-offset-color: #06140e;
+    --tw-ring-offset-color: #07090d;
   }
 
   body {
     background-color: theme('colors.ink.50');
-    background-image: linear-gradient(rgba(126, 224, 166, 0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(126, 224, 166, 0.04) 1px, transparent 1px);
-    background-size: 28px 28px;
+    /* A faint tactical grid with a cool glow at the top of the page. */
+    background-image:
+      radial-gradient(ellipse 80% 40% at 50% -10%, rgba(94, 231, 245, 0.10), transparent 70%),
+      linear-gradient(rgba(94, 231, 245, 0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(94, 231, 245, 0.035) 1px, transparent 1px);
+    background-size: auto, 40px 40px, 40px 40px;
     background-attachment: fixed;
-    font-size: 1.0625rem;
+    font-size: 1rem;
     line-height: 1.65;
   }
 
@@ -81,32 +87,42 @@
   }
 
   .btn-primary {
-    @apply inline-flex min-h-[2.75rem] items-center justify-center rounded-lg bg-signal-400 px-6 py-3 font-sans text-sm font-bold text-[#1a1204] transition-colors hover:bg-signal-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-300;
+    @apply inline-flex min-h-[2.75rem] items-center justify-center border border-signal-400 bg-signal-400 px-6 py-3 font-sans text-base font-bold uppercase tracking-wider text-[#1a0604] transition-colors hover:border-signal-300 hover:bg-signal-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-300;
   }
 
   .btn-secondary {
-    @apply inline-flex min-h-[2.75rem] items-center justify-center rounded-lg border border-ink-500 bg-ink-100 px-6 py-3 font-sans text-sm font-bold text-ink-900 transition-colors hover:border-ink-700 hover:bg-ink-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-300;
+    @apply inline-flex min-h-[2.75rem] items-center justify-center border border-brand-400/60 bg-transparent px-6 py-3 font-sans text-base font-bold uppercase tracking-wider text-brand-200 transition-colors hover:border-brand-300 hover:bg-brand-300/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-300;
   }
 
   .nav-link {
-    @apply min-h-[2.75rem] items-center font-sans text-sm font-bold text-ink-700 underline-offset-4 transition-colors hover:text-ink-950 hover:underline focus-visible:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 focus-visible:ring-offset-2;
+    @apply min-h-[2.75rem] items-center font-sans text-base font-semibold uppercase tracking-wider text-ink-700 underline-offset-8 transition-colors hover:text-brand-200 hover:underline focus-visible:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-300 focus-visible:ring-offset-2;
   }
 
   .text-link {
-    @apply font-semibold text-brand-300 underline underline-offset-2 hover:text-brand-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 focus-visible:ring-offset-2;
+    @apply font-semibold text-brand-300 underline underline-offset-2 hover:text-brand-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-300 focus-visible:ring-offset-2;
   }
 
   .footer-link-light {
-    @apply text-ink-800 underline-offset-4 hover:text-white hover:underline focus-visible:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-300 focus-visible:ring-offset-2 focus-visible:ring-offset-ink-50;
+    @apply text-ink-700 underline-offset-4 hover:text-brand-200 hover:underline focus-visible:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-300 focus-visible:ring-offset-2 focus-visible:ring-offset-ink-50;
   }
 
+  /* Panel with a red mark on its top-left edge, like a lower-third on a broadcast. */
   .card {
-    @apply rounded-xl border border-ink-200 bg-ink-100 p-6 shadow-card transition-shadow hover:shadow-card-hover;
+    @apply relative border border-ink-300 bg-ink-100 p-6 transition-colors hover:border-brand-400/70;
+  }
+  .card::before {
+    content: '';
+    position: absolute;
+    left: -1px;
+    top: -1px;
+    width: 22px;
+    height: 3px;
+    background: theme('colors.signal.400');
   }
 
-  /* Small label. Sentence case in the cockpit face, not tracked-out capitals. */
+  /* Small label: scoreboard caps. */
   .mono-label {
-    @apply font-sans text-xs font-bold tracking-wide;
+    @apply font-sans text-xs font-bold uppercase tracking-widest;
   }
 
   .defer-paint {
@@ -114,203 +130,86 @@
     contain-intrinsic-size: auto 40rem;
   }
 
-  /* Pricing cards (services page) */
+  /* HUD readout: a labelled line like "SETUP ........ SELF-SERVE". */
+  .hud-row {
+    @apply flex items-baseline justify-between gap-4 border-b border-dashed border-ink-300 py-2.5;
+  }
+  .hud-key {
+    @apply font-sans text-sm font-semibold uppercase tracking-widest text-ink-600;
+  }
+  .hud-val {
+    @apply text-right font-mono text-sm font-semibold text-brand-200;
+  }
+
+  /* Pills for games and status. */
+  .tag {
+    @apply inline-flex items-center border border-ink-300 bg-ink-200 px-2 py-0.5 font-sans text-xs font-bold uppercase tracking-widest text-ink-800;
+  }
+  .tag-hot {
+    @apply border-signal-400/60 bg-signal-400/10 text-signal-300;
+  }
+
+  .tag-cool {
+    @apply border-brand-400/50 bg-brand-400/10 text-brand-200;
+  }
+
+  /* Pricing cards */
   .pricing-card {
-    @apply rounded-xl border border-ink-200 bg-ink-100 p-6 shadow-card transition-shadow hover:shadow-card-hover;
-  }
-  .pricing-icon {
-    @apply mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-brand-900 text-brand-200;
-  }
-  .pricing-box {
-    @apply mt-6 space-y-3;
-  }
-  .pricing-features {
-    @apply mt-5 flex-grow space-y-2 text-sm text-ink-600;
-  }
-  .pricing-feature {
-    @apply flex items-start gap-2;
-  }
-  .pricing-check {
-    @apply mt-0.5 shrink-0 text-brand-300;
-  }
-  .pricing-cta {
-    @apply mt-6 w-full;
+    @apply card;
   }
 
   /* Form fields (contact page) */
   .field-input {
-    @apply mt-1 block w-full rounded-lg border border-ink-400 bg-ink-50 px-4 py-3 text-ink-900 placeholder:text-ink-600 focus:border-brand-400 focus:ring-2 focus:ring-brand-400/30;
+    @apply mt-1 block w-full border border-ink-400 bg-ink-50 px-4 py-3 text-ink-900 placeholder:text-ink-500 focus:border-brand-300 focus:ring-2 focus:ring-brand-300/30;
   }
 }
 
-/* Solid darker band: the hero, page headers and footer sit one step below the page so the rhythm survives a dark page. */
+/* Hero and page headers: one step darker than the page, with a red bar along the bottom and corner brackets. */
 .band-navy {
-  background-color: #040d09;
+  position: relative;
+  background-color: #04060a;
+  background-image:
+    linear-gradient(135deg, rgba(255, 90, 71, 0.07) 0%, transparent 35%),
+    linear-gradient(rgba(94, 231, 245, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(94, 231, 245, 0.04) 1px, transparent 1px);
+  background-size: auto, 40px 40px, 40px 40px;
+  border-bottom: 1px solid #2a3441;
   color: #fff;
 }
-
-/* Services page: option chooser, comparison table, and section bands */
-.svc-eyebrow {
-  display: inline-flex;
-  align-items: center;
-  border-radius: 3px;
-  padding: 0.25rem 0.625rem;
-  font-family: theme('fontFamily.sans');
-  font-size: 0.75rem;
-  line-height: 1rem;
-  font-weight: 700;
-  border: 1px solid #2a6044;
-  background: #0d2f20;
-  color: #d3e8dc;
-}
-.svc-band-simple {
-  background: #06140e;
-  border-top: 1px solid #1d4a33;
-}
-.svc-band-multi {
-  background-color: #040d09;
-  color: #fff;
-}
-.svc-band-multi .svc-eyebrow {
-  border-color: #2a6044;
-  background: #0d2f20;
-  color: #d3e8dc;
-}
-.svc-band-multi .pricing-card,
-.svc-band-multi .card {
-  color: #eaf6ee;
+.band-navy::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: min(220px, 40%);
+  height: 3px;
+  background: #ff5a47;
 }
 
-.svc-choice {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.75rem;
-  border-radius: 5px;
-  border: 1px solid #2a6044;
-  background: #0d2f20;
-  padding: 1.75rem;
-  text-decoration: none;
-  color: #eaf6ee;
-  transition: border-color 0.15s, box-shadow 0.15s;
+/* Corner brackets for a HUD panel. Add .hud to any positioned box. */
+.hud {
+  position: relative;
+  border: 1px solid #2a3441;
+  background: rgba(15, 19, 26, 0.85);
 }
-.svc-choice:hover {
-  border-color: #4fcb85;
-  box-shadow: 0 6px 18px -8px rgba(0, 0, 0, 0.6);
+.hud::before,
+.hud::after {
+  content: '';
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border: 2px solid #5ee7f5;
+  pointer-events: none;
 }
-.svc-choice:focus-visible {
-  outline: 2px solid #7ee0a6;
-  outline-offset: 3px;
+.hud::before {
+  top: -2px;
+  left: -2px;
+  border-right: 0;
+  border-bottom: 0;
 }
-.svc-choice-multi {
-  background: #040d09;
-  border-color: #2a6044;
-  color: #fff;
-}
-.svc-choice-multi .svc-eyebrow {
-  border-color: #2a6044;
-  background: #0d2f20;
-  color: #d3e8dc;
-}
-/* The line icons are dark-on-light artwork; on a dark card they are drawn white. */
-.svc-choice img {
-  filter: brightness(0) invert(1);
-}
-.svc-choice-lede {
-  font-size: 1.125rem;
-  line-height: 1.5;
-}
-.svc-choice-body {
-  color: #bdd8c7;
-}
-.svc-choice-multi .svc-choice-body {
-  color: #d3e8dc;
-}
-.svc-choice-link {
-  margin-top: auto;
-  font-family: theme('fontFamily.sans');
-  font-size: 0.875rem;
-  font-weight: 700;
-  color: #7ee0a6;
-}
-.svc-choice-multi .svc-choice-link {
-  color: #e6b34a;
-}
-
-.svc-compare {
-  width: 100%;
-  border-collapse: separate;
-  border-spacing: 0;
-  overflow: hidden;
-  border: 1px solid #2a6044;
-  border-radius: 5px;
-  background: #0d2f20;
-  font-size: 1rem;
-  line-height: 1.5;
-}
-.svc-compare th,
-.svc-compare td {
-  padding: 0.875rem 1rem;
-  text-align: left;
-  vertical-align: top;
-  border-top: 1px solid #1d4a33;
-}
-.svc-compare thead th,
-.svc-compare thead td {
+.hud::after {
+  right: -2px;
+  bottom: -2px;
+  border-left: 0;
   border-top: 0;
-  font-family: theme('fontFamily.sans');
-  font-size: 1.0625rem;
-  font-weight: 700;
-}
-.svc-compare tbody th {
-  width: 30%;
-  font-weight: 600;
-  color: #d3e8dc;
-}
-.svc-compare td {
-  color: #d3e8dc;
-}
-.svc-compare .svc-col-multi {
-  background: #040d09;
-  color: #fff;
-  border-top-color: #2a6044;
-}
-.svc-yes {
-  font-weight: 700;
-  color: #7ee0a6;
-}
-.svc-col-multi .svc-yes {
-  color: #e6b34a;
-}
-.svc-no {
-  color: #86a898;
-}
-@media (max-width: 639px) {
-  .svc-compare thead {
-    display: none;
-  }
-  .svc-compare tr {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-  }
-  .svc-compare tbody th {
-    grid-column: 1 / -1;
-    width: auto;
-    padding-bottom: 0.25rem;
-    background: #11382a;
-  }
-  .svc-compare tbody tr:first-child th {
-    border-top: 0;
-  }
-  .svc-compare td {
-    font-size: 0.9375rem;
-  }
-  .svc-compare td::before {
-    content: attr(data-label);
-    display: block;
-    font-family: theme('fontFamily.sans');
-    font-size: 0.75rem;
-    font-weight: 700;
-    opacity: 0.75;
-  }
 }

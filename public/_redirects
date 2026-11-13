@@ -1,22 +1,35 @@
-# Demo sites. /demo/<name> is the public address for each demo; the pages link
-# here, never to the demo's own hostname. If a demo moves, change its target below.
-/demo/plumbing https://plumbing.devforgeict.com 302
-/demo/construction https://construction.devforgeict.com 302
-/demo/booking https://booking.devforgeict.com 302
-/demo /services 302
+# Redirects, one per line: from to [status]. Exact paths only.
+# Old site (custom websites, templates, local pages) -> the Circuit11 bots page.
 
 /payment https://buy.stripe.com/fZudR2ga913D9P411JdQQ04 302
 /payment https://buy.stripe.com/9B63co0bb3bL6CSfWDdQQ03 302
 
-# Old static-site URLs -> clean React routes
 /index.html / 301
-/services.html /services 301
+/services /bots 301
+/services.html /bots 301
+/templates /bots 301
+/addons /bots 301
+/industries /games 301
+/areas /games 301
+/demo /bots 302
+/simple /bots 301
+/simple.html /bots 301
+/multi-layer /bots 301
+/multi-layer.html /bots 301
+/work.html /bots 301
 /faq.html /faq 301
 /contact.html /contact 301
 /success.html /success 301
 
-/simple /services 301
-/simple.html /services 301
-/multi-layer /services 301
-/multi-layer.html /services 301
-/work.html /services 301
+# Marketplace retired: Circuit11 sells only its own bots.
+/marketplace /bots 301
+/sell /bots 301
+/marketplace/circuit11-ai /bots/circuit11-ai 301
+/marketplace/cs2-league-desk /bots/cs2-league-desk 301
+/marketplace/cs2-community-guide /bots/cs2-community-guide 301
+/marketplace/league-of-legends-league-desk /bots/league-of-legends-league-desk 301
+/marketplace/league-of-legends-community-guide /bots/league-of-legends-community-guide 301
+/marketplace/valorant-league-desk /bots/valorant-league-desk 301
+/marketplace/valorant-community-guide /bots/valorant-community-guide 301
+/marketplace/marvel-rivals-league-desk /bots/marvel-rivals-league-desk 301
+/marketplace/marvel-rivals-community-guide /bots/marvel-rivals-community-guide 301

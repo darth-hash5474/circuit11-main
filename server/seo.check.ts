@@ -1,7 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { getPage, GENERATED_PATHS, headTags } from '../src/seo';
-import { AREAS, GUIDES, INDUSTRIES, SERVICES, findGuide, findIndustry, findService, generatedRoutes, sitemapXml } from '../src/data/seo/registry';
+import { GAMES, GUIDES, LISTINGS, findGuide, generatedRoutes, sitemapXml } from '../src/data/seo/registry';
+import { CATEGORIES, findListing } from '../src/data/bots';
+import { findGame } from '../src/data/games';
 
 test('every generated path has its own page config', () => {
   for (const p of GENERATED_PATHS) assert.ok(getPage(p).title !== getPage('/nope').title, p);
@@ -22,22 +24,25 @@ test('titles and descriptions are unique and a sane length', () => {
 });
 
 test('cross-links point at real entries', () => {
-  for (const s of SERVICES) {
-    s.related.industries.forEach((i) => assert.ok(findIndustry(i), `${s.slug} -> ${i}`));
-    s.related.guides.forEach((g) => assert.ok(findGuide(g), `${s.slug} -> ${g}`));
+  for (const g of GUIDES) g.listings.forEach((l) => assert.ok(findListing(l), `${g.slug} -> ${l}`));
+  for (const l of LISTINGS) {
+    assert.ok(CATEGORIES.some((c) => c.slug === l.category), `${l.slug} category`);
+    l.games.forEach((g) => assert.ok(findGame(g), `${l.slug} -> ${g}`));
   }
-  for (const i of INDUSTRIES) {
-    i.services.forEach((s) => assert.ok(findService(s), `${i.slug} -> ${s}`));
-    i.guides.forEach((g) => assert.ok(findGuide(g), `${i.slug} -> ${g}`));
-  }
-  for (const a of AREAS) a.industries.forEach((i) => assert.ok(findIndustry(i), `${a.slug} -> ${i}`));
-  for (const g of GUIDES) g.services.forEach((s) => assert.ok(findService(s), `${g.slug} -> ${s}`));
+  assert.ok(findGuide(GUIDES[0]!.slug));
 });
 
-test('area pages carry distinct local content', () => {
-  const locals = new Set(AREAS.flatMap((a) => a.local));
-  assert.equal(locals.size, AREAS.reduce((n, a) => n + a.local.length, 0));
-  for (const a of AREAS) assert.ok(a.local.length >= 3 && a.faqs.length >= 2, a.slug);
+test('every game has bots for both a competitive and a casual crowd', () => {
+  for (const g of GAMES) {
+    const mine = LISTINGS.filter((l) => l.games.includes(g.slug));
+    assert.ok(mine.some((l) => l.audience === 'competitive'), `${g.slug} competitive`);
+    assert.ok(mine.some((l) => l.audience === 'casual'), `${g.slug} casual`);
+  }
+});
+
+test('nothing local is left in the site data', () => {
+  const text = JSON.stringify([LISTINGS, GAMES, GUIDES]);
+  assert.ok(!/Wichita|Kansas|\bKS\b|Zoom/.test(text));
 });
 
 test('sitemap lists every indexable page once', () => {
@@ -49,8 +54,8 @@ test('sitemap lists every indexable page once', () => {
 });
 
 test('generated pages emit canonical, breadcrumbs and FAQ markup', () => {
-  const tags = headTags('/areas/wichita');
-  assert.ok(tags.some((t) => t.attrs['rel'] === 'canonical' && t.attrs['href'] === 'https://circuit11.com/areas/wichita'));
+  const tags = headTags('/games/cs2');
+  assert.ok(tags.some((t) => t.attrs['rel'] === 'canonical' && t.attrs['href'] === 'https://circuit11.com/games/cs2'));
   const ld = tags.find((t) => t.attrs['type'] === 'application/ld+json')!.children!;
-  assert.ok(ld.includes('BreadcrumbList') && ld.includes('FAQPage') && ld.includes('"Service"'));
+  assert.ok(ld.includes('BreadcrumbList') && ld.includes('FAQPage'));
 });

@@ -1,6 +1,19 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { EMAIL } from '../site';
-import HowWeMeet from '../components/HowWeMeet';
+
+const TOPICS: [value: string, label: string][] = [
+  ['buy', 'A question about a bot'],
+  ['access', 'Early access to a bot'],
+  ['partner', 'Partnership or press'],
+  ['other', 'Something else'],
+];
+
+// /contact?topic=access preselects the topic (the bot pages link here).
+function initialTopic(): string {
+  if (typeof window === 'undefined') return 'buy';
+  const t = new URLSearchParams(window.location.search).get('topic') ?? '';
+  return TOPICS.some(([v]) => v === t) ? t : 'buy';
+}
 
 const SUBMIT_LABEL = "Let's Get To Work";
 
@@ -65,8 +78,7 @@ export default function Contact() {
           customerName: data.customerName,
           business: data.business,
           email: data.email,
-          phone: data.phone,
-          address: data.address,
+          topic: data.topic,
           message: data.message,
           _gotcha: gotcha,
         }),
@@ -85,12 +97,12 @@ export default function Contact() {
       <div className="container-site">
         <div className="grid gap-12 lg:grid-cols-2">
           <div>
-            <h1 id="contact-heading" className="text-3xl font-bold tracking-tight text-ink-950 sm:text-4xl">Let's talk about your business</h1>
-            <p className="mt-4 text-lg text-ink-600">Need a website, a custom web app, or a hand with Circuit11 AI? Reach out and we'll get back to you within one business day, usually by email, to set up a quick Zoom call.</p>
+            <h1 id="contact-heading" className="text-3xl font-bold tracking-tight text-ink-950 sm:text-4xl">Get in touch</h1>
+            <p className="mt-4 text-lg text-ink-600">Looking for an AI tool, want to list your own, or have a question about Circuit11 AI? Send a note and we'll reply within one business day.</p>
 
             <address className="mt-8 space-y-4 not-italic">
               <InfoItem
-                title="Service Area"
+                title="Online, serving the US"
                 icon={
                   <>
                     <circle cx="12" cy="12" r="10" />
@@ -98,10 +110,10 @@ export default function Contact() {
                   </>
                 }
               >
-                <p className="text-ink-600">We work with small businesses anywhere in the US, by Zoom, phone and email.</p>
+                <p className="text-ink-600">Circuit11 is fully remote. We work with customers anywhere in the US, by email.</p>
               </InfoItem>
               <InfoItem
-                title="Business Hours"
+                title="Fast replies"
                 icon={
                   <>
                     <circle cx="12" cy="12" r="10" />
@@ -109,17 +121,9 @@ export default function Contact() {
                   </>
                 }
               >
-                <dl className="text-ink-600">
-                  <div className="flex justify-between gap-8"><dt>Mon &ndash; Fri</dt><dd>9:00 AM &ndash; 5:00 PM</dd></div>
-                  <div className="flex justify-between gap-8"><dt>Saturday</dt><dd>By appointment</dd></div>
-                  <div className="flex justify-between gap-8"><dt>Sunday</dt><dd>Closed</dd></div>
-                </dl>
+                <p className="text-ink-600">We answer within one business day. Prefer email? <a href={`mailto:${EMAIL}`} className="text-link">{EMAIL}</a></p>
               </InfoItem>
             </address>
-
-            <div className="mt-10">
-              <HowWeMeet headingId="contact-meet-heading" />
-            </div>
           </div>
 
           <div className="space-y-6">
@@ -134,7 +138,7 @@ export default function Contact() {
 
             <div ref={successRef} className="card border-brand-700 bg-brand-900/50 text-center" role="status" aria-live="polite" hidden={status !== 'success'}>
               <p className="text-lg font-semibold text-ink-900">Got it — thank you!</p>
-              <p className="mt-2 text-lg text-ink-600">I'll get back to you within one business day, usually by email, to set up a Zoom call about your project.</p>
+              <p className="mt-2 text-lg text-ink-600">Thanks for reaching out. We'll reply by email within one business day.</p>
             </div>
 
             <form name="contact" className="card space-y-6" onSubmit={handleSubmit} hidden={status === 'success'}>
@@ -144,9 +148,9 @@ export default function Contact() {
               </p>
 
               <header className="space-y-1">
-                <h2 id="contact-form-title" className="text-lg font-semibold text-ink-900">Tell me about your project</h2>
+                <h2 id="contact-form-title" className="text-lg font-semibold text-ink-900">Tell us what you need</h2>
                 <p id="contact-form-description" className="text-lg text-ink-600">
-                  Leave your details and I'll get back to you by email or phone to set up a Zoom call. Fields marked with an asterisk (<span aria-hidden="true">*</span>) are required.
+                  Leave your details and we'll reply by email. Fields marked with an asterisk (<span aria-hidden="true">*</span>) are required.
                 </p>
               </header>
 
@@ -163,17 +167,10 @@ export default function Contact() {
 
                   <div>
                     <label htmlFor="contact-business" className="block text-sm font-medium text-ink-700">
-                      Business name<Required />
+                      Company or product <span className="text-ink-600">(optional)</span>
                     </label>
-                    <input type="text" id="contact-business" name="business" required minLength={2} maxLength={120} autoComplete="organization" aria-required="true" className="field-input" />
+                    <input type="text" id="contact-business" name="business" maxLength={120} autoComplete="organization" className="field-input" />
                   </div>
-                </div>
-
-                <div>
-                  <label htmlFor="contact-phone" className="block text-sm font-medium text-ink-700">
-                    Phone number<Required />
-                  </label>
-                  <input type="tel" id="contact-phone" name="phone" required maxLength={30} autoComplete="tel" inputMode="tel" aria-required="true" className="field-input" placeholder="(620) 555-0123" />
                 </div>
 
                 <div>
@@ -184,15 +181,17 @@ export default function Contact() {
                 </div>
 
                 <div>
-                  <label htmlFor="contact-address" className="block text-sm font-medium text-ink-700">
-                    Business location<Required />
+                  <label htmlFor="contact-topic" className="block text-sm font-medium text-ink-700">
+                    What is this about?<Required />
                   </label>
-                  <input type="text" id="contact-address" name="address" required maxLength={200} autoComplete="street-address" aria-required="true" className="field-input" placeholder="City and state, e.g. Wichita, KS" />
+                  <select id="contact-topic" name="topic" required defaultValue={initialTopic()} aria-required="true" className="field-input">
+                    {TOPICS.map(([v, label]) => <option key={v} value={v}>{label}</option>)}
+                  </select>
                 </div>
 
                 <div>
                   <label htmlFor="contact-message" className="block text-sm font-medium text-ink-700">
-                    How can I help?<Required />
+                    How can we help?<Required />
                   </label>
                   <textarea
                     id="contact-message"
@@ -205,14 +204,14 @@ export default function Contact() {
                     autoComplete="off"
                     spellCheck="true"
                     className="field-input min-h-[8rem] resize-y"
-                    placeholder="Tell me a little about your business and what you need — a website, a web app, help with Circuit11 AI, or not sure yet."
+                    placeholder="Tell us what you are looking for, or what you have built and who it is for."
                   />
                 </div>
 
                 <button type="submit" className="btn-primary w-full" aria-describedby="form-privacy" disabled={status === 'sending'}>
                   {status === 'sending' ? 'Sending…' : SUBMIT_LABEL}
                 </button>
-                <p id="form-privacy" className="text-center text-xs text-ink-600">Sent securely over HTTPS. I'll only use your details to get back to you about your project.</p>
+                <p id="form-privacy" className="text-center text-xs text-ink-600">Sent securely over HTTPS. We only use your details to reply to you.</p>
               </fieldset>
             </form>
           </div>

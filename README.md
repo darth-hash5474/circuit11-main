@@ -1,6 +1,6 @@
-# Circuit11 - Wichita, KS Web Studio & Software
+# Circuit11: AI bots & tools for competitive gaming
 
-The marketing site for Circuit11, a Wichita, KS web studio that builds custom websites and web apps and also makes its own software (Circuit11 AI, an AI assistant for small-business websites). It's a **React app** (Vite + React Router + Tailwind CSS) that gets **prerendered to static HTML** at build time. Every page ships its real content and SEO tags, and React takes over in the browser. It's hosted on Fly.io behind one Node server (`server/index.ts`, Hono) that serves the pages, applies the redirects, forwards old hostnames, runs the contact form handler (`functions/api/contact.ts`, which sends the lead through Resend) and hosts the private operator dashboard.
+The site for Circuit11, a fully remote, self-serve marketplace of AI bots and tools for competitive and casual gaming communities in **CS2, League of Legends, VALORANT and Marvel Rivals**. There are no calls or meetings: everything is a form and email. It lists game-specific bots (competitive for leagues and teams, casual for clubs and communities) plus Circuit11 AI, the company's own assistant. It's a **React app** (Vite + React Router + Tailwind CSS) that gets **prerendered to static HTML** at build time. Every page ships its real content and SEO tags, and React takes over in the browser. It's hosted on Fly.io behind one Node server (`server/index.ts`, Hono) that serves the pages, applies the redirects, forwards old hostnames, runs the contact form handler (`functions/api/contact.ts`, which sends the message through Resend) and hosts the private operator dashboard.
 
 ## Quick start
 
@@ -22,11 +22,13 @@ npm run build:server && npm start   # the real production bundle on :8080, conta
 | `index.html` | Vite HTML template. Holds the site-wide `<head>` tags; per-page tags are injected at `<!--app-head-->` |
 | `src/main.tsx` | Browser entry. Hydrates the prerendered HTML |
 | `src/entry-server.jsx` | Build-time entry used by the prerender script |
-| `src/App.tsx` | Routes (`/`, `/services`, `/ai-assistant`, `/faq`, `/contact`, `/success`, 404) |
+| `src/App.tsx` | Routes (`/`, `/marketplace`, `/marketplace/:slug`, `/games`, `/games/:slug`, `/sell`, `/guides`, `/ai-assistant`, `/faq`, `/contact`, `/success`, 404) |
 | `src/pages/` | One component per page |
 | `src/components/` | Header (with the mobile menu), footer, layouts, skip link, head/scroll helpers |
-| `src/site.ts` | Phone, email, nav links, hero image: shared business details |
-| `src/seo.ts` | Per-page title/description/Open Graph tags, plus the JSON-LD (business info, offer catalog without prices, FAQ schema) |
+| `src/site.ts` | Email, nav links, share image: shared site details |
+| `src/seo.ts` | Per-page title/description/Open Graph tags, plus the JSON-LD (organization, offer catalog without prices, FAQ schema) |
+| `src/data/games.ts` | The four games. Each becomes a page at `/games/<slug>` |
+| `src/data/marketplace.ts` | Categories, audiences (competitive / casual) and every listing, including the generated per-game bots. Each becomes a page at `/marketplace/<slug>` |
 | `src/data/faqs.ts` | FAQ questions and answers. Feeds both the FAQ page and its `FAQPage` JSON-LD |
 | `src/index.css` | Tailwind entry plus the shared component classes (`btn-primary`, `card`, `pricing-*`, `svc-*`, …) |
 | `scripts/prerender.ts` | Runs after `vite build`. Renders each route to `dist/<route>/index.html` and `dist/404.html` |
@@ -34,17 +36,15 @@ npm run build:server && npm start   # the real production bundle on :8080, conta
 | `functions/api/contact.ts` | Contact form handler. Validates the form and sends it with Resend |
 | `server/index.ts` | The one server for Fly.io: static pages, redirects, hostnames, contact form, dashboard API |
 
-## Demo sites
-
-The Services page links to each demo through `/demo/<name>` (`/demo/plumbing`, `/demo/construction`, `/demo/booking`), never to a demo's own hostname. Each path is a 302 redirect in `public/_redirects`, so if a demo moves, change its target there and nothing else. `robots.txt` keeps `/demo/` out of search results.
 
 ## How to update content
 
 - **Email, nav links:** `src/site.ts`. The header, footer, and contact page all pick up changes.
-- **Business hours / service area:** `src/pages/Contact.tsx` (visible) and `openingHoursSpecification` in `src/seo.ts` (JSON-LD).
-- **Services & plans:** `src/pages/Services.tsx` (plan cards, comparison table, chooser cards) and the `OFFERS` list in `src/seo.ts`. Prices are intentionally not shown anywhere on the site or in the structured data.
-- **Circuit11 AI (our AI assistant software):** `src/pages/AiAssistant.tsx`. Keep its "working today" and "still on the workbench" lists in line with what ai.circuit11.com really does. The meeting policy (Zoom only, in person only in Wichita when truly needed) lives in `src/components/HowWeMeet.tsx`.
+- **Games:** `src/data/games.ts`. Add an entry and it gets its own page, sitemap entry and links.
+- **Listings and bots:** `src/data/marketplace.ts`. Add a listing to `LISTINGS`, or add a game to `BOT_SPECS` to generate its competitive and casual bots. Listings marked `Coming soon` have no buy or try button; set `status` and `tryUrl` when one launches. Only list things that really exist.
+- **Circuit11 AI (our assistant software):** `src/pages/AiAssistant.tsx`. Keep its "working today" and "still on the workbench" lists in line with what ai.circuit11.com really does.
 - **FAQ:** edit `src/data/faqs.ts`. The page and the structured data both update.
+- **Guides:** `src/data/seo/guides.ts`.
 - **Page titles / descriptions / social previews:** `PAGES` in `src/seo.ts`.
 
 ### Adding a page
@@ -52,15 +52,15 @@ The Services page links to each demo through `/demo/<name>` (`/demo/plumbing`, `
 1. Create `src/pages/NewPage.tsx`.
 2. Add a `<Route>` in `src/App.tsx`.
 3. Add an entry to `PAGES` in `src/seo.ts`.
-4. Add it to `ROUTES` in `scripts/prerender.ts` and to `public/sitemap.xml`.
+4. Add it to `ROUTES` in `scripts/prerender.ts` and to `STATIC_SITEMAP` in `src/data/seo/registry.ts`.
 
 ## Styling
 
-Tailwind is now compiled at build time from `tailwind.config.ts` (brand/ink colours, shadows), so **any Tailwind class works**. You no longer have to reuse classes that already appear on the page. Shared component styles live in `src/index.css`.
+Tailwind is now compiled at build time from `tailwind.config.ts` (cyan `brand`, graphite `ink`, red-orange `signal`; Rajdhani headings, Inter body), so **any Tailwind class works**. You no longer have to reuse classes that already appear on the page. Shared component styles live in `src/index.css`.
 
 ## Contact form & lead alerts
 
-`src/pages/Contact.tsx` posts JSON to `/api/contact`, which is handled by `functions/api/contact.ts`. The function validates the submission, then sends two emails through [Resend](https://resend.com): a lead notification to you (reply-able straight to the customer) and a best-effort confirmation to the customer. The `_gotcha` field is a honeypot for bots.
+`src/pages/Contact.tsx` posts JSON to `/api/contact`, which is handled by `functions/api/contact.ts`. The function validates the submission, then sends two emails through [Resend](https://resend.com): a notification to you (reply-able straight to the sender, with the topic they picked in the subject) and a best-effort confirmation to the sender. Only name, email and message are required. The `_gotcha` field is a honeypot for bots.
 
 Required environment variables (Fly secrets):
 

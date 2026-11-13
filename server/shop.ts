@@ -3,7 +3,7 @@
 // Prices only ever come from the catalog here, never from the browser, so a visitor can't change what something costs.
 // Stripe is called over plain HTTPS (no SDK), and its webhook is checked with its signature before anything is believed.
 import crypto from 'node:crypto';
-import { ADDONS, SHOP_OPEN, TEMPLATES, type Addon, type Template } from '../src/data/catalog.ts';
+import { LISTINGS, SHOP_OPEN, type Listing } from '../src/data/bots.ts';
 import type { Config } from './config.ts';
 import type { Db } from './db.ts';
 import type { Mailer } from './mailer.ts';
@@ -17,7 +17,7 @@ export class ShopError extends Error {
 }
 
 export interface CartLine {
-  kind: 'template' | 'addon';
+  kind: 'listing';
   slug: string;
 }
 export interface PricedLine extends CartLine {
@@ -27,10 +27,9 @@ export interface PricedLine extends CartLine {
 }
 export interface Catalog {
   open: boolean;
-  templates: Pick<Template, 'slug' | 'name' | 'priceCents'>[];
-  addons: Pick<Addon, 'slug' | 'name' | 'onceCents' | 'monthlyCents'>[];
+  listings: Pick<Listing, 'slug' | 'name' | 'priceCents' | 'monthlyCents'>[];
 }
-export const realCatalog: Catalog = { open: SHOP_OPEN, templates: TEMPLATES, addons: ADDONS };
+export const realCatalog: Catalog = { open: SHOP_OPEN, listings: LISTINGS };
 
 const MAX_LINES = 10;
 const TOLERANCE_S = 300;
@@ -44,13 +43,13 @@ export function priceCart(catalog: Catalog, raw: unknown): PricedLine[] {
   for (const item of raw) {
     const kind = (item as CartLine)?.kind;
     const slug = (item as CartLine)?.slug;
-    if ((kind !== 'template' && kind !== 'addon') || typeof slug !== 'string') throw new ShopError('Something in your cart is not recognised.');
+    if (kind !== 'listing' || typeof slug !== 'string') throw new ShopError('Something in your cart is not recognised.');
     if (seen.has(`${kind}:${slug}`)) continue;
     seen.add(`${kind}:${slug}`);
-    const found = kind === 'template' ? catalog.templates.find((t) => t.slug === slug) : catalog.addons.find((a) => a.slug === slug);
+    const found = catalog.listings.find((l) => l.slug === slug);
     if (!found) throw new ShopError('Something in your cart is no longer available.');
-    const once = kind === 'template' ? (found as Template).priceCents ?? 0 : (found as Addon).onceCents ?? 0;
-    const monthly = kind === 'addon' ? (found as Addon).monthlyCents ?? 0 : 0;
+    const once = found.priceCents ?? 0;
+    const monthly = found.monthlyCents ?? 0;
     if (once <= 0 && monthly <= 0) throw new ShopError(`${found.name} can't be bought online yet. Ask us about it instead.`);
     lines.push({ kind, slug, name: found.name, onceCents: once, monthlyCents: monthly });
   }

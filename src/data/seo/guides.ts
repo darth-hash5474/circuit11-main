@@ -2,243 +2,134 @@ import type { Guide } from './types';
 
 export const GUIDES: Guide[] = [
   {
-    slug: 'how-much-does-a-small-business-website-cost-in-kansas',
-    title: 'How Much Does a Small Business Website Cost?',
+    slug: 'how-ai-vod-review-works',
+    title: 'How AI VOD & Demo Review Works (and Where It Fails)',
     description:
-      'What drives the price of a small business website, what to ask for in a quote, and the costs people forget, such as hosting, domains and updates. A plain-language guide.',
-    h1: 'How much does a small business website cost?',
-    published: '2026-11-09',
-    updated: '2026-11-09',
-    lede: 'The honest answer is that it depends on what the site needs to do. Here is what actually moves the price, so you can compare quotes fairly.',
+      'How AI reviews CS2 demos and League, VALORANT and Marvel Rivals VODs, what it spots well, where it gets things wrong, and how to turn its notes into real improvement.',
+    h1: 'How AI VOD and demo review works',
+    published: '2026-11-13',
+    updated: '2026-11-13',
+    lede: 'AI review can watch more footage than any coach has time for. It is a strong second pair of eyes and a poor replacement for judgment. Here is how to use it well.',
     sections: [
       {
-        heading: 'What drives the price',
+        heading: 'What the tools actually look at',
         body: [
-          'Three things matter most: how many pages you need, whether the site just informs or also does something (takes bookings, payments or logins), and how much content and photography has to be created rather than supplied.',
+          'Most review tools work from one of two sources: the recording itself (a VOD) or structured match data such as a CS2 demo file or a match history. From that they pick out patterns: where you die, how you spend your economy, when you use abilities, which objectives you contest.',
         ],
+      },
+      {
+        heading: 'What AI review does well',
         list: [
-          'Size: a one-page site and a twenty-page site are different projects',
-          'Function: booking, payments, accounts and dashboards add real work',
-          'Content: writing, photography and logo design are separate from building',
-          'Custom or template: a custom design costs more up front and is yours to shape',
+          'Finding the rounds or moments worth watching in a long session',
+          'Spotting repeated habits, like dying in the same spot or wasting the same ability',
+          'Summarizing economy, trades and objective timing across many games',
+          'Keeping a running list of things to fix between sessions',
         ],
+        body: ['These are counting and pattern problems, which is where AI is strong.'],
       },
       {
-        heading: 'The costs people forget',
+        heading: 'Where it gets things wrong',
         body: [
-          'Ask every provider about the ongoing costs, not just the build. A domain name renews every year. Hosting is a monthly or yearly fee. Some builders charge a license to keep the site online, and some charge for each small change.',
-          'Also ask who owns the site when it is done. You want to own the design, content and files, with no fee to take them elsewhere.',
+          'AI does not hear your comms, know your game plan or see what your teammate saw. It can call a smart, deliberate off-angle a mistake. Treat every note as a prompt to go watch the moment, not as a verdict.',
         ],
       },
       {
-        heading: 'What to ask for in a quote',
-        body: ['A good quote is specific. It should tell you what is included, how long it will take and what happens after launch.'],
+        heading: 'Turning notes into improvement',
+        body: ['Pick one habit per week, not ten.'],
         list: [
-          'The number of pages and what each does',
-          'What features are included, such as forms, booking or payments',
-          'Who writes the text and supplies photos',
-          'Hosting, domain and ongoing fees, stated separately',
-          'Who owns the finished site',
-          'What a small change costs afterwards',
-        ],
-      },
-      {
-        heading: 'How we price at Circuit11',
-        body: [
-          'We quote after a free first call, once we understand what you need, and we put the scope and the price in writing before any work starts. We tell you plainly when something is more than you need.',
+          'Let the tool flag moments, then watch them yourself',
+          'Write the fix as a single rule you can remember in a round',
+          'Re-check the next session to see whether the habit changed',
+          'Keep the tool to prep and review, never use it during a match',
         ],
       },
     ],
     faqs: [
-      {
-        question: 'Is a cheap template site good enough?',
-        answer:
-          'Sometimes. If you only need a simple online card, a template can work. If you want to stand out, load quickly and be found locally, a custom build usually serves you better over time.',
-      },
-      {
-        question: 'Why do quotes vary so much?',
-        answer:
-          'Because providers are quoting different things. Compare scope, ownership and ongoing costs, not just the first number.',
-      },
-      {
-        question: 'Can I pay in stages?',
-        answer:
-          'Ask any provider about payment terms before you start. We agree on a schedule in writing before work begins.',
-      },
+      { question: 'Is AI VOD review allowed?', answer: 'Reviewing footage after the match is fine. Anything that gives you live information or an advantage during a match is not, and breaks game and league rules. Circuit11 only lists review and prep tools.' },
+      { question: 'Can it replace a coach?', answer: 'No. It finds patterns quickly, but a coach understands your goals, comms and context. Many players use both: AI to find the moments, a human to interpret them.' },
     ],
-    services: ['web-design', 'website-care'],
+    listings: ['circuit11-ai'],
   },
   {
-    slug: 'google-business-profile-setup-for-small-business',
-    title: 'Google Business Profile Setup for Small Businesses',
+    slug: 'run-a-league-with-less-admin',
+    title: 'Run a Competitive League With Less Admin',
     description:
-      'A step-by-step guide to setting up and improving your Google Business Profile: categories, service areas, hours, photos and reviews, including how to hide a home address.',
-    h1: 'Google Business Profile setup for small businesses',
-    published: '2026-11-09',
-    updated: '2026-11-09',
-    lede: 'For most local searches, your Google Business Profile is the first thing people see. Here is how to set it up properly, and keep it working for you.',
+      'Rules questions, sign-ups, check-ins and rescheduling eat organizers alive. How to automate the repeat questions in a CS2, League, VALORANT or Marvel Rivals league.',
+    h1: 'How to run a competitive league with less admin',
+    published: '2026-11-13',
+    updated: '2026-11-13',
+    lede: 'Most league admin is the same dozen questions asked by a hundred people. Automate those, keep the rulings for yourself, and you get your evenings back.',
     sections: [
       {
-        heading: 'Claim and verify the profile',
-        body: [
-          'Search for your business on Google. If a profile exists, claim it. If not, create one at business.google.com. Google will ask you to verify that you run the business, usually by a code sent by postcard, phone, email or video.',
-        ],
+        heading: 'List the questions you answer every week',
+        body: ['Scan your last month of messages and tally the repeats. Rules, match times, how to sign up, what happens if a player is late, how to report a score and who to contact are usually the top of the list.'],
       },
       {
-        heading: 'Choose categories and describe what you do',
-        body: [
-          'Pick the one primary category that best matches your main service, then add a few secondary ones that are true. Write a clear description in plain words, and list your services with a short note on each.',
-        ],
-      },
-      {
-        heading: 'If you work from home or travel to customers',
-        body: [
-          'If customers do not visit you at an address, you can set up the profile as a service-area business. This lets you hide your street address and show the towns or area you cover instead. This matters for privacy and for the image of your business.',
-        ],
-      },
-      {
-        heading: 'Keep the basics accurate',
-        body: ['Most problems come from details that fell out of date.'],
+        heading: 'Write the rules so a machine can follow them',
+        body: ['An assistant is only as clear as your rulebook. Write short, specific answers with the numbers in them.'],
         list: [
-          'Hours, including holiday and seasonal changes',
-          'Phone number and website link',
-          'Real photos of your work, shop and team',
-          'Services and, where useful, prices',
-          'The same business name, address and phone everywhere it appears online',
+          'Match times and the grace period for late teams',
+          'How forfeits, reschedules and substitutes work',
+          'Roster and eligibility rules, including rank or region limits',
+          'How scores are reported and how disputes are raised',
         ],
       },
       {
-        heading: 'Earn reviews the honest way',
+        heading: 'Keep rulings human',
         body: [
-          'Ask happy customers to leave a review, with a direct link to make it easy. Reply to every review, kindly, including the critical ones. Never buy reviews or write your own: it breaks Google\'s rules and can get the profile suspended.',
+          'Automate answers, never judgment. Disputes, penalties and anything involving suspected cheating should go straight to an organizer. A good assistant says it is an AI, answers from your rules, and passes anything else on with the context attached.',
         ],
+      },
+      {
+        heading: 'Review what it got wrong',
+        body: ['Read the conversations for the first few weeks. Every wrong answer is a missing line in your rulebook, and fixing the rulebook helps your human players too.'],
       },
     ],
     faqs: [
-      {
-        question: 'Is a Google Business Profile free?',
-        answer: 'Yes. Creating and managing a profile costs nothing.',
-      },
-      {
-        question: 'Can I hide my home address?',
-        answer:
-          'If you serve customers at their location and do not meet them at yours, you can set the profile to hide the address and list a service area instead. Follow Google\'s current rules when you set it up.',
-      },
-      {
-        question: 'Does the profile replace a website?',
-        answer:
-          'No. They work together. The profile helps people find you, and the website gives them the detail and a way to act.',
-      },
+      { question: 'Will players mind talking to an AI?', answer: 'Not if it answers quickly and correctly, says plainly that it is an AI, and makes it easy to reach a person for anything that matters.' },
+      { question: 'How long does setup take?', answer: 'Often an evening: gather your rules, paste them in, test with real questions from past seasons, then put it on your site. Expect to tune it for a few weeks.' },
     ],
-    services: ['local-seo', 'web-design'],
+    listings: ['circuit11-ai'],
   },
   {
-    slug: 'small-business-website-checklist',
-    title: 'Small Business Website Checklist: 12 Things to Check',
+    slug: 'how-to-choose-an-esports-ai-tool',
+    title: 'How to Choose an Esports AI Tool: 8 Questions',
     description:
-      'A practical checklist for small business websites: phone speed, contact details, accurate hours, a clear next step and security. Check your site in ten minutes.',
-    h1: 'A small business website checklist',
-    published: '2026-11-09',
-    updated: '2026-11-09',
-    lede: 'Open your own website on your phone and go down this list. Each item is a common reason visitors leave or never find you.',
+      'Eight questions to ask before using an AI tool for CS2, League, VALORANT or Marvel Rivals: what it does, rules compliance, your data, cost and how to leave.',
+    h1: 'How to choose an esports AI tool: eight questions',
+    published: '2026-11-13',
+    updated: '2026-11-13',
+    lede: 'There are a lot of tools promising an edge. These questions help you find the ones that are legitimate, accurate and worth your time.',
     sections: [
       {
-        heading: 'The checklist',
-        body: ['Check each of these on your phone, not only on a computer.'],
+        heading: 'The eight questions',
+        body: ['Ask these of any tool, ours included, and expect a straight answer to each.'],
         list: [
-          'It loads in a few seconds on mobile data',
-          'Your phone number is at the top and taps to call',
-          'Your hours are correct, including holidays',
-          'Your address or service area is clear',
-          'Someone can tell what you do within five seconds',
-          'There is one obvious next step: call, book, request a quote',
-          'Prices or price ranges are shown where you can',
-          'Photos are of your real work and team',
-          'The address bar shows a lock (HTTPS)',
-          'Text is large enough to read without zooming',
-          'The contact form works and the message reaches you',
-          'Your Google listing shows the same details',
+          'What exactly does it do, and which game and version is it current for?',
+          'Is it for prep and review, or does it act during a match? (If during, walk away.)',
+          'Does it follow the game publisher\'s rules and my league\'s rules?',
+          'What happens to my demos, VODs and data? Is it used to train other models?',
+          'How accurate is it, and does the builder say where it fails?',
+          'Can I try it free, and cancel any time?',
+          'What does it cost once I use it every week?',
+          'Who made it, and will they answer when something breaks?',
         ],
       },
       {
-        heading: 'If you fail more than a few',
+        heading: 'Stay on the right side of the rules',
         body: [
-          'Most of these are quick fixes. If several are out of reach, such as speed or mobile layout, that is usually a sign the site was built on a heavy template or page builder, and a rebuild may serve you better than patching.',
+          'Game publishers and leagues set what is allowed. Anything that reads the game in real time, overlays hidden information or automates inputs risks your account. Stick to tools that work on footage and data after the fact, and check your league\'s rules if you are unsure.',
         ],
       },
       {
-        heading: 'Test your contact form',
-        body: [
-          'Once a month, send yourself a message through the form. Contact forms quietly break more often than anything else, and a broken form costs you customers without any warning.',
-        ],
+        heading: 'Test on your own games',
+        body: ['Run the tool on five of your own recent games. Count how many of its notes you agree with after watching the moment. That number matters more than any demo.'],
       },
     ],
     faqs: [
-      {
-        question: 'How often should I update my website?',
-        answer:
-          'Check hours and offers whenever they change, and review the whole site at least twice a year.',
-      },
-      {
-        question: 'How do I check my site speed?',
-        answer:
-          'Open it on your phone with wifi off. If it takes more than a few seconds to be usable, visitors are likely leaving.',
-      },
+      { question: 'Is a tool that overlays info during matches okay?', answer: 'Often not. Anything that gives live information or automates play can break the game\'s rules and get accounts banned. Circuit11 does not make tools that act during a match.' },
+      { question: 'How fresh does a tool need to be?', answer: 'Games patch often and metas move. Look for a tool that states which game version it was last updated for.' },
     ],
-    services: ['web-design', 'website-care'],
-  },
-  {
-    slug: 'do-i-need-a-website-if-i-have-a-facebook-page',
-    title: 'Do I Need a Website If I Have a Facebook Page?',
-    description:
-      'Facebook and Instagram are useful, but they are not a website. What a website does that a social page cannot, and when a page alone is enough for a small business.',
-    h1: 'Do I need a website if I have a Facebook page?',
-    published: '2026-11-09',
-    updated: '2026-11-09',
-    lede: 'A social page is a good start. For most businesses, a website adds the things a feed cannot: control, clarity and a place that shows up when people search.',
-    sections: [
-      {
-        heading: 'What a social page does well',
-        body: [
-          'It is free, easy to update and good for reaching people who already follow you. Photos, news and quick replies fit it well.',
-        ],
-      },
-      {
-        heading: 'What a website does that a page cannot',
-        body: ['Social platforms change their rules, hide posts and sometimes lock accounts. A website is yours.'],
-        list: [
-          'It is found by people searching who do not use that platform',
-          'Your hours, prices and services stay in one place, not buried in a feed',
-          'You control the design, wording and what visitors do next',
-          'It works for people without an account',
-          'It builds trust, since a real site signals a real business',
-        ],
-      },
-      {
-        heading: 'When a page alone may be enough',
-        body: [
-          'If you are brand new, have a tiny side business, or sell only to people who already know you, a page may be enough for now. Revisit it when customers start asking for details you keep repeating, or when you want strangers to find you.',
-        ],
-      },
-      {
-        heading: 'Use both',
-        body: [
-          'The best setup is simple: your website holds the facts, and social media brings people to it. Link each to the other.',
-        ],
-      },
-    ],
-    faqs: [
-      {
-        question: 'Will a website help me show up on Google?',
-        answer:
-          'It helps, along with an accurate Google Business Profile and reviews. A page on a social platform rarely ranks as well for local searches.',
-      },
-      {
-        question: 'Can I use my Facebook content on the website?',
-        answer:
-          'Yes. Photos and updates you own can be reused, and we can show recent posts on your site where it makes sense.',
-      },
-    ],
-    services: ['web-design', 'local-seo'],
+    listings: ['circuit11-ai'],
   },
 ];
