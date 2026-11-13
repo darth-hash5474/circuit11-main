@@ -92,12 +92,6 @@ export const PAGES: Record<string, PageConfig> = {
     description: 'Your payment was successful. Thank you for choosing Circuit11.',
     noindex: true,
   },
-  '/dashboard': {
-    title: 'Dashboard | Circuit11',
-    description: 'Private operator dashboard.',
-    noindex: true,
-    minimal: true,
-  },
   404: {
     title: 'Page Not Found | Circuit11',
     description: "The page you're looking for doesn't exist. Head back to Circuit11's homepage.",

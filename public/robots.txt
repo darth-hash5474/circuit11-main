@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /dashboard
 
 Sitemap: https://circuit11.com/sitemap.xml

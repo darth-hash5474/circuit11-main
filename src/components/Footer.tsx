@@ -34,7 +34,6 @@ export default function Footer() {
           <Link to="/guides" className="footer-link-light">Guides</Link>
           <Link to="/faq" className="footer-link-light">FAQ</Link>
           <Link to="/contact" className="footer-link-light">Support</Link>
-          <Link to="/dashboard" rel="nofollow" className="footer-link-light opacity-60">Operator</Link>
         </div>
         <p className="mt-4 text-sm text-ink-700">&copy; <time dateTime="2026">2026</time> Circuit11.</p>
         <p className="mt-2 max-w-3xl text-xs text-ink-600">

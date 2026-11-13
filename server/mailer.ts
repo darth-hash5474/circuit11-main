@@ -1,4 +1,4 @@
-// Sends the sign-in codes and security notices. Resend in production; the console in development.
+// Sends the new-order notices. Resend in production; the console in development.
 import type { Config } from './config.ts';
 
 export interface Mail {
@@ -30,7 +30,7 @@ export class ResendMailer implements Mailer {
   }
 }
 
-/** Development only: prints the email so you can copy the code. Never used when NODE_ENV=production. */
+/** Development only: prints the email. Never used when NODE_ENV=production. */
 export class ConsoleMailer implements Mailer {
   async send(mail: Mail): Promise<void> {
     console.log(`\n--- email to ${mail.to}: ${mail.subject}\n${mail.text}\n---\n`);

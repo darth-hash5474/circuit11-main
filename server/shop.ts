@@ -185,22 +185,16 @@ export class Shop {
       }
       return true;
     });
-    if (notify && this.mailer && this.config.operatorEmail) {
+    if (notify && this.mailer && this.config.orderEmail) {
       const n = notify as { email: string; name: string; amount: number; items: string };
       await this.mailer
         .send({
-          to: this.config.operatorEmail,
+          to: this.config.orderEmail,
           subject: `New order: $${(n.amount / 100).toFixed(2)}`,
           text: `A customer paid.\n\nCustomer: ${n.name || '(no name)'} <${n.email || 'no email'}>\nTotal today: $${(n.amount / 100).toFixed(2)}\nItems: ${n.items || '(unknown)'}\n\nOpen the Stripe dashboard for the full receipt.`,
         })
         .catch((err: unknown) => console.error('Order email failed', err)); // the order is saved either way
     }
     return { handled };
-  }
-
-  async orders(limit = 50): Promise<Record<string, unknown>[]> {
-    if (!this.db) return [];
-    const r = await this.db.query('SELECT id, stripe_session_id, email, name, mode, amount_cents, status, items, created_at FROM orders ORDER BY id DESC LIMIT $1', [limit]);
-    return r.rows;
   }
 }

@@ -8,7 +8,6 @@ import Contact from './pages/Contact';
 import Success from './pages/Success';
 import Cart from './pages/Cart';
 import NotFound from './pages/NotFound';
-import Dashboard from './pages/Dashboard';
 import { ListingPage, BotsHub } from './pages/Bots';
 import { GamePage, GamesHub } from './pages/Games';
 import { GuidePage, GuidesHub } from './pages/seo/Pages';
@@ -35,7 +34,6 @@ export default function App() {
         </Route>
         <Route element={<MinimalLayout />}>
           <Route path="/success" element={<Success />} />
-          <Route path="/dashboard" element={<Dashboard />} />
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>

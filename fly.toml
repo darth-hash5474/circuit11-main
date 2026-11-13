@@ -1,9 +1,7 @@
 # Circuit11 marketing site (circuit11.com).
 # Secrets (set with `fly secrets set`, never committed):
 #   Contact form:  RESEND_API_KEY, RESEND_FROM (CONTACT_TO is below)
-#   Dashboard login (all five of these plus the two above must be set, or the dashboard stays OFF and only the site runs):
-#                  DATABASE_URL, DATA_KEY, OPERATOR_EMAIL
-#   Optional:      SSO_APPS (JSON of apps you can open from the dashboard), KEY_TTL_DAYS (default 20)
+#   Orders:        DATABASE_URL (there is no dashboard or sign-in any more)
 app = "devforgeict"
 primary_region = "dfw"
 

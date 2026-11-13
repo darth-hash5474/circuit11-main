@@ -1,9 +1,9 @@
 # Circuit11 site on Render (replaces fly.toml). Create it with: Render dashboard > New > Blueprint > pick this repo.
 # Secrets marked `sync: false` are asked for once in the dashboard and never stored in git. Same names as before:
 #   Contact form:  RESEND_API_KEY, RESEND_FROM
-#   Dashboard:     DATABASE_URL (Neon), DATA_KEY, OPERATOR_EMAIL   (all of these plus the two above, or the dashboard stays OFF)
+#   Orders:        DATABASE_URL (Neon). ORDER_EMAIL is where new-order notices go (optional; OPERATOR_EMAIL still works).
+#                  There is no dashboard or sign-in, so DATA_KEY, SSO_APPS and KEY_TTL_DAYS are no longer used and can be deleted.
 #   Checkout:      STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET
-#   Optional:      SSO_APPS, KEY_TTL_DAYS
 services:
   - type: web
     name: circuit11
@@ -22,8 +22,6 @@ services:
         value: www.circuit11.com,devforgeict.com,www.devforgeict.com,prairiewebstudio.com,www.prairiewebstudio.com
       - key: CONTACT_TO
         value: contact@circuit11.com
-      - key: COOKIE_SECURE
-        value: "1"
       # Rate limits need the visitor's real address. Cloudflare (in front of Render) sets cf-connecting-ip on every request.
       # CHECK THIS after the first deploy: if the header is missing the server falls back to the proxy's address, and every
       # visitor shares one rate-limit bucket (the contact form would block everyone after 5 messages an hour).
@@ -38,9 +36,7 @@ services:
         sync: false
       - key: DATABASE_URL
         sync: false
-      - key: DATA_KEY
-        sync: false
-      - key: OPERATOR_EMAIL
+      - key: ORDER_EMAIL
         sync: false
       - key: STRIPE_SECRET_KEY
         sync: false

@@ -119,39 +119,26 @@ test('the contact form rate limit uses the address Fly reports when behind the p
   assert.equal((await post(app, form, { 'fly-client-ip': '2.2.2.2', 'x-forwarded-for': '1.1.1.1' })).status, 200);
 });
 
-test('without the dashboard settings the site and contact form still run, and the dashboard says it is off', async () => {
+test('the contact form and health check need no database or sign-in', async () => {
   const sent = stubResend();
-  const app = createApp({ config: testConfig({ resendKey: 'rk', resendFrom: 'hi@circuit11.com' }), auth: null, links: null });
+  const app = createApp({ config: testConfig({ resendKey: 'rk', resendFrom: 'hi@circuit11.com', ordersEnabled: false }) });
   assert.equal((await app.request('/healthz')).status, 200);
   assert.equal((await post(app, form)).status, 200);
   assert.equal(sent.length, 2);
-  for (const path of ['/api/auth/me', '/api/links', '/api/auth/email', '/api/nope']) {
-    const res = await app.request(path, { method: path.endsWith('email') ? 'POST' : 'GET', headers: { 'x-requested-with': 'prairie-dashboard' } });
-    assert.equal(res.status, 503, path);
-  }
+  assert.equal((await app.request('/api/nope')).status, 404);
 });
 
-test('production without dashboard settings switches the dashboard off instead of crashing', () => {
-  const config = loadConfig({ NODE_ENV: 'production', RESEND_API_KEY: 'k', RESEND_FROM: 'a@b.co' }, '/tmp');
-  assert.equal(config.dashboardEnabled, false);
-  assert.deepEqual(config.dashboardMissing, ['DATABASE_URL', 'DATA_KEY', 'OPERATOR_EMAIL']);
+test('production without a database switches order recording off instead of crashing', () => {
+  const config = loadConfig({ NODE_ENV: 'production' }, '/tmp');
+  assert.equal(config.ordersEnabled, false);
   assert.equal(config.host, '0.0.0.0');
 });
 
-test('production with everything set turns the dashboard on', () => {
-  const config = loadConfig(
-    {
-      NODE_ENV: 'production',
-      DATABASE_URL: 'postgres://x',
-      DATA_KEY: Buffer.alloc(32, 1).toString('base64'),
-      OPERATOR_EMAIL: 'Me@Example.com',
-      RESEND_API_KEY: 'k',
-      RESEND_FROM: 'a@b.co',
-    },
-    '/tmp'
-  );
-  assert.equal(config.dashboardEnabled, true);
-  assert.equal(config.operatorEmail, 'me@example.com');
+test('production with a database turns order recording on, and reads the order email', () => {
+  const config = loadConfig({ NODE_ENV: 'production', DATABASE_URL: 'postgres://x', OPERATOR_EMAIL: 'Me@Example.com' }, '/tmp');
+  assert.equal(config.ordersEnabled, true);
+  assert.equal(config.orderEmail, 'me@example.com');
+  assert.equal(loadConfig({ NODE_ENV: 'production', ORDER_EMAIL: 'a@b.co', OPERATOR_EMAIL: 'old@b.co' }, '/tmp').orderEmail, 'a@b.co');
 });
 
 test('production adds HSTS, and every response carries the security headers', async () => {
@@ -163,28 +150,9 @@ test('production adds HSTS, and every response carries the security headers', as
 
 test('responses are gzipped when the browser asks', async () => {
   const { app } = await makeWorld();
-  const res = await app.request('/api/links', { headers: { 'accept-encoding': 'gzip' } });
-  assert.ok(res.status === 401);
+  const res = await app.request('/api/nope', { headers: { 'accept-encoding': 'gzip' } });
+  assert.equal(res.status, 404);
   assert.equal(res.headers.get('content-encoding'), 'gzip');
-});
-
-test('a bad SSO_APPS value never stops the server from loading its config', () => {
-  const good = 'a'.repeat(32);
-  const base = { NODE_ENV: 'production' };
-  // The shell often strips the quotes, which leaves something that is not JSON.
-  const stripped = loadConfig({ ...base, SSO_APPS: '{portal:{url:https://p.example/sso,secret:x}}' }, '/tmp');
-  assert.deepEqual(stripped.ssoApps, {});
-  assert.match(stripped.ssoWarnings[0] ?? '', /not valid JSON/);
-  // One bad entry is skipped, the good one is kept.
-  const mixed = loadConfig(
-    { ...base, SSO_APPS: JSON.stringify({ ok: { url: 'https://o.example/sso', secret: good }, short: { url: 'https://s.example/sso', secret: 'x' }, plain: { url: 'http://p.example', secret: good } }) },
-    '/tmp',
-  );
-  assert.deepEqual(Object.keys(mixed.ssoApps), ['ok']);
-  assert.equal(mixed.ssoWarnings.length, 2);
-  for (const odd of ['[]', '"text"', 'null', '{"x":null}']) {
-    assert.doesNotThrow(() => loadConfig({ ...base, SSO_APPS: odd }, '/tmp'), odd);
-  }
 });
 
 // ------------------------------------------------------------------------- tools.circuit11.com
@@ -205,7 +173,7 @@ async function toolsWorld(reply: () => Response) {
     });
     return reply();
   };
-  const app = createApp({ config: world.config, auth: world.auth, links: world.links, toolsForward });
+  const app = createApp({ config: world.config, toolsForward });
   return { app, hits };
 }
 

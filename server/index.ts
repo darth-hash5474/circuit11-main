@@ -1,9 +1,7 @@
-// Starts the site and the operator API as one Node process:  npm run build && npm start
+// Starts the site, checkout and webhook as one Node process:  npm run build && npm start
 import { serve } from '@hono/node-server';
 import { createApp } from './app.ts';
-import { Auth } from './auth.ts';
 import { loadConfig } from './config.ts';
-import { Links } from './links.ts';
 import { makeMailer } from './mailer.ts';
 import { Shop } from './shop.ts';
 import { migrate } from './migrations.ts';
@@ -11,28 +9,22 @@ import { openDb } from './open-db.ts';
 
 const config = loadConfig();
 let db: Awaited<ReturnType<typeof openDb>> | null = null;
-let auth: Auth | null = null;
-let links: Links | null = null;
 let shop: Shop | undefined;
-for (const warning of config.ssoWarnings) console.error(warning);
 
-if (config.dashboardEnabled) {
+if (config.ordersEnabled) {
+  // Orders: the Stripe webhook saves each paid checkout here. There is no sign-in or dashboard.
   db = await openDb(config);
   await migrate(db);
-  const mailer = makeMailer(config);
-  auth = new Auth(db, config, mailer);
-  shop = new Shop({ db, config, mailer });
-  await auth.ensureOperator();
-  links = new Links(db);
-  await links.seedDefaults();
+  const canEmail = Boolean(config.resendKey && config.resendFrom) || !config.production;
+  shop = new Shop({ db, config, mailer: canEmail ? makeMailer(config) : null });
 } else {
-  // The public site and the contact form do not depend on any of this, so they keep running.
-  console.warn(`Dashboard is OFF. Set these to turn it on: ${config.dashboardMissing.join(', ')}`);
+  // The public site, checkout and contact form do not depend on the database, so they keep running.
+  console.warn('DATABASE_URL is not set: paid orders will not be recorded. Set it to turn order recording on.');
 }
 
-const app = createApp({ config, auth, links, shop });
+const app = createApp({ config, shop });
 const server = serve({ fetch: app.fetch, port: config.port, hostname: config.host }, (info) => {
-  console.log(`Circuit11 is listening on ${config.host}:${info.port} (dashboard ${config.dashboardEnabled ? 'on' : 'off'})`);
+  console.log(`Circuit11 is listening on ${config.host}:${info.port} (orders ${config.ordersEnabled ? 'on' : 'off'})`);
 });
 
 const shutdown = (): void => {

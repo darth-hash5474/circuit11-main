@@ -20,7 +20,6 @@ const ROUTES: [url: string, file: string][] = [
   ['/contact', 'contact/index.html'],
   ['/cart', 'cart/index.html'],
   ['/success', 'success/index.html'],
-  ['/dashboard', 'dashboard/index.html'],
   ['/404', '404.html'],
   ...generatedRoutes().map((r): [string, string] => [r.path, `${r.path.slice(1)}/index.html`]),
 ];

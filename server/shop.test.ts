@@ -29,7 +29,7 @@ async function shopWorld(over: { open?: boolean; key?: string } = {}) {
     return new Response(JSON.stringify({ url: 'https://checkout.stripe.com/c/pay/abc' }), { status: 200 });
   }) as typeof fetch;
   const shop = new Shop({ db: world.db, config: world.config, mailer: world.mailer, fetcher, catalog: { ...catalog, open: over.open ?? true } });
-  const app = createApp({ config: world.config, auth: world.auth, links: world.links, shop });
+  const app = createApp({ config: world.config, shop });
   return { ...world, shop, app, calls };
 }
 
@@ -109,7 +109,7 @@ const completed = (over: Record<string, unknown> = {}, id = 'evt_1') =>
   });
 const hook = (app: Parameters<typeof post>[0], body: string, header = sign(body)) => post(app, '/api/stripe/webhook', body, { 'stripe-signature': header });
 
-test('a paid checkout is saved as an order and the operator is emailed once', async () => {
+test('a paid checkout is saved as an order and the order email is sent once', async () => {
   const { app, db, mailer } = await shopWorld();
   const body = completed();
   const res = await hook(app, body);
@@ -146,11 +146,11 @@ test('a webhook with a bad signature, a missing secret, or a mangled body is ref
   assert.equal((await hook(app, 'not json')).status, 400);
   assert.equal((await db.query('SELECT 1 FROM orders')).rowCount, 0);
   const world = await makeWorld(); // no webhook secret configured
-  const noSecret = createApp({ config: world.config, auth: world.auth, links: world.links, shop: new Shop({ db: world.db, config: world.config }) });
+  const noSecret = createApp({ config: world.config, shop: new Shop({ db: world.db, config: world.config }) });
   assert.equal((await post(noSecret, '/api/stripe/webhook', body, { 'stripe-signature': sign(body) })).status, 503);
 });
 
-test('the order list is for the signed-in operator only', async () => {
+test('there is no public order list: orders are read in Stripe, never from this server', async () => {
   const { app } = await shopWorld();
-  assert.equal((await app.request('http://x/api/orders')).status, 401);
+  assert.equal((await app.request('http://x/api/orders')).status, 404);
 });

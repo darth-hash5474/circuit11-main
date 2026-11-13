@@ -4,11 +4,6 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import { createApp } from './app.ts';
-import { Auth } from './auth.ts';
-import { pgliteDb } from './db.ts';
-import { Links } from './links.ts';
-import { ConsoleMailer } from './mailer.ts';
-import { migrate } from './migrations.ts';
 import { parseRedirects } from './redirects.ts';
 import { testConfig } from './test-helpers.ts';
 
@@ -30,9 +25,7 @@ async function site() {
      '/payment https://buy.example.com/two 302', '/services.html /services 301', '/bad-status /x 999'].join('\n')
   );
   const config = testConfig({ staticDir: dist });
-  const db = await pgliteDb();
-  await migrate(db);
-  const app = createApp({ config, auth: new Auth(db, config, new ConsoleMailer()), links: new Links(db) });
+  const app = createApp({ config });
   return { app, dist };
 }
 

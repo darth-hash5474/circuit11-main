@@ -13,7 +13,7 @@ npm run preview   # serve dist/ locally (no contact form)
 npm run build:server && npm start   # the real production bundle on :8080, contact form included
 ```
 
-`npm start` needs `RESEND_API_KEY` and `RESEND_FROM` in the environment for the contact form to actually send. In production the dashboard only turns on when `DATABASE_URL`, `DATA_KEY` and `OPERATOR_EMAIL` are also set; without them the site and contact form run normally and the log says which variables are missing.
+`npm start` needs `RESEND_API_KEY` and `RESEND_FROM` in the environment for the contact form to actually send. In production, paid orders are recorded only when `DATABASE_URL` is set (without it the site, checkout and contact form still run and the log says so).
 
 ## Project layout
 
@@ -34,7 +34,7 @@ npm run build:server && npm start   # the real production bundle on :8080, conta
 | `scripts/prerender.ts` | Runs after `vite build`. Renders each route to `dist/<route>/index.html` and `dist/404.html` |
 | `public/` | Copied to `dist/` as-is: `assets/`, `_redirects`, `robots.txt`, `sitemap.xml`, `CNAME` |
 | `functions/api/contact.ts` | Contact form handler. Validates the form and sends it with Resend |
-| `server/index.ts` | The one server for the host (Render): static pages, redirects, hostnames, contact form, dashboard API |
+| `server/index.ts` | The one server for the host (Render): static pages, redirects, hostnames, contact form, checkout and the Stripe webhook |
 
 
 ## How to update content
@@ -75,9 +75,9 @@ Required environment variables (Render secrets):
 
 The site is the `circuit11` web service in `render.yaml` (a Docker service built from `Dockerfile`: `npm run build` and `npm run build:server`, shipping only `dist/` and `dist-server/`). Plain settings live in `render.yaml`; secrets are entered once in the Render dashboard.
 
-1. Render dashboard > **New > Blueprint** > pick this repo. Fill in the secrets it asks for (`RESEND_API_KEY`, `RESEND_FROM`, `DATABASE_URL`, `DATA_KEY`, `OPERATOR_EMAIL`, `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`).
+1. Render dashboard > **New > Blueprint** > pick this repo. Fill in the secrets it asks for (`RESEND_API_KEY`, `RESEND_FROM`, `DATABASE_URL`, `ORDER_EMAIL`, `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`).
 2. Service > **Settings > Deploy Hook**: copy the URL into a GitHub secret named `RENDER_DEPLOY_HOOK_URL`.
-3. Test on the `onrender.com` address first: `/healthz`, a contact-form send, and the dashboard sign-in.
+3. Test on the `onrender.com` address first: `/healthz`, a contact-form send, and a test purchase.
 4. **Verify the client-IP header** (see `render.yaml`): send the contact form 6 times from one browser; the 6th must be refused, and a different network must still get through. If everyone is blocked together, `CLIENT_IP_HEADER` is wrong.
 5. Cut over: add `circuit11.com` and `www.circuit11.com` under **Settings > Custom Domains**, change the DNS records at your registrar to what Render shows, point the Stripe webhook URL at the same domain (it doesn't change), and only then shut down the Fly app.
 
@@ -92,38 +92,12 @@ The site is the `circuit11` web service in `render.yaml` (a Docker service built
 - **Health check:** `GET /healthz`.
 - Gzip, cache headers, and basic security headers.
 
-## Operator dashboard (private)
+## No dashboard
 
-`/dashboard` is a private launchpad of links to your tools (Fly, Stripe, GitHub, Circuit11 AI operator). You can add, edit and delete links. It is served by the Node backend in `server/` (Hono + Postgres) and is not linked from the site, is `noindex`, and is disallowed in `robots.txt`.
+There is no operator dashboard, sign-in or admin API: the server only serves the site, the contact form, checkout and the Stripe webhook. Look at orders and payments in the Stripe dashboard. The webhook still saves each paid order to the database and emails `ORDER_EMAIL`.
 
-**Sign-in has three steps, and no password.**
-1. Enter your email. A one-time 8-character code is sent to `OPERATOR_EMAIL` only (any other address gets the same on-screen answer and nothing is sent). It works once, expires in 10 minutes, and five wrong guesses burn it.
-2. Enter the code. That starts a session that is still **locked** (30 minutes to finish).
-3. Enter your **access key** (`dfk_...`). That unlocks the dashboard for 12 hours.
-
-The access key is shown once when it is made and stored only as a hash. It **expires after 20 days** (`KEY_TTL_DAYS`); an open session locks the moment it expires, and the dashboard warns you from 5 days out. While unlocked you can **Rotate key**. If you lose it or it expires, **create a new one** after the emailed code. Every rotation or reset signs out all other sessions and emails a notice. Five wrong keys lock the account for 15 minutes. Because the emailed code alone is enough to reset a lost key, protect that mailbox with two-step verification.
-
-**Bridge to other apps.** Once unlocked, `SSO_APPS` lists the apps you can open with one click. The server signs a token (HMAC-SHA256, 60 seconds, single use, one secret per app, session capped at 8 hours and never past the key's expiry) and the app starts its own session. The outreach tool uses this; see its README. Each app gets its own secret.
-
-Environment (see `server/config.ts`):
-
-| Variable | Purpose |
-| --- | --- |
-| `DATABASE_URL` | Postgres/Neon connection string. If unset (dev only), an embedded database is used in `.data/` |
-| `DATA_KEY` | 32 random bytes, base64. Required in production. Generate: `openssl rand -base64 32` |
-| `OPERATOR_EMAIL` | The one address that can sign in. Required in production |
-| `RESEND_API_KEY`, `RESEND_FROM` | Send the codes and notices. Required in production. In development the code is printed to the console instead |
-| `KEY_TTL_DAYS` | Access key lifetime. Default 20 |
-| `SSO_APPS` | JSON of apps and secrets: `{"outreach":{"url":"https://devforge-outreach.fly.dev/sso","secret":"<40+ chars>"}}` |
-| `COOKIE_SECURE`, `TRUST_PROXY` | Set both to `1` behind HTTPS and a proxy |
-| `CLIENT_IP_HEADER` | With `TRUST_PROXY=1`: the one header the host sets to the real visitor address (Render: `cf-connecting-ip`). Unset keeps the old Fly behaviour |
-
-The first sign-in has no key yet, so after the code you are offered **Create your access key**. Emergency tools (run where `DATABASE_URL` is set):
-
-    npm run operator -- status            # who can sign in and when the key expires
-    npm run operator -- revoke-sessions   # sign everyone out
-    npm run operator -- revoke-key        # delete the key; the next sign-in creates a new one
-
-Run locally: `npm run build`, then `npm run start:app`. Tests: `npm test` (embedded Postgres, no setup).
-
-**Production:** `npm start` runs the same server as `npm run start:app` from a single bundle (`dist-server/server.mjs`, built by `npm run build:server`; the Dockerfile does both). The old dependency-free `server/server.ts` is gone.
+| Variable | Notes |
+|----------|-------|
+| `DATABASE_URL` | Neon Postgres. Orders are recorded only when this is set |
+| `ORDER_EMAIL` | Where new-order notices go (`OPERATOR_EMAIL` is still read if this is unset) |
+| `TRUST_PROXY`, `CLIENT_IP_HEADER` | Real visitor address for rate limits (see `render.yaml`) |
