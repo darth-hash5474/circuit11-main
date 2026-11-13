@@ -53,7 +53,7 @@ test('the health check answers ok and is never cached', async () => {
 
 test('other hostnames are redirected to the main one, keeping path and query', async () => {
   const { app } = await makeWorld();
-  for (const host of ['www.circuit11.com', 'prairiewebstudio.com']) {
+  for (const host of ['www.circuit11.com', 'devforgeict.com', 'prairiewebstudio.com']) {
     const res = await app.request('http://x/services?plan=a', { headers: { host } });
     assert.equal(res.status, 301);
     assert.equal(res.headers.get('location'), 'https://circuit11.com/services?plan=a');

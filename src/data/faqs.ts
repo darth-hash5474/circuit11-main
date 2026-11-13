@@ -16,12 +16,12 @@ export const FAQS: Faq[] = [
   {
     question: 'Do you only work with businesses in Wichita?',
     answer:
-      "No. We're based in Wichita, Kansas, but because we work over Zoom and email, we build sites, web apps and software for small businesses all over the US. Every site we build includes local SEO set up for your own town and service area.",
+      "No. Everything is done over Zoom and email, so we work with small businesses all over the US. Every site we build includes local SEO set up for your own town and service area.",
   },
   {
     question: 'Do we meet in person, or over Zoom?',
     answer:
-      "Almost always over Zoom and email. It saves you a drive, keeps our overhead (and your price) down, and puts every decision in writing. If something truly can't be handled on a screen, we can sometimes arrange an in-person meeting in Wichita, but that's the rare exception. If your business is outside Wichita, every meeting happens over Zoom with no exceptions; we don't travel for meetings.",
+      "Almost always over Zoom and email. It saves you a drive, keeps our overhead (and your price) down, and puts every decision in writing. We don't do in-person meetings or site visits, so there is no travel and nothing to schedule around.",
   },
   {
     question: 'What SEO is included with every website?',

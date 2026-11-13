@@ -87,7 +87,7 @@ fly certs add www.circuit11.com
 
 - **Clean URLs:** `/faq` serves `dist/faq/index.html`; unknown paths get `dist/404.html` with a 404.
 - **Redirects:** reads `dist/_redirects` (copied from `public/_redirects`), first matching rule wins.
-- **Old domain:** requests for any host in `REDIRECT_HOSTS` (by default `www.circuit11.com`, `prairiewebstudio.com`, `www.prairiewebstudio.com`) get a 301 to `https://circuit11.com` with the same path. Point those domains at the Fly app and add certs for them to make this work.
+- **Old domain:** requests for any host in `REDIRECT_HOSTS` (by default `www.circuit11.com`, `devforgeict.com`, `www.devforgeict.com`, `prairiewebstudio.com`, `www.prairiewebstudio.com`) get a 301 to `https://circuit11.com` with the same path. Point those domains at the Fly app and add certs for them to make this work.
 - **Contact form:** `POST /api/contact` runs `functions/api/contact.ts` unchanged.
 - **Health check:** `GET /healthz`.
 - Gzip, cache headers, and basic security headers.

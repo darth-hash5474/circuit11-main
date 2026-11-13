@@ -41,7 +41,7 @@ export function testConfig(overrides: Partial<Config> = {}): Config {
     staticDir: '/nonexistent-static-dir',
     host: '127.0.0.1',
     canonicalHost: 'circuit11.com',
-    redirectHosts: ['www.circuit11.com', 'prairiewebstudio.com'],
+    redirectHosts: ['www.circuit11.com', 'devforgeict.com', 'prairiewebstudio.com'],
     contactTo: 'inbox@example.com',
     dashboardEnabled: true,
     dashboardMissing: [],
