@@ -134,11 +134,11 @@ function generatedPage(pathname: string): PageConfig | undefined {
   const base = { orgDescription: ORG_DESCRIPTION };
 
   if (pathname === '/industries')
-    return { ...base, title: 'Websites for Kansas Industries | DevForge ICT', description: 'Websites and software for Kansas farms, salons, restaurants, contractors, auto shops, retail, wellness practices and nonprofits. See what your site needs.', graph: [crumbs([['Home', '/'], ['Industries', '/industries']])] };
+    return { ...base, title: 'Websites for Every Kind of Small Business | DevForge ICT', description: 'Websites and software for farms, salons, restaurants, contractors, auto shops, retail, wellness practices and nonprofits. See what your site needs to do.', graph: [crumbs([['Home', '/'], ['Industries', '/industries']])] };
   if (pathname === '/areas')
-    return { ...base, title: 'Web Developer Serving Wichita & All of Kansas | DevForge ICT', description: 'Websites and software for small businesses in Wichita, Newton, Hutchinson, Salina, Manhattan, Topeka, Lawrence, Dodge City, Garden City and across Kansas, by Zoom and email.', graph: [crumbs([['Home', '/'], ['Kansas', '/areas']])] };
+    return { ...base, title: 'Web Developer in Wichita & the Kansas Towns We Know Best | DevForge ICT', description: 'Based in Wichita, working by Zoom and email with small businesses anywhere. The Kansas towns we know best: Newton, Hutchinson, Salina, Manhattan, Topeka, Lawrence, Dodge City.', graph: [crumbs([['Home', '/'], ['Kansas', '/areas']])] };
   if (pathname === '/guides')
-    return { ...base, title: 'Small Business Website Guides | DevForge ICT', description: 'Plain-language guides for Kansas small businesses: what a website costs, setting up a Google Business Profile, a website checklist, and Facebook versus a website.', graph: [crumbs([['Home', '/'], ['Guides', '/guides']])] };
+    return { ...base, title: 'Small Business Website Guides | DevForge ICT', description: 'Plain-language guides for small businesses: what a website costs, setting up a Google Business Profile, a website checklist, and Facebook versus a website.', graph: [crumbs([['Home', '/'], ['Guides', '/guides']])] };
 
   if (section === 'services') {
     const s = findService(slug);

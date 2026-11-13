@@ -3,10 +3,10 @@ import type { Guide } from './types';
 export const GUIDES: Guide[] = [
   {
     slug: 'how-much-does-a-small-business-website-cost-in-kansas',
-    title: 'How Much Does a Small Business Website Cost in Kansas?',
+    title: 'How Much Does a Small Business Website Cost?',
     description:
       'What drives the price of a small business website, what to ask for in a quote, and the costs people forget, such as hosting, domains and updates. A plain-language guide.',
-    h1: 'How much does a small business website cost in Kansas?',
+    h1: 'How much does a small business website cost?',
     published: '2026-11-09',
     updated: '2026-11-09',
     lede: 'The honest answer is that it depends on what the site needs to do. Here is what actually moves the price, so you can compare quotes fairly.',

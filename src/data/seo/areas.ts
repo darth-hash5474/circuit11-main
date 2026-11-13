@@ -380,7 +380,7 @@ export const AREAS: Area[] = [
     faqs: [
       {
         question: 'Do you serve southwest Kansas?',
-        answer: 'Yes. We work remotely with businesses across Kansas, including Garden City and the surrounding region.',
+        answer: 'Yes. We work remotely with businesses anywhere, including Garden City and the surrounding region.',
       },
       {
         question: 'Can my site include Spanish?',
