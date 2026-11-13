@@ -8,7 +8,7 @@ tab of each repo) and on Fly.
 | Where | File | What it does | When it runs |
 |---|---|---|---|
 | devforgeict | `ci.yml` | Type-check, build and test | Every pull request (and reused by the deploy) |
-| devforgeict | `deploy.yml` | Tests, then `fly deploy` to Fly, then checks the live site | Every push to `main` (not docs-only changes), or by hand |
+| devforgeict | `deploy.yml` | Tests, then triggers the Render deploy hook, then checks the live site | Every push to `main` (not docs-only changes), or by hand |
 | devforgeict | `deploy-all.yml` | **Deploys all three apps**, waits, and reports each result | By hand: Actions > Deploy all > Run workflow |
 | devforgeict | `health.yml` | Checks all three live sites and shows a status table; GitHub emails you if one is down | Every 4 hours, or by hand |
 | deskflyai, devforge-outreach | `ci.yml` | Run the tests | Every pull request |
@@ -46,7 +46,8 @@ Secrets can't be created from code, so do these in your browser and terminal. Ne
 
 ## Good to know
 
-- The first push of these workflows will run `deploy.yml` on devforgeict. Until `FLY_API_TOKEN` exists it will fail at the
+- **Site on Render:** create a repository secret `RENDER_DEPLOY_HOOK_URL` in the devforgeict repo (see README > Deployment). Do not merge the Render workflow to `main` before the Render service exists and DNS points at it: until then the health check would pass against the old Fly site.
+- The first push of these workflows will run `deploy.yml` on devforgeict. Until the secret exists it will fail at the
   deploy step (harmless: nothing is deployed), and its tests also have to pass. Add the secret first to avoid a red run.
 - The health check emails the person who last edited its schedule when it fails. GitHub also pauses scheduled workflows
   after 60 days with no activity in the repo; open the Actions tab and re-enable it if that happens.

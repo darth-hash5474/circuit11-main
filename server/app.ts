@@ -49,7 +49,11 @@ export function createApp({ config, auth: maybeAuth, links: maybeLinks, toolsFor
   const checkoutLimits = new RateLimiter(20, 3600, 30); // checkout attempts, per address
 
   const clientIp = (c: Context<Env>): string => {
-    if (config.trustProxy) {
+    if (config.trustProxy && config.clientIpHeader) {
+      // Only the one header the host overwrites on every request. Anything else (X-Forwarded-For) a visitor can forge.
+      const named = c.req.header(config.clientIpHeader)?.split(',')[0]?.trim();
+      if (named) return named;
+    } else if (config.trustProxy) {
       const fly = c.req.header('fly-client-ip'); // set by Fly's proxy, so it can't be spoofed like X-Forwarded-For
       if (fly) return fly;
       const forwarded = c.req.header('x-forwarded-for')?.split(',')[0]?.trim();

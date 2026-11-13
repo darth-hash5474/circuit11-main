@@ -34,7 +34,7 @@ npm run build:server && npm start   # the real production bundle on :8080, conta
 | `scripts/prerender.ts` | Runs after `vite build`. Renders each route to `dist/<route>/index.html` and `dist/404.html` |
 | `public/` | Copied to `dist/` as-is: `assets/`, `_redirects`, `robots.txt`, `sitemap.xml`, `CNAME` |
 | `functions/api/contact.ts` | Contact form handler. Validates the form and sends it with Resend |
-| `server/index.ts` | The one server for Fly.io: static pages, redirects, hostnames, contact form, dashboard API |
+| `server/index.ts` | The one server for the host (Render): static pages, redirects, hostnames, contact form, dashboard API |
 
 
 ## How to update content
@@ -62,7 +62,7 @@ Tailwind is now compiled at build time from `tailwind.config.ts` (cyan `brand`, 
 
 `src/pages/Contact.tsx` posts JSON to `/api/contact`, which is handled by `functions/api/contact.ts`. The function validates the submission, then sends two emails through [Resend](https://resend.com): a notification to you (reply-able straight to the sender, with the topic they picked in the subject) and a best-effort confirmation to the sender. Only name, email and message are required. The `_gotcha` field is a honeypot for bots.
 
-Required environment variables (Fly secrets):
+Required environment variables (Render secrets):
 
 | Name | Type | Notes |
 |------|------|-------|
@@ -70,18 +70,19 @@ Required environment variables (Fly secrets):
 | `RESEND_FROM` | var | sender address. **Must be on a domain verified in Resend**, or every send fails |
 | `CONTACT_TO` | var | where leads go (defaults to `ggriffith@circuit11.com`) |
 
-## Deployment (Fly.io)
+## Deployment (Render)
 
-> **Automation:** pushes to `main` deploy this site after the tests pass, a *Deploy all* button deploys all three Circuit11 apps, and a health check watches them. See [docs/workflows.md](docs/workflows.md). From a terminal, `npm run deploy:all` does the same.
+> **Automation:** once `RENDER_DEPLOY_HOOK_URL` is set, pushes to `main` run the tests, trigger a Render deploy, then check `/healthz`. See [docs/workflows.md](docs/workflows.md).
 
-The app is `devforgeict` on Fly (`fly.toml`, `Dockerfile`). The Docker build runs `npm run build` and `npm run build:server`, then ships only `dist/` and `dist-server/`.
+The site is the `circuit11` web service in `render.yaml` (a Docker service built from `Dockerfile`: `npm run build` and `npm run build:server`, shipping only `dist/` and `dist-server/`). Plain settings live in `render.yaml`; secrets are entered once in the Render dashboard.
 
-```bash
-fly deploy                          # build and release
-fly secrets set RESEND_API_KEY=re_... RESEND_FROM="Circuit11 <contact@circuit11.com>"
-fly certs add circuit11.com       # then add the DNS records it prints at your registrar
-fly certs add www.circuit11.com
-```
+1. Render dashboard > **New > Blueprint** > pick this repo. Fill in the secrets it asks for (`RESEND_API_KEY`, `RESEND_FROM`, `DATABASE_URL`, `DATA_KEY`, `OPERATOR_EMAIL`, `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`).
+2. Service > **Settings > Deploy Hook**: copy the URL into a GitHub secret named `RENDER_DEPLOY_HOOK_URL`.
+3. Test on the `onrender.com` address first: `/healthz`, a contact-form send, and the dashboard sign-in.
+4. **Verify the client-IP header** (see `render.yaml`): send the contact form 6 times from one browser; the 6th must be refused, and a different network must still get through. If everyone is blocked together, `CLIENT_IP_HEADER` is wrong.
+5. Cut over: add `circuit11.com` and `www.circuit11.com` under **Settings > Custom Domains**, change the DNS records at your registrar to what Render shows, point the Stripe webhook URL at the same domain (it doesn't change), and only then shut down the Fly app.
+
+`fly.toml` stays in the repo until the cutover is done, so you can roll back by pointing DNS at Fly again; delete it afterwards.
 
 `server/index.ts` replaces what Cloudflare Pages used to do:
 
@@ -116,6 +117,7 @@ Environment (see `server/config.ts`):
 | `KEY_TTL_DAYS` | Access key lifetime. Default 20 |
 | `SSO_APPS` | JSON of apps and secrets: `{"outreach":{"url":"https://devforge-outreach.fly.dev/sso","secret":"<40+ chars>"}}` |
 | `COOKIE_SECURE`, `TRUST_PROXY` | Set both to `1` behind HTTPS and a proxy |
+| `CLIENT_IP_HEADER` | With `TRUST_PROXY=1`: the one header the host sets to the real visitor address (Render: `cf-connecting-ip`). Unset keeps the old Fly behaviour |
 
 The first sign-in has no key yet, so after the code you are offered **Create your access key**. Emergency tools (run where `DATABASE_URL` is set):
 

@@ -7,7 +7,9 @@
 //   PORT                    default 3000
 //   NODE_ENV=production     turns on Secure cookies and the production checks above
 //   COOKIE_SECURE=0|1       override the Secure-cookie default
-//   TRUST_PROXY=1           read the client address from X-Forwarded-For (only behind a proxy you control)
+//   TRUST_PROXY=1           read the client address from the proxy (only behind a proxy you control)
+//   CLIENT_IP_HEADER        with TRUST_PROXY=1: the one header your host sets to the real client address (Render: see render.yaml).
+//                           Unset = the Fly behaviour (fly-client-ip, then X-Forwarded-For).
 //   OPERATOR_EMAIL          the one address allowed to sign in. Required in production.
 //   RESEND_API_KEY          sends the sign-in codes and notices. Required in production (with RESEND_FROM).
 //   RESEND_FROM             a sender address on a domain verified with Resend, e.g. "Circuit11 <login@circuit11.com>"
@@ -34,6 +36,8 @@ export interface Config {
   dataKey: Buffer;
   cookieSecure: boolean;
   trustProxy: boolean;
+  /** Lower-case name of the header that carries the real client address, or '' for the legacy Fly behaviour. */
+  clientIpHeader: string;
   operatorEmail: string;
   resendKey: string;
   resendFrom: string;
@@ -129,6 +133,7 @@ export function loadConfig(env: Env = process.env, root: string = process.cwd())
     dataKey,
     cookieSecure: (env.COOKIE_SECURE ?? secureDefault) === '1',
     trustProxy: env.TRUST_PROXY === '1',
+    clientIpHeader: (env.CLIENT_IP_HEADER ?? '').trim().toLowerCase(),
     operatorEmail,
     resendKey: env.RESEND_API_KEY?.trim() ?? '',
     resendFrom: env.RESEND_FROM?.trim() ?? '',

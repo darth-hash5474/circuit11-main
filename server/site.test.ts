@@ -301,3 +301,12 @@ test('every response blocks framing and plugins with a content security policy',
   assert.match(csp, /frame-ancestors 'none'/);
   assert.match(csp, /object-src 'none'/);
 });
+
+test('with CLIENT_IP_HEADER set, only that header picks the rate-limit address', async () => {
+  stubResend();
+  const { app } = await makeWorld({ trustProxy: true, clientIpHeader: 'cf-connecting-ip', resendKey: 'rk', resendFrom: 'hi@circuit11.com' });
+  for (let i = 0; i < 5; i++) assert.equal((await post(app, form, { 'cf-connecting-ip': '1.1.1.1' })).status, 200);
+  assert.equal((await post(app, form, { 'cf-connecting-ip': '1.1.1.1' })).status, 429);
+  // Forged Fly and forwarded headers change nothing: the limit follows the trusted header.
+  assert.equal((await post(app, form, { 'cf-connecting-ip': '1.1.1.1', 'fly-client-ip': '9.9.9.9', 'x-forwarded-for': '8.8.8.8' })).status, 429);
+});

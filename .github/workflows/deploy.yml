@@ -1,7 +1,7 @@
-# Deploy circuit11.com to Fly when `main` changes, but only after the tests pass. Can also be run by hand from the
+# Deploy circuit11.com to Render when `main` changes, but only after the tests pass. Can also be run by hand from the
 # Actions tab ("Run workflow") and is reused by deploy-all.yml. Docs-only changes don't trigger a deploy.
 #
-# One-time setup: add a repository secret named FLY_API_TOKEN (see docs/workflows.md).
+# One-time setup: add a repository secret named RENDER_DEPLOY_HOOK_URL (Render > the service > Settings > Deploy Hook).
 name: Deploy
 
 on:
@@ -36,10 +36,10 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: superfly/flyctl-actions/setup-flyctl@fc53c09e1bc3be6f54706524e3b82c4f462f77be # 1.5
-      - name: Deploy to Fly
-        run: flyctl deploy --remote-only -a devforgeict
+      - name: Deploy to Render
+        run: curl --fail --silent --show-error -X POST "$RENDER_DEPLOY_HOOK_URL" > /dev/null
         env:
-          FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
+          RENDER_DEPLOY_HOOK_URL: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
+      # Render keeps serving the old version until the new one is healthy, so give the build time, then check the site.
       - name: Check the live site answers
-        run: curl --fail --silent --show-error --retry 6 --retry-delay 10 --retry-all-errors https://circuit11.com/healthz
+        run: sleep 120 && curl --fail --silent --show-error --retry 10 --retry-delay 15 --retry-all-errors https://circuit11.com/healthz

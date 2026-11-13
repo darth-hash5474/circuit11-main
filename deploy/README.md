@@ -22,7 +22,7 @@ calls: we reply by email within one business day.
 2. **Put it online** in Circuit11 AI ("Put it on my website") and allow **circuit11.com** (it covers www too). Copy the
    site key that starts with `pk_`.
 
-3. **Show it on the site.** Paste the key into `DESKFLYAI_WIDGET_KEY` in `src/site.ts`, then `fly deploy -a devforgeict`.
+3. **Show it on the site.** Paste the key into `DESKFLYAI_WIDGET_KEY` in `src/site.ts`, then push to `main` (the deploy workflow ships it).
    The key is public by design: it only answers the websites you allowed. Leave it empty and no bubble is shown.
 
 4. **Add your links** (optional, but they turn visitors into customers): in the Circuit11 AI workshop open Forge's Info and add a
