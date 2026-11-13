@@ -18,7 +18,7 @@ function KansasChart() {
   const h = 12 + 3 * SY + 12;
   const pts = OUTLINE.map(([lo, la]) => `${px(lo).toFixed(1)},${py(la).toFixed(1)}`).join(' ');
   return (
-    <svg viewBox={`0 0 ${w.toFixed(0)} ${h.toFixed(0)}`} role="img" aria-label="Map of Kansas showing the towns we serve" className="w-full">
+    <svg viewBox={`0 0 ${w.toFixed(0)} ${h.toFixed(0)}`} role="img" aria-label="Map of Kansas, our home state, showing the towns we know best" className="w-full">
       <polygon points={pts} fill="#0d2f20" stroke="#4fcb85" strokeWidth="1.5" />
       {AREAS.filter((a) => !a.group).map((a) => (
         <Link key={a.slug} to={areaPath(a.slug)} aria-label={`${a.name}, Kansas`}>
@@ -57,10 +57,10 @@ export default function Home() {
         <div className="container-site grid gap-10 px-4 py-14 sm:px-6 sm:py-20 lg:grid-cols-5 lg:px-8">
           <div className="lg:col-span-3">
             <h1 id="hero-heading" className="text-4xl font-bold leading-tight tracking-tight text-white sm:text-5xl">
-              Web developer and software studio in Wichita, Kansas
+              Websites, add-ons and software for small businesses, built in Wichita, Kansas
             </h1>
             <p className="mt-6 max-w-xl text-lg text-ink-800">
-              We build fast websites, booking tools and custom software for the farms, shops, salons, restaurants and trades that keep Kansas running. Owned by a small business owner, for small business owners.
+              We build fast websites, booking tools and software for the shops, salons, restaurants, trades and farms that keep their towns running, wherever those towns are. We are a small business too, so we keep it plain: posted prices, no jargon, and a real person who answers.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link to="/contact" className="btn-primary bg-signal-400 text-[#1a1204] hover:bg-signal-300">Book a free call</Link>
@@ -134,11 +134,11 @@ export default function Home() {
       <section className="section-pad pt-0" aria-labelledby="ks-h">
         <div className="container-site grid items-center gap-10 lg:grid-cols-2">
           <div>
-            <h2 id="ks-h" className="text-3xl font-bold tracking-tight text-ink-950">Based in Wichita, working across Kansas</h2>
+            <h2 id="ks-h" className="text-3xl font-bold tracking-tight text-ink-950">Based in Wichita, working with you wherever you are</h2>
             <p className="mt-4 text-ink-700">
-              Most of our clients never meet us in person. We work by Zoom, phone and email, so a farm near Dodge City gets the same service as a salon in Wichita.
+              Most of our clients never meet us in person. We work by Zoom, phone and email, so a plumber in Phoenix gets the same service as a salon down the street from us in Wichita.
             </p>
-            <p className="mt-4"><Link to="/areas" className="text-link">See every town we serve</Link></p>
+            <p className="mt-4"><Link to="/areas" className="text-link">See the Kansas towns we know best</Link></p>
           </div>
           <KansasChart />
         </div>

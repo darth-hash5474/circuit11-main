@@ -8,7 +8,7 @@ export const EMAIL = 'ggriffith@devforgeict.com';
 
 // Social share image (Open Graph / Twitter) and the logo-style image in JSON-LD.
 export const SHARE_IMAGE = '/assets/og-devforge.png';
-export const SHARE_IMAGE_ALT = 'DevForge ICT: websites, web apps & software for local businesses. Wichita, KS.';
+export const SHARE_IMAGE_ALT = 'DevForge ICT: websites, web apps & software for small businesses. Based in Wichita, KS.';
 
 // DeskFlyAI is our own AI assistant software. The site links to it directly.
 export const DESKFLYAI_URL = 'https://deskflyai.com';

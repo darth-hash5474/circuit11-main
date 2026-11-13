@@ -14,7 +14,7 @@ const INDEX_ROBOTS = 'index, follow, max-image-preview:large, max-snippet:-1, ma
 const NOINDEX_ROBOTS = 'noindex, nofollow';
 
 const ORG_DESCRIPTION =
-  'DevForge ICT is a Wichita, KS web studio and software company. We build fast, affordable websites and custom web applications for Kansas small businesses, and we make DeskFlyAI, an AI assistant that answers customer questions on your website.';
+  'DevForge ICT is a Wichita, KS tech shop. We build fast, affordable websites and custom web applications for small businesses anywhere in the US, and we make DeskFlyAI, an AI assistant that answers customer questions on your website.';
 
 export type PageConfig = {
   title: string;
@@ -40,49 +40,49 @@ export type HeadTag = {
 
 export const PAGES: Record<string, PageConfig> = {
   '/': {
-    title: 'Web Design, Web Apps & Business Software | Wichita, KS',
+    title: 'Websites, Web Apps & Software for Small Business | DevForge ICT',
     description:
-      'DevForge ICT builds fast, affordable websites and custom web applications for Wichita and Kansas small businesses, and makes DeskFlyAI, an AI assistant for your website. Honest pricing, meetings over Zoom.',
-    ogTitle: 'DevForge ICT — Wichita Web Design, Web Apps & Software',
+      'DevForge ICT is a Wichita, KS tech shop. We build fast websites and web apps for small businesses anywhere in the US, plus DeskFlyAI, an AI assistant. Posted prices.',
+    ogTitle: 'DevForge ICT: Websites & Software for Small Business',
     ogDescription:
-      'Custom websites and web apps you own, plus ready-made software for Kansas small businesses. Quick to load, easy to find on Google, and priced for Main Street.',
+      'Websites and web apps you own, plus an AI assistant for your site. Quick to load, easy to find on Google, priced in plain sight. A Wichita tech shop that works with you anywhere.',
     orgDescription: ORG_DESCRIPTION,
   },
   '/services': {
-    title: 'Services — Websites, Web Apps & Software | Wichita, KS',
+    title: 'Services: Websites, Web Apps & Software | DevForge ICT',
     description:
-      'Simple Sites for getting found, Multi-Layer Sites (custom web apps with logins, payments & dashboards), and DeskFlyAI, our AI website assistant, for Wichita & Kansas businesses. Compare them and see live demos.',
-    ogTitle: 'Services — Wichita, KS | DevForge ICT',
+      'Simple Sites for getting found, Multi-Layer Sites (web apps with logins and payments), and DeskFlyAI, our AI website assistant, for small businesses anywhere. Compare them.',
+    ogTitle: 'Services: Websites, Web Apps & Software | DevForge ICT',
     ogDescription:
       'Simple Sites for getting found, Multi-Layer Sites for logins, payments & bookings, and ready-made software. Compare them side by side.',
     orgDescription: ORG_DESCRIPTION,
   },
   '/ai-assistant': {
-    title: 'DeskFlyAI AI Assistant for Small Business Websites | Wichita, KS',
+    title: 'DeskFlyAI: An AI Assistant for Small Business Websites | DevForge ICT',
     description:
-      'DeskFlyAI is an AI assistant for small-business websites, made in Wichita by DevForge ICT. It answers customer questions from your info and hands tricky ones to you. Free to try. Early access, still being built.',
+      'DeskFlyAI is an AI assistant for small-business websites, made in Wichita by DevForge ICT. It answers customer questions from your info and hands tricky ones to you.',
     ogTitle: 'DeskFlyAI — Let Your Website Answer the Easy Questions',
     ogDescription:
       'An AI assistant for small-business websites, made in Wichita. Answers from your info, always says it\'s an AI, and hands tricky questions to you. Free to try.',
     orgDescription: ORG_DESCRIPTION,
   },
   '/faq': {
-    title: 'Web Design & Software FAQ | Wichita, KS',
+    title: 'Web Design & Software FAQ | DevForge ICT',
     description:
-      'Answers to common questions about DevForge ICT — timelines, Zoom meetings, ownership, local SEO, and our DeskFlyAI AI assistant — for Wichita and Kansas businesses.',
-    ogTitle: 'FAQ — Wichita, KS | DevForge ICT',
+      'Answers to common questions about DevForge ICT: timelines, Zoom meetings, ownership, local SEO, and our DeskFlyAI AI assistant, for small businesses anywhere in the US.',
+    ogTitle: 'FAQ | DevForge ICT',
     ogDescription:
-      'Common questions about our websites, web apps, software, and how we work with Wichita and Kansas businesses.',
+      'Common questions about our websites, web apps and software, and how we work with small businesses by Zoom and email.',
     orgDescription: ORG_DESCRIPTION,
     faq: true,
   },
   '/contact': {
-    title: 'Contact Us | Wichita, KS',
+    title: 'Contact DevForge ICT | Wichita, KS',
     description:
-      'Get in touch with DevForge ICT for a free website or web app quote, or questions about DeskFlyAI. Serving Wichita and all of Kansas over Zoom and email. We respond within one business day.',
-    ogTitle: 'Contact — Wichita, KS | DevForge ICT',
+      'Get in touch with DevForge ICT for a free website or web app quote, or questions about DeskFlyAI. We work with small businesses anywhere in the US by Zoom and email.',
+    ogTitle: 'Contact | DevForge ICT',
     ogDescription:
-      'Need a website, a custom web app, or help answering customer questions? Serving Wichita and all of Kansas over Zoom and email. We respond within one business day.',
+      'Need a website, a web app, or help answering customer questions? We work with small businesses anywhere in the US by Zoom and email, and we answer fast.',
     orgDescription: ORG_DESCRIPTION,
   },
   '/success': {

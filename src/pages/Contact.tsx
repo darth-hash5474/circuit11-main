@@ -98,7 +98,7 @@ export default function Contact() {
                   </>
                 }
               >
-                <p className="text-ink-600">Based in Wichita, serving businesses across Kansas. Meetings over Zoom.</p>
+                <p className="text-ink-600">Based in Wichita, Kansas. We work with small businesses anywhere in the US, by Zoom, phone and email.</p>
               </InfoItem>
               <InfoItem
                 title="Business Hours"

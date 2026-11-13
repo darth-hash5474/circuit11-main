@@ -16,7 +16,7 @@ export const FAQS: Faq[] = [
   {
     question: 'Do you only work with businesses in Wichita?',
     answer:
-      "No. We're based in Wichita, but because we work over Zoom and email, we build sites, web apps, and software for businesses all across Kansas and beyond. Every site we build includes local SEO set up for your own town and service area.",
+      "No. We're based in Wichita, Kansas, but because we work over Zoom and email, we build sites, web apps and software for small businesses all over the US. Every site we build includes local SEO set up for your own town and service area.",
   },
   {
     question: 'Do we meet in person, or over Zoom?',
