@@ -93,8 +93,8 @@ export const PAGES: Record<string, PageConfig> = {
     noindex: true,
   },
   404: {
-    title: 'Page Not Found | Circuit11',
-    description: "The page you're looking for doesn't exist. Head back to Circuit11's homepage.",
+    title: 'Out of Bounds (404) | Circuit11',
+    description: "That page doesn't exist. Respawn at Circuit11's homepage or check out the bots.",
     noindex: true,
     minimal: true,
   },
