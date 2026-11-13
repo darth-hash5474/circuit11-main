@@ -26,7 +26,7 @@ export function MinimalLayout() {
     <>
       <SkipLink />
       <div className="flex min-h-screen flex-col">
-        <header className="border-b border-ink-100/80 bg-white">
+        <header className="border-b border-ink-100/80 bg-ink-100">
           <div className="container-site flex h-16 items-center justify-center px-4 sm:px-6 lg:px-8">
             <Logo />
           </div>
@@ -38,7 +38,7 @@ export function MinimalLayout() {
           </div>
         </main>
 
-        <footer className="border-t border-ink-100 bg-white py-6">
+        <footer className="border-t border-ink-100 bg-ink-100 py-6">
           <p className="text-center text-sm text-ink-500">
             &copy; <span suppressHydrationWarning>{new Date().getFullYear()}</span> DevForge ICT. All rights reserved.
           </p>

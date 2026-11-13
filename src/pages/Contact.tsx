@@ -8,7 +8,7 @@ function Required() {
   return (
     <>
       {' '}
-      <span className="text-brand-800" aria-hidden="true">*</span>
+      <span className="text-brand-300" aria-hidden="true">*</span>
       <span className="sr-only"> (required)</span>
     </>
   );
@@ -23,7 +23,7 @@ type InfoItemProps = {
 function InfoItem({ icon, title, children }: InfoItemProps) {
   return (
     <div className="flex items-start gap-4">
-      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-brand-800" aria-hidden="true">
+      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand-900/50 text-brand-300" aria-hidden="true">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">{icon}</svg>
       </span>
       <div>
@@ -132,7 +132,7 @@ export default function Contact() {
               </div>
             )}
 
-            <div ref={successRef} className="card border-brand-300 bg-brand-50 text-center" role="status" aria-live="polite" hidden={status !== 'success'}>
+            <div ref={successRef} className="card border-brand-700 bg-brand-900/50 text-center" role="status" aria-live="polite" hidden={status !== 'success'}>
               <p className="text-lg font-semibold text-ink-900">Got it — thank you!</p>
               <p className="mt-2 text-lg text-ink-600">I'll get back to you within one business day, usually by email, to set up a Zoom call about your project.</p>
             </div>

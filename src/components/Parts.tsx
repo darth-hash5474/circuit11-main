@@ -20,13 +20,13 @@ export function PageHeader({ trail, h1, lede }: { trail: [string, string?][]; h1
   return (
     <section className="band-navy">
       <div className="container-site px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
-        <div className="[&_a]:text-brand-200 [&_*]:text-ink-300">
+        <div className="[&_a]:text-brand-200 [&_*]:text-ink-700">
           <Breadcrumbs trail={trail} />
         </div>
         <h1 className="mt-6 max-w-3xl text-3xl font-bold tracking-tight text-white sm:text-5xl">{h1}</h1>
-        <p className="mt-5 max-w-2xl text-lg text-ink-200">{lede}</p>
+        <p className="mt-5 max-w-2xl text-lg text-ink-800">{lede}</p>
         <div className="mt-8 flex flex-wrap gap-3">
-          <Link to="/contact" className="btn-primary bg-signal-400 text-ink-950 hover:bg-signal-300">Book a free call</Link>
+          <Link to="/contact" className="btn-primary bg-signal-400 text-[#0d1828] hover:bg-signal-300">Book a free call</Link>
           <Link to="/services" className="btn-secondary">See services</Link>
         </div>
       </div>
@@ -45,7 +45,7 @@ export function FaqList({ faqs, heading = 'Common questions' }: { faqs: Faq[]; h
               <summary className="cursor-pointer font-sans text-lg font-bold text-ink-900 marker:content-none [&::-webkit-details-marker]:hidden">
                 <span className="flex items-start justify-between gap-4">
                   <span>{question}</span>
-                  <span className="shrink-0 text-brand-700 transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+                  <span className="shrink-0 text-brand-300 transition-transform group-open:rotate-45" aria-hidden="true">+</span>
                 </span>
               </summary>
               <p className="mt-3 text-ink-700">{answer}</p>
@@ -66,8 +66,8 @@ export function LinkList({ heading, items }: { heading: string; items: { to: str
         <ul className="mt-4 divide-y divide-ink-200 border-y border-ink-200">
           {items.map((i) => (
             <li key={i.to}>
-              <Link to={i.to} className="flex items-baseline justify-between gap-4 py-3 hover:bg-brand-50">
-                <span className="font-sans font-bold text-brand-800">{i.label}</span>
+              <Link to={i.to} className="flex items-baseline justify-between gap-4 py-3 hover:bg-ink-200">
+                <span className="font-sans font-bold text-brand-300">{i.label}</span>
                 {i.note && <span className="hidden text-sm text-ink-500 sm:block">{i.note}</span>}
               </Link>
             </li>
@@ -82,7 +82,7 @@ export function CtaBand() {
   return (
     <section className="section-pad pt-0">
       <div className="container-site">
-        <div className="border border-ink-300 bg-white p-8 sm:p-10">
+        <div className="border border-ink-300 bg-ink-100 p-8 sm:p-10">
           <h2 className="text-2xl font-bold tracking-tight text-ink-950">Talk it over with a Kansas small business owner</h2>
           <p className="mt-3 max-w-2xl text-ink-700">
             DevForge ICT is a small studio in Wichita. The first call is free, and we will tell you plainly what you need and what you do not.

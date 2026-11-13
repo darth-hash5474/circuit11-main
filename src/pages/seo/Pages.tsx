@@ -13,7 +13,7 @@ const H2 = ({ children }: { children: React.ReactNode }) => (
   <h2 className="text-2xl font-bold tracking-tight text-ink-950">{children}</h2>
 );
 const Bullets = ({ items }: { items: string[] }) => (
-  <ul className="list-disc space-y-2 pl-5 marker:text-brand-600">
+  <ul className="list-disc space-y-2 pl-5 marker:text-brand-300">
     {items.map((i) => <li key={i}>{i}</li>)}
   </ul>
 );

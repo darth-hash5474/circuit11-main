@@ -38,7 +38,7 @@ const POINTS = [
 
 export default function HowWeMeet({ headingId = 'how-we-meet-heading' }: { headingId?: string }) {
   return (
-    <div className="rounded-3xl border border-ink-100 bg-white p-6 shadow-card sm:p-8">
+    <div className="rounded-3xl border border-ink-100 bg-ink-100 p-6 shadow-card sm:p-8">
       <h2 id={headingId} className="text-2xl font-bold tracking-tight text-ink-950">How we meet</h2>
       <p className="mt-2 text-lg text-ink-600">
         DevForge ICT is a remote-first shop. That keeps our overhead low, which keeps your price low.
@@ -46,7 +46,7 @@ export default function HowWeMeet({ headingId = 'how-we-meet-heading' }: { headi
       <ul className="mt-6 space-y-5">
         {POINTS.map(({ title, body, icon }) => (
           <li key={title} className="flex gap-4">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-brand-800" aria-hidden="true">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand-900/50 text-brand-300" aria-hidden="true">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">{icon}</svg>
             </span>
             <div>

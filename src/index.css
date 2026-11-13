@@ -23,7 +23,7 @@
   :focus-visible {
     outline-width: 2px;
     outline-offset: 2px;
-    outline-color: theme('colors.brand.600');
+    outline-color: theme('colors.brand.400');
   }
 
   h1,
@@ -33,6 +33,17 @@
     font-family: theme('fontFamily.sans');
     letter-spacing: -0.012em;
     text-wrap: balance;
+  }
+
+  html {
+    color-scheme: dark;
+  }
+
+  /* Tailwind's ring offset defaults to white; on a dark page that would draw a white gap around focus rings. */
+  *,
+  ::before,
+  ::after {
+    --tw-ring-offset-color: #0d1828;
   }
 
   body {
@@ -67,27 +78,27 @@
   }
 
   .btn-primary {
-    @apply inline-flex min-h-[2.75rem] items-center justify-center rounded-lg bg-brand-700 px-6 py-3 font-sans text-sm font-bold text-white transition-colors hover:bg-brand-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600;
+    @apply inline-flex min-h-[2.75rem] items-center justify-center rounded-lg bg-brand-600 px-6 py-3 font-sans text-sm font-bold text-white transition-colors hover:bg-brand-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-300;
   }
 
   .btn-secondary {
-    @apply inline-flex min-h-[2.75rem] items-center justify-center rounded-lg border border-ink-300 bg-white px-6 py-3 font-sans text-sm font-bold text-ink-900 transition-colors hover:border-ink-600 hover:bg-ink-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600;
+    @apply inline-flex min-h-[2.75rem] items-center justify-center rounded-lg border border-ink-500 bg-ink-100 px-6 py-3 font-sans text-sm font-bold text-ink-900 transition-colors hover:border-ink-700 hover:bg-ink-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-300;
   }
 
   .nav-link {
-    @apply min-h-[2.75rem] items-center font-sans text-sm font-bold text-ink-700 underline-offset-4 transition-colors hover:text-ink-950 hover:underline focus-visible:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2;
+    @apply min-h-[2.75rem] items-center font-sans text-sm font-bold text-ink-700 underline-offset-4 transition-colors hover:text-ink-950 hover:underline focus-visible:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 focus-visible:ring-offset-2;
   }
 
   .text-link {
-    @apply font-semibold text-brand-700 underline underline-offset-2 hover:text-brand-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2;
+    @apply font-semibold text-brand-300 underline underline-offset-2 hover:text-brand-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 focus-visible:ring-offset-2;
   }
 
   .footer-link-light {
-    @apply text-ink-200 underline-offset-4 hover:text-white hover:underline focus-visible:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-300 focus-visible:ring-offset-2 focus-visible:ring-offset-ink-950;
+    @apply text-ink-800 underline-offset-4 hover:text-white hover:underline focus-visible:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-300 focus-visible:ring-offset-2 focus-visible:ring-offset-ink-50;
   }
 
   .card {
-    @apply rounded-xl border border-ink-200 bg-white p-6 shadow-card transition-shadow hover:shadow-card-hover;
+    @apply rounded-xl border border-ink-200 bg-ink-100 p-6 shadow-card transition-shadow hover:shadow-card-hover;
   }
 
   /* Small label. Sentence case in the cockpit face, not tracked-out capitals. */
@@ -102,10 +113,10 @@
 
   /* Pricing cards (services page) */
   .pricing-card {
-    @apply rounded-xl border border-ink-200 bg-white p-6 shadow-card transition-shadow hover:shadow-card-hover;
+    @apply rounded-xl border border-ink-200 bg-ink-100 p-6 shadow-card transition-shadow hover:shadow-card-hover;
   }
   .pricing-icon {
-    @apply mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-brand-100 text-brand-700;
+    @apply mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-brand-900 text-brand-200;
   }
   .pricing-box {
     @apply mt-6 space-y-3;
@@ -117,7 +128,7 @@
     @apply flex items-start gap-2;
   }
   .pricing-check {
-    @apply mt-0.5 shrink-0 text-brand-600;
+    @apply mt-0.5 shrink-0 text-brand-300;
   }
   .pricing-cta {
     @apply mt-6 w-full;
@@ -125,13 +136,13 @@
 
   /* Form fields (contact page) */
   .field-input {
-    @apply mt-1 block w-full rounded-lg border border-ink-300 bg-white px-4 py-3 text-ink-900 placeholder:text-ink-400 focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20;
+    @apply mt-1 block w-full rounded-lg border border-ink-400 bg-ink-50 px-4 py-3 text-ink-900 placeholder:text-ink-600 focus:border-brand-400 focus:ring-2 focus:ring-brand-400/30;
   }
 }
 
-/* Solid dark band: the footer and the few sections that need contrast. No grid, no glow. */
+/* Solid darker band: the hero, page headers and footer sit one step below the page so the rhythm survives a dark page. */
 .band-navy {
-  background-color: #0d1828;
+  background-color: #091321;
   color: #fff;
 }
 
@@ -145,16 +156,16 @@
   font-size: 0.75rem;
   line-height: 1rem;
   font-weight: 700;
-  border: 1px solid #b3bfcc;
-  background: #fff;
-  color: #243245;
+  border: 1px solid #364559;
+  background: #162235;
+  color: #d5dce4;
 }
 .svc-band-simple {
-  background: #fff;
-  border-top: 1px solid #e8ecf1;
+  background: #0d1828;
+  border-top: 1px solid #243245;
 }
 .svc-band-multi {
-  background-color: #0d1828;
+  background-color: #091321;
   color: #fff;
 }
 .svc-band-multi .svc-eyebrow {
@@ -164,7 +175,7 @@
 }
 .svc-band-multi .pricing-card,
 .svc-band-multi .card {
-  color: #243245;
+  color: #e8ecf1;
 }
 
 .svc-choice {
@@ -173,23 +184,23 @@
   align-items: flex-start;
   gap: 0.75rem;
   border-radius: 5px;
-  border: 1px solid #d5dce4;
-  background: #fff;
+  border: 1px solid #364559;
+  background: #162235;
   padding: 1.75rem;
   text-decoration: none;
-  color: #162235;
+  color: #e8ecf1;
   transition: border-color 0.15s, box-shadow 0.15s;
 }
 .svc-choice:hover {
-  border-color: #1f4687;
-  box-shadow: 0 6px 18px -8px rgba(13, 24, 40, 0.22);
+  border-color: #5a8ad6;
+  box-shadow: 0 6px 18px -8px rgba(0, 0, 0, 0.6);
 }
 .svc-choice:focus-visible {
-  outline: 2px solid #2757a8;
+  outline: 2px solid #8aaee6;
   outline-offset: 3px;
 }
 .svc-choice-multi {
-  background: #0d1828;
+  background: #091321;
   border-color: #364559;
   color: #fff;
 }
@@ -198,7 +209,8 @@
   background: #162235;
   color: #d5dce4;
 }
-.svc-choice-multi img {
+/* The line icons are dark-on-light artwork; on a dark card they are drawn white. */
+.svc-choice img {
   filter: brightness(0) invert(1);
 }
 .svc-choice-lede {
@@ -206,7 +218,7 @@
   line-height: 1.5;
 }
 .svc-choice-body {
-  color: #4a5b70;
+  color: #b3bfcc;
 }
 .svc-choice-multi .svc-choice-body {
   color: #d5dce4;
@@ -216,7 +228,7 @@
   font-family: theme('fontFamily.sans');
   font-size: 0.875rem;
   font-weight: 700;
-  color: #1f4687;
+  color: #8aaee6;
 }
 .svc-choice-multi .svc-choice-link {
   color: #e8c873;
@@ -227,9 +239,9 @@
   border-collapse: separate;
   border-spacing: 0;
   overflow: hidden;
-  border: 1px solid #d5dce4;
+  border: 1px solid #364559;
   border-radius: 5px;
-  background: #fff;
+  background: #162235;
   font-size: 1rem;
   line-height: 1.5;
 }
@@ -238,7 +250,7 @@
   padding: 0.875rem 1rem;
   text-align: left;
   vertical-align: top;
-  border-top: 1px solid #e8ecf1;
+  border-top: 1px solid #243245;
 }
 .svc-compare thead th,
 .svc-compare thead td {
@@ -250,19 +262,19 @@
 .svc-compare tbody th {
   width: 30%;
   font-weight: 600;
-  color: #364559;
+  color: #d5dce4;
 }
 .svc-compare td {
-  color: #364559;
+  color: #d5dce4;
 }
 .svc-compare .svc-col-multi {
-  background: #0d1828;
+  background: #091321;
   color: #fff;
   border-top-color: #364559;
 }
 .svc-yes {
   font-weight: 700;
-  color: #1f4687;
+  color: #8aaee6;
 }
 .svc-col-multi .svc-yes {
   color: #e8c873;
@@ -282,7 +294,7 @@
     grid-column: 1 / -1;
     width: auto;
     padding-bottom: 0.25rem;
-    background: #f5f7f9;
+    background: #1c2b40;
   }
   .svc-compare tbody tr:first-child th {
     border-top: 0;

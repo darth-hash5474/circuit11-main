@@ -3,7 +3,7 @@ import { Link } from 'react-router';
 export default function NotFound() {
   return (
     <>
-      <div className="mb-8 text-brand-800" aria-hidden="true">
+      <div className="mb-8 text-brand-300" aria-hidden="true">
         <svg xmlns="http://www.w3.org/2000/svg" width="140" height="140" viewBox="0 0 140 140" fill="none" className="mx-auto">
           {/* ears */}
           <path d="M32 46 22 16l26 20" fill="currentColor" opacity="0.15" />

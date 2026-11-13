@@ -137,8 +137,8 @@ function PlanCard({ plan }: { plan: Plan }) {
 function DemoCard({ demo, badge, icon }: { demo: Demo; badge: string; icon: string }) {
   return (
     <a href={demo.href} target="_blank" rel="noopener" className="card flex flex-col gap-4" aria-label={demo.label}>
-      <span className="inline-flex w-fit items-center rounded-md border border-ink-200 bg-white px-2.5 py-1 font-mono text-[0.7rem] font-semibold uppercase tracking-wider text-ink-700">{badge}</span>
-      <div className="flex h-48 items-center justify-center rounded-xl bg-brand-50 p-6">
+      <span className="inline-flex w-fit items-center rounded-md border border-ink-200 bg-ink-100 px-2.5 py-1 font-mono text-[0.7rem] font-semibold uppercase tracking-wider text-ink-700">{badge}</span>
+      <div className="flex h-48 items-center justify-center rounded-xl bg-brand-900/50 p-6">
         <img src={icon} alt="" width="40" height="40" loading="lazy" decoding="async" />
       </div>
       <div>
@@ -243,13 +243,13 @@ export default function Services() {
           <div className="mx-auto max-w-2xl text-center">
             <span className="svc-eyebrow">Option 2 &middot; Interactive</span>
             <h2 id="multi-layer-heading" className="mt-4 text-3xl font-bold tracking-tight text-white sm:text-4xl">Multi-Layer Sites</h2>
-            <p className="mt-4 text-xl text-ink-200">For businesses that need customers to log in, pay, or book something themselves — and staff to manage things from a private dashboard, without calling a developer.</p>
+            <p className="mt-4 text-xl text-ink-800">For businesses that need customers to log in, pay, or book something themselves — and staff to manage things from a private dashboard, without calling a developer.</p>
           </div>
 
           <PlanCard plan={MULTI_PLAN} />
 
           <h3 id="multi-projects-heading" className="mt-14 text-center text-2xl font-bold tracking-tight text-white">See a Multi-Layer Site in Action</h3>
-          <p className="mt-2 text-center text-ink-200">Real, live examples — not mockups.</p>
+          <p className="mt-2 text-center text-ink-800">Real, live examples — not mockups.</p>
           <div className={`mx-auto mt-8 grid gap-6 ${MULTI_DEMOS.length > 1 ? 'max-w-3xl sm:grid-cols-2' : 'max-w-md'}`}>
             {MULTI_DEMOS.map((demo) => (
               <DemoCard key={demo.href} demo={demo} badge="Demo Web App" icon="/assets/build.svg" />
@@ -309,7 +309,7 @@ export default function Services() {
       {/* CTA */}
       <section className="section-pad pt-0" aria-labelledby="services-cta-heading">
         <div className="container-site">
-          <div className="mx-auto max-w-2xl rounded-3xl border border-brand-300 bg-brand-50 p-8 text-center sm:p-12">
+          <div className="mx-auto max-w-2xl rounded-3xl border border-brand-700 bg-brand-900/50 p-8 text-center sm:p-12">
             <h2 id="services-cta-heading" className="text-2xl font-bold tracking-tight text-ink-950 sm:text-3xl">Not sure which one you need?</h2>
             <p className="mt-4 text-lg text-ink-600">Tell us what you want your customers to be able to do, and we'll tell you honestly which fits, even if the answer is our off-the-shelf software instead of a custom build. We'll talk it over on a quick Zoom call. No pressure, no big-agency runaround.</p>
             <div className="mt-8 flex flex-wrap justify-center gap-4">

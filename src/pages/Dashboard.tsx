@@ -32,7 +32,7 @@ async function api<T = Record<string, unknown>>(method: string, path: string, bo
 
 function Panel({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="mx-auto w-full max-w-md rounded-2xl bg-white p-6 text-left shadow-sm ring-1 ring-ink-200">
+    <section className="mx-auto w-full max-w-md rounded-2xl bg-ink-100 p-6 text-left shadow-sm ring-1 ring-ink-200">
       <h1 className="text-2xl font-extrabold tracking-tight text-ink-950">{title}</h1>
       <div className="mt-4 space-y-4">{children}</div>
     </section>
@@ -40,7 +40,7 @@ function Panel({ title, children }: { title: string; children: React.ReactNode }
 }
 
 function ErrorLine({ message }: { message: string }) {
-  return message ? <p role="alert" className="text-sm font-medium text-red-700">{message}</p> : null;
+  return message ? <p role="alert" className="text-sm font-medium text-red-300">{message}</p> : null;
 }
 
 function EmailSignIn({ onDone }: { onDone: () => void }) {
@@ -195,7 +195,7 @@ function KeyPanel({ key_, onRotated }: { key_: KeyInfo; onRotated: () => void })
   }
   if (made) return <KeyReveal secret={made.key} expiresAt={made.expiresAt} onDone={() => { setMade(null); onRotated(); }} />;
   return (
-    <div className={`rounded-xl p-4 ring-1 ${days <= 5 ? 'bg-amber-50 ring-amber-300' : 'bg-white ring-ink-200'}`}>
+    <div className={`rounded-xl p-4 ring-1 ${days <= 5 ? 'bg-amber-500/10 ring-amber-500/40' : 'bg-ink-100 ring-ink-200'}`}>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="text-sm text-ink-800">
           Access key expires {key_.expiresAt ? new Date(key_.expiresAt * 1000).toLocaleDateString() : ''} ({days <= 0 ? 'less than a day' : `${days} day${days === 1 ? '' : 's'}`} left).
@@ -289,7 +289,7 @@ function Links({ me, onRotated }: { me: Me; onRotated: () => void }) {
       <ul className="grid gap-3 sm:grid-cols-2">
         {links.map((l) =>
           editing === l.id ? (
-            <li key={l.id} className="rounded-xl bg-white p-4 ring-1 ring-ink-200">
+            <li key={l.id} className="rounded-xl bg-ink-100 p-4 ring-1 ring-ink-200">
               <form onSubmit={(e) => save(e, l.id)} className="space-y-2">
                 {fields(l)}
                 <div className="flex gap-2">
@@ -299,18 +299,18 @@ function Links({ me, onRotated }: { me: Me; onRotated: () => void }) {
               </form>
             </li>
           ) : (
-            <li key={l.id} className="flex flex-col justify-between rounded-xl bg-white p-4 ring-1 ring-ink-200">
-              <a href={l.url} target="_blank" rel="noopener noreferrer" className="font-semibold text-brand-800 hover:underline">{l.label}</a>
+            <li key={l.id} className="flex flex-col justify-between rounded-xl bg-ink-100 p-4 ring-1 ring-ink-200">
+              <a href={l.url} target="_blank" rel="noopener noreferrer" className="font-semibold text-brand-300 hover:underline">{l.label}</a>
               {l.note && <p className="mt-1 text-sm text-ink-600">{l.note}</p>}
               <div className="mt-3 flex gap-4 text-sm">
                 <button className="font-medium text-ink-700 underline" onClick={() => setEditing(l.id)}>Edit</button>
-                <button className="font-medium text-red-700 underline" onClick={() => remove(l.id)}>Delete</button>
+                <button className="font-medium text-red-300 underline" onClick={() => remove(l.id)}>Delete</button>
               </div>
             </li>
           )
         )}
       </ul>
-      <form onSubmit={(e) => save(e)} className="space-y-2 rounded-xl bg-white p-4 ring-1 ring-ink-200">
+      <form onSubmit={(e) => save(e)} className="space-y-2 rounded-xl bg-ink-100 p-4 ring-1 ring-ink-200">
         <h2 className="font-bold text-ink-950">Add a link</h2>
         {fields()}
         <button className="btn-primary">Add link</button>

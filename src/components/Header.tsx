@@ -27,7 +27,7 @@ export default function Header() {
   }
 
   return (
-    <header className="sticky top-0 z-40 border-b border-ink-200 bg-white">
+    <header className="sticky top-0 z-40 border-b border-ink-200 bg-ink-100">
       <div className="container-site flex h-16 items-center justify-between px-4 sm:px-6 lg:px-8">
         <Logo priority />
 
@@ -63,7 +63,7 @@ export default function Header() {
       <nav
         ref={navRef}
         id="mobile-nav"
-        className={`${open ? '' : 'hidden '}border-t border-ink-100 bg-white px-4 py-4 lg:hidden`}
+        className={`${open ? '' : 'hidden '}border-t border-ink-100 bg-ink-100 px-4 py-4 lg:hidden`}
         aria-label="Mobile"
         inert={!open}
         onKeyDown={handleNavKeyDown}
@@ -71,7 +71,7 @@ export default function Header() {
         <ul className="flex flex-col gap-1">
           {HEADER_LINKS.map(({ to, label }) => (
             <li key={to}>
-              <Link to={to} className="nav-link flex px-3 py-2 hover:bg-brand-50">
+              <Link to={to} className="nav-link flex px-3 py-2 hover:bg-ink-200">
                 {label}
               </Link>
             </li>

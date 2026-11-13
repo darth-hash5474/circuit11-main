@@ -56,11 +56,11 @@ const NOT_YET = [
 ];
 
 function Check() {
-  return <span className="mt-0.5 shrink-0 font-bold text-brand-600" aria-hidden="true">✓</span>;
+  return <span className="mt-0.5 shrink-0 font-bold text-brand-300" aria-hidden="true">✓</span>;
 }
 
 function Pending() {
-  return <span className="mt-0.5 shrink-0 font-bold text-ink-400" aria-hidden="true">○</span>;
+  return <span className="mt-0.5 shrink-0 font-bold text-ink-600" aria-hidden="true">○</span>;
 }
 
 export default function AiAssistant() {
@@ -91,7 +91,7 @@ export default function AiAssistant() {
       {/* Straight talk: it's a work in progress */}
       <section className="section-pad pt-0" aria-labelledby="wip-heading">
         <div className="container-site">
-          <div className="mx-auto max-w-3xl rounded-3xl border-2 border-dashed border-brand-400 bg-white p-6 shadow-card sm:p-8">
+          <div className="mx-auto max-w-3xl rounded-3xl border-2 border-dashed border-brand-400 bg-ink-100 p-6 shadow-card sm:p-8">
             <h2 id="wip-heading" className="text-2xl font-bold tracking-tight text-ink-950">Straight talk: it's still being built</h2>
             <p className="mt-3 text-lg text-ink-600">
               We'd rather tell you up front than have you find out later. DeskFlyAI works today, and real businesses can use it,
@@ -148,7 +148,7 @@ export default function AiAssistant() {
         <div className="container-site">
           <div className="mx-auto max-w-2xl text-center">
             <h2 id="status-heading" className="text-3xl font-bold tracking-tight text-white sm:text-4xl">What it does today, and what it doesn't yet</h2>
-            <p className="mt-4 text-lg text-ink-200">No fine print. This is the honest list.</p>
+            <p className="mt-4 text-lg text-ink-800">No fine print. This is the honest list.</p>
           </div>
           <div className="mx-auto mt-10 grid max-w-5xl gap-6 md:grid-cols-2">
             <div className="card">
@@ -202,7 +202,7 @@ export default function AiAssistant() {
       {/* CTA */}
       <section className="section-pad pt-0" aria-labelledby="ai-cta-heading">
         <div className="container-site">
-          <div className="mx-auto max-w-2xl rounded-3xl border border-brand-300 bg-brand-50 p-8 text-center sm:p-12">
+          <div className="mx-auto max-w-2xl rounded-3xl border border-brand-700 bg-brand-900/50 p-8 text-center sm:p-12">
             <h2 id="ai-cta-heading" className="text-2xl font-bold tracking-tight text-ink-950 sm:text-3xl">See if it fits your business</h2>
             <p className="mt-4 text-lg text-ink-600">
               The fastest way to find out is to try it. Building one is free, and you can test it as long as you like before a customer ever sees it.

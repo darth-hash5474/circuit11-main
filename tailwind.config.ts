@@ -19,19 +19,20 @@ export default {
           900: '#172f58',
           950: '#0f1f3b',
         },
-        // Cool slate: manual paper and ink
+        // Cool slate, DARK scheme: the scale runs dark (50) to light (950), so `bg-ink-50` is the page, `bg-ink-100`
+        // a card, `text-ink-950` a heading and `text-ink-600` muted copy. Every text pairing on ink-50/100 is >= 4.5:1.
         ink: {
-          50: '#f5f7f9',
-          100: '#e8ecf1',
-          200: '#d5dce4',
-          300: '#b3bfcc',
-          400: '#8796a8',
-          500: '#637489',
-          600: '#4a5b70',
-          700: '#364559',
-          800: '#243245',
-          900: '#162235',
-          950: '#0d1828',
+          50: '#0d1828',
+          100: '#162235',
+          200: '#243245',
+          300: '#364559',
+          400: '#4a5b70',
+          500: '#7a8ca1',
+          600: '#a9b6c6',
+          700: '#b3bfcc',
+          800: '#d5dce4',
+          900: '#e8ecf1',
+          950: '#f5f7f9',
         },
         // Wheat gold (Kansas field, runway stripe): small marks only
         signal: {
@@ -57,7 +58,7 @@ export default {
       },
       boxShadow: {
         glow: 'none',
-        card: '0 1px 0 rgba(13, 24, 40, 0.05)',
+        card: '0 1px 0 rgba(0, 0, 0, 0.35)',
         'card-hover': '0 6px 18px -8px rgba(13, 24, 40, 0.22)',
       },
       backgroundImage: {

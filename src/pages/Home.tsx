@@ -19,15 +19,15 @@ function KansasChart() {
   const pts = OUTLINE.map(([lo, la]) => `${px(lo).toFixed(1)},${py(la).toFixed(1)}`).join(' ');
   return (
     <svg viewBox={`0 0 ${w.toFixed(0)} ${h.toFixed(0)}`} role="img" aria-label="Map of Kansas showing the towns we serve" className="w-full">
-      <polygon points={pts} fill="#f4f7fb" stroke="#1f4687" strokeWidth="1.5" />
+      <polygon points={pts} fill="#162235" stroke="#5a8ad6" strokeWidth="1.5" />
       {AREAS.filter((a) => !a.group).map((a) => (
         <Link key={a.slug} to={areaPath(a.slug)} aria-label={`${a.name}, Kansas`}>
-          <circle cx={px(a.lon)} cy={py(a.lat)} r={a.slug === 'wichita' ? 6 : 4} fill={a.slug === 'wichita' ? '#d9ad43' : '#1f4687'} stroke="#0d1828" strokeWidth="1.5" />
+          <circle cx={px(a.lon)} cy={py(a.lat)} r={a.slug === 'wichita' ? 6 : 4} fill={a.slug === 'wichita' ? '#e8c873' : '#8aaee6'} stroke="#0d1828" strokeWidth="1.5" />
           <text
             x={px(a.lon) + (LEFT.has(a.slug) ? -8 : ABOVE.has(a.slug) ? 0 : 8)}
             y={py(a.lat) + (ABOVE.has(a.slug) ? -9 : 4)}
             textAnchor={LEFT.has(a.slug) ? 'end' : ABOVE.has(a.slug) ? 'middle' : 'start'}
-            fontSize="11" fontFamily="B612, sans-serif" fill="#0d1828"
+            fontSize="11" fontFamily="B612, sans-serif" fill="#e8ecf1"
           >{a.name}</text>
         </Link>
       ))}
@@ -59,19 +59,19 @@ export default function Home() {
             <h1 id="hero-heading" className="text-4xl font-bold leading-tight tracking-tight text-white sm:text-5xl">
               Web developer and software studio in Wichita, Kansas
             </h1>
-            <p className="mt-6 max-w-xl text-lg text-ink-200">
+            <p className="mt-6 max-w-xl text-lg text-ink-800">
               We build fast websites, booking tools and custom software for the farms, shops, salons, restaurants and trades that keep Kansas running. Owned by a small business owner, for small business owners.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link to="/contact" className="btn-primary bg-signal-400 text-ink-950 hover:bg-signal-300">Book a free call</Link>
+              <Link to="/contact" className="btn-primary bg-signal-400 text-[#0d1828] hover:bg-signal-300">Book a free call</Link>
               <Link to="/services" className="btn-secondary">See services</Link>
             </div>
           </div>
-          <div className="border border-ink-700 bg-ink-900 p-6 lg:col-span-2">
+          <div className="border border-ink-300 bg-ink-100 p-6 lg:col-span-2">
             <h2 className="font-sans text-base font-bold text-white">Every site we build has</h2>
-            <ul className="mt-4 divide-y divide-ink-700">
+            <ul className="mt-4 divide-y divide-ink-300">
               {CHECKS.map((c) => (
-                <li key={c} className="flex gap-3 py-2.5 text-ink-100">
+                <li key={c} className="flex gap-3 py-2.5 text-ink-900">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#d9ad43" strokeWidth="3" className="mt-1 shrink-0" aria-hidden="true"><path d="M4 12l5 5L20 6" /></svg>
                   {c}
                 </li>
@@ -88,8 +88,8 @@ export default function Home() {
           <ul className="mt-8 grid border-t border-ink-300 sm:grid-cols-2 lg:grid-cols-4">
             {INDUSTRIES.map((i) => (
               <li key={i.slug} className="border-b border-ink-300 sm:border-r sm:[&:nth-child(2n)]:border-r-0 lg:[&:nth-child(2n)]:border-r lg:[&:nth-child(4n)]:border-r-0">
-                <Link to={industryPath(i.slug)} className="block px-4 py-5 hover:bg-brand-50">
-                  <span className="font-sans font-bold text-brand-800">{i.name}</span>
+                <Link to={industryPath(i.slug)} className="block px-4 py-5 hover:bg-ink-200">
+                  <span className="font-sans font-bold text-brand-300">{i.name}</span>
                   <span className="mt-1 block text-sm text-ink-600">{i.needs[0].heading}</span>
                 </Link>
               </li>
@@ -103,7 +103,7 @@ export default function Home() {
           <h2 id="off-h" className="text-3xl font-bold tracking-tight text-ink-950">What we build</h2>
           <div className="mt-8 grid gap-px border border-ink-300 bg-ink-300 md:grid-cols-2 lg:grid-cols-4">
             {SERVICES.map((s) => (
-              <Link key={s.slug} to={servicePath(s.slug)} className="bg-white p-6 hover:bg-brand-50">
+              <Link key={s.slug} to={servicePath(s.slug)} className="bg-ink-100 p-6 hover:bg-ink-200">
                 <h3 className="text-lg font-bold text-ink-950">{s.name}</h3>
                 <p className="mt-2 text-sm text-ink-700">{s.lede}</p>
               </Link>
@@ -122,7 +122,7 @@ export default function Home() {
           <ol className="mt-8 grid gap-6 md:grid-cols-4">
             {STEPS.map(([t, b], i) => (
               <li key={t} className="border-t-2 border-brand-700 pt-4">
-                <span className="font-sans text-sm font-bold text-brand-700">Step {i + 1}</span>
+                <span className="font-sans text-sm font-bold text-brand-300">Step {i + 1}</span>
                 <h3 className="mt-1 text-lg font-bold text-ink-950">{t}</h3>
                 <p className="mt-2 text-sm text-ink-700">{b}</p>
               </li>
