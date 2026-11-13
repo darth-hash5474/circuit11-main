@@ -4,18 +4,16 @@
 
 import { EMAIL, SHARE_IMAGE, SHARE_IMAGE_ALT, SITE_NAME, SITE_URL } from './site';
 import { FAQS } from './data/faqs';
-import {
-  AREAS, GUIDES, HUBS, INDUSTRIES, SERVICES, areaPath, findArea, findGuide, findIndustry, findService,
-  guidePath, industryPath, servicePath,
-} from './data/seo/registry';
+import { GAMES, GUIDES, HUBS, findGuide, gamePath, guidePath } from './data/seo/registry';
 import type { Faq } from './data/seo/types';
-import { ADDONS, TEMPLATES, addonPath, findAddon, findTemplate, templatePath } from './data/catalog';
+import { LISTINGS, findCategory, listingPath } from './data/bots';
+import { findGame } from './data/games';
 
 const INDEX_ROBOTS = 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
 const NOINDEX_ROBOTS = 'noindex, nofollow';
 
 const ORG_DESCRIPTION =
-  'Circuit11 sells ready-made websites and software for small businesses anywhere in the US, and we make Circuit11 AI, an AI assistant that answers customer questions on your website.';
+  'Circuit11 makes AI bots and tools for competitive players, teams and leagues in CS2, League of Legends, VALORANT and Marvel Rivals, sold by subscription. Self-serve, serving the US.';
 
 export type PageConfig = {
   title: string;
@@ -41,49 +39,56 @@ export type HeadTag = {
 
 export const PAGES: Record<string, PageConfig> = {
   '/': {
-    title: 'Websites, Web Apps & Software for Small Business | Circuit11',
+    title: 'Circuit11: AI Bots & Tools for Competitive Gaming',
     description:
-      'Circuit11 sells ready-made websites and software for small businesses: sites for your kind of business, plus Circuit11 AI, an AI assistant. Posted prices, set up online.',
-    ogTitle: 'Circuit11: Websites & Software for Small Business',
+      'AI bots and tools for CS2, League of Legends, VALORANT and Marvel Rivals. Tuned for competitive leagues or casual communities. Self-serve, free to try, no calls.',
+    ogTitle: 'Circuit11: Your Edge, Automated',
     ogDescription:
-      'Websites and web apps you own, plus an AI assistant for your site. Quick to load, easy to find on Google, priced in plain sight, and set up for you online.',
+      'AI bots built for CS2, League, VALORANT and Marvel Rivals. Competitive or casual, tuned to your game, self-serve and free to try.',
     orgDescription: ORG_DESCRIPTION,
   },
-  '/services': {
-    title: 'Services: Websites, Web Apps & Software | Circuit11',
+  '/bots': {
+    title: 'Esports AI Bots & Tools | Circuit11',
     description:
-      'Simple Sites for getting found, Multi-Layer Sites (web apps with logins and payments), and Circuit11 AI, our AI website assistant, for small businesses anywhere. Compare them.',
-    ogTitle: 'Services: Websites, Web Apps & Software | Circuit11',
+      'See the AI bots and tools for CS2, League of Legends, VALORANT and Marvel Rivals: coaching and review, scouting, team ops, league admin and community assistants.',
+    ogTitle: 'Esports AI Bots | Circuit11',
     ogDescription:
-      'Simple Sites for getting found, Multi-Layer Sites for logins, payments & bookings, and ready-made software. Compare them side by side.',
+      'Review, scouting and league-ops bots for CS2, League, VALORANT and Marvel Rivals. Competitive or casual, with the games each one supports.',
+    orgDescription: ORG_DESCRIPTION,
+    graph: [{ '@type': 'CollectionPage', name: 'Esports AI Bots', url: SITE_URL + '/bots' }],
+  },
+  '/games': {
+    title: 'Games: CS2, League, VALORANT & Marvel Rivals | Circuit11',
+    description:
+      'Pick your game to see the AI bots and tools built for it: Counter-Strike 2, League of Legends, VALORANT and Marvel Rivals, for players, teams and leagues.',
+    ogTitle: 'Games | Circuit11',
+    ogDescription: 'AI bots and tools for CS2, League of Legends, VALORANT and Marvel Rivals.',
     orgDescription: ORG_DESCRIPTION,
   },
   '/ai-assistant': {
-    title: 'Circuit11 AI: An AI Assistant for Small Business Websites | Circuit11',
+    title: 'Circuit11 AI: The Bot Behind Every Game Desk',
     description:
-      'Circuit11 AI is an AI assistant for small-business websites, made by Circuit11. It answers customer questions from your info and hands tricky ones to you.',
-    ogTitle: 'Circuit11 AI — Let Your Website Answer the Easy Questions',
+      'Circuit11 AI answers league and community questions from your own rules and info, day or night. It says it is an AI and hands the rest to you. Free to try.',
+    ogTitle: 'Circuit11 AI: Let Your Bot Answer the Easy Questions',
     ogDescription:
-      'An AI assistant for small-business websites. Answers from your info, always says it\'s an AI, and hands tricky questions to you. Free to try.',
+      'An AI assistant for leagues and gaming communities. Answers from your rules, always says it is an AI, and hands tricky questions to you. Free to try.',
     orgDescription: ORG_DESCRIPTION,
   },
   '/faq': {
-    title: 'Web Design & Software FAQ | Circuit11',
+    title: 'Circuit11 FAQ: Bots, Games & Subscriptions',
     description:
-      'Answers to common questions about Circuit11: timelines, Zoom meetings, ownership, local SEO, and our Circuit11 AI AI assistant, for small businesses anywhere in the US.',
+      'Answers about our AI bots: which games, competitive versus casual bots, rules compliance, pricing, support and Circuit11 AI.',
     ogTitle: 'FAQ | Circuit11',
-    ogDescription:
-      'Common questions about our websites, web apps and software, and how we work with small businesses by Zoom and email.',
+    ogDescription: 'Common questions about our game bots and how support works without calls.',
     orgDescription: ORG_DESCRIPTION,
     faq: true,
   },
   '/contact': {
-    title: 'Contact Circuit11 | Questions & Free Call',
+    title: 'Support | Circuit11',
     description:
-      'Get in touch with Circuit11 for a free website or web app quote, or questions about Circuit11 AI. We work with small businesses anywhere in the US by Zoom and email.',
-    ogTitle: 'Contact | Circuit11',
-    ogDescription:
-      'Need a website, a web app, or help answering customer questions? We work with small businesses anywhere in the US by Zoom and email, and we answer fast.',
+      'Contact Circuit11 by email form: ask about a bot, request early access, or get support. No calls, we reply within one business day.',
+    ogTitle: 'Support | Circuit11',
+    ogDescription: 'Ask about a bot or request early access. Everything is by email, no calls.',
     orgDescription: ORG_DESCRIPTION,
   },
   '/cart': {
@@ -139,78 +144,32 @@ function generatedPage(pathname: string): PageConfig | undefined {
   const [, section, slug] = pathname.split('/');
   const base = { orgDescription: ORG_DESCRIPTION };
 
-  if (pathname === '/industries')
-    return { ...base, title: 'Websites for Every Kind of Small Business | Circuit11', description: 'Websites and software for farms, salons, restaurants, contractors, auto shops, retail, wellness practices and nonprofits. See what your site needs to do.', graph: [crumbs([['Home', '/'], ['Industries', '/industries']])] };
-  if (pathname === '/areas')
-    return { ...base, title: 'Web Developer in Wichita & the Kansas Towns We Know Best | Circuit11', description: 'Based in Wichita, working by Zoom and email with small businesses anywhere. The Kansas towns we know best: Newton, Hutchinson, Salina, Manhattan, Topeka, Lawrence, Dodge City.', graph: [crumbs([['Home', '/'], ['Kansas', '/areas']])] };
   if (pathname === '/guides')
-    return { ...base, title: 'Small Business Website Guides | Circuit11', description: 'Plain-language guides for small businesses: what a website costs, setting up a Google Business Profile, a website checklist, and Facebook versus a website.', graph: [crumbs([['Home', '/'], ['Guides', '/guides']])] };
+    return { ...base, title: 'Esports AI Guides | Circuit11', description: 'Plain-language guides to AI in competitive gaming: how VOD and demo review works, running a league with less admin, and choosing a tool you can trust.', graph: [crumbs([['Home', '/'], ['Guides', '/guides']])] };
 
-  if (pathname === '/templates')
-    return { ...base, title: 'Ready-Made Website Templates for Small Business | Circuit11', description: 'Website templates for auto shops, plumbers, salons, groomers, cafes and more. We set one up with your name and photos, and you own it. Add software like booking.', graph: [crumbs([['Home', '/'], ['Templates', '/templates']])] };
-  if (pathname === '/addons')
-    return { ...base, title: 'Website Add-ons: AI Assistant, Booking & More | Circuit11', description: 'Software that goes with your website: an AI assistant, online booking, review requests, a menu editor and a care plan. Works with our templates or your own site.', graph: [crumbs([['Home', '/'], ['Add-ons', '/addons']])] };
-  if (section === 'templates') {
-    const t = findTemplate(slug);
-    if (!t) return undefined;
-    const path = templatePath(t.slug);
+  if (section === 'bots') {
+    const l = LISTINGS.find((x) => x.slug === slug);
+    if (!l) return undefined;
+    const path = listingPath(l.slug);
     return {
-      ...base, title: brand(t.title), description: t.description,
+      ...base, title: brand(l.title), description: l.description,
       graph: [
-        { '@type': 'Product', '@id': `${SITE_URL}${path}#product`, name: `${t.name} website template`, description: t.description, url: SITE_URL + path, brand: ORG_REF },
-        crumbs([['Home', '/'], ['Templates', '/templates'], [t.name, path]]),
-        faqNode(path, t.faqs),
+        { '@type': 'Product', '@id': `${SITE_URL}${path}#product`, name: l.name, description: l.description, url: SITE_URL + path, brand: ORG_REF, category: findCategory(l.category)?.name },
+        crumbs([['Home', '/'], ['Bots', '/bots'], [l.name, path]]),
+        faqNode(path, l.faqs),
       ],
     };
   }
-  if (section === 'addons') {
-    const a = findAddon(slug);
-    if (!a) return undefined;
-    const path = addonPath(a.slug);
+  if (section === 'games') {
+    const g = findGame(slug);
+    if (!g) return undefined;
+    const path = gamePath(g.slug);
     return {
-      ...base, title: brand(a.title), description: a.description,
+      ...base, title: brand(g.title), description: g.description,
       graph: [
-        { '@type': 'Product', '@id': `${SITE_URL}${path}#product`, name: a.name, description: a.description, url: SITE_URL + path, brand: ORG_REF },
-        crumbs([['Home', '/'], ['Add-ons', '/addons'], [a.name, path]]),
-      ],
-    };
-  }
-  if (section === 'services') {
-    const s = findService(slug);
-    if (!s) return undefined;
-    const path = servicePath(s.slug);
-    return {
-      ...base, title: brand(s.title), description: s.description,
-      graph: [
-        { '@type': 'Service', '@id': `${SITE_URL}${path}#service`, name: s.name, serviceType: s.name, description: s.description, url: SITE_URL + path, provider: ORG_REF, areaServed: AREA_SERVED },
-        crumbs([['Home', '/'], ['Services', '/services'], [s.name, path]]),
-        faqNode(path, s.faqs),
-      ],
-    };
-  }
-  if (section === 'industries') {
-    const s = findIndustry(slug);
-    if (!s) return undefined;
-    const path = industryPath(s.slug);
-    return {
-      ...base, title: brand(s.title), description: s.description,
-      graph: [
-        { '@type': 'WebPage', '@id': `${SITE_URL}${path}#page`, name: s.h1, description: s.description, url: SITE_URL + path, about: s.name, isPartOf: { '@id': `${SITE_URL}/#website` } },
-        crumbs([['Home', '/'], ['Industries', '/industries'], [s.name, path]]),
-        faqNode(path, s.faqs),
-      ],
-    };
-  }
-  if (section === 'areas') {
-    const a = findArea(slug);
-    if (!a) return undefined;
-    const path = areaPath(a.slug);
-    return {
-      ...base, title: brand(a.title), description: a.description,
-      graph: [
-        { '@type': 'Service', '@id': `${SITE_URL}${path}#service`, name: `Web design and software for ${a.name}, KS businesses`, description: a.description, url: SITE_URL + path, provider: ORG_REF, areaServed: { '@type': 'City', name: a.name, containedInPlace: { '@type': 'State', name: 'Kansas' }, geo: { '@type': 'GeoCoordinates', latitude: a.lat, longitude: a.lon } } },
-        crumbs([['Home', '/'], ['Kansas', '/areas'], [a.name, path]]),
-        faqNode(path, a.faqs),
+        { '@type': 'WebPage', '@id': `${SITE_URL}${path}#page`, name: g.h1, description: g.description, url: SITE_URL + path, about: g.name, isPartOf: { '@id': `${SITE_URL}/#website` } },
+        crumbs([['Home', '/'], ['Games', '/games'], [g.name, path]]),
+        faqNode(path, g.faqs),
       ],
     };
   }
@@ -237,13 +196,8 @@ export function getPage(pathname: string): PageConfig {
 // Every generated path, for tests.
 export const GENERATED_PATHS = [
   ...HUBS,
-  '/templates',
-  '/addons',
-  ...TEMPLATES.map((t) => templatePath(t.slug)),
-  ...ADDONS.map((a) => addonPath(a.slug)),
-  ...SERVICES.map((s) => servicePath(s.slug)),
-  ...INDUSTRIES.map((s) => industryPath(s.slug)),
-  ...AREAS.map((s) => areaPath(s.slug)),
+  ...GAMES.map((g) => gamePath(g.slug)),
+  ...LISTINGS.map((l) => listingPath(l.slug)),
   ...GUIDES.map((s) => guidePath(s.slug)),
 ];
 
@@ -291,24 +245,10 @@ export function headTags(pathname: string): HeadTag[] {
   return tags;
 }
 
-const AREA_SERVED = [
-  { '@type': 'City', name: 'Wichita', containedInPlace: { '@type': 'State', name: 'KS' } },
-  { '@type': 'State', name: 'Kansas' },
-];
+const AREA_SERVED = { '@type': 'Country', name: 'United States' };
 
-// Services listed in the offer catalog. Prices are deliberately left out.
-const OFFERS: [name: string, description: string][] = [
-  ['Simple Static Site', 'Custom multi-page static website. Fast, search-friendly, and fully yours at launch.'],
-  ['Full Custom Web Application', 'Custom web application with secure authentication and two free code reviews after deployment.'],
-  ['Circuit11 AI AI Assistant', 'Self-serve AI chat assistant for small-business websites, made by Circuit11. Answers customer questions from the business\'s own information, discloses that it is an AI, and hands conversations to a person when needed. Free plan available; early access.'],
-  ['TLC (Monthly)', 'Optional post-launch care plan for any Circuit11 project, static site or web application: hosting and uptime monitoring, up to two small updates a month, and priority phone support. Cancel anytime.'],
-  ['TLC (Quarterly)', 'Optional post-launch care plan for any Circuit11 project billed every three months: everything in the monthly TLC plan, plus one seasonal refresh of copy, photos, and a speed/security check.'],
-  ['Static Site Bug Fix — Diagnostic', 'Flat diagnostic fee to investigate a static site issue, credited toward the repair cost if you approve the quote.'],
-  ['Web App Bug Fix — Diagnostic', 'Flat diagnostic fee to investigate a web application issue, credited toward the repair cost if you approve the quote.'],
-  ['Minor Bug Fix', 'Flat-rate fix for a minor issue such as a typo, broken link, image swap, or styling tweak, on either a static site or web application.'],
-  ['Static Site Moderate Bug Fix', 'Flat-rate fix for a moderate static site issue such as a form or feature not working correctly.'],
-  ['Web App Moderate Bug Fix', 'Flat-rate fix for a moderate web application issue such as a feature or logic bug.'],
-];
+// Offers listed in the catalog. Prices are deliberately left out.
+const OFFERS: [name: string, description: string][] = LISTINGS.map((l) => [l.name, l.description]);
 
 function jsonLd(page: PageConfig) {
   const orgId = `${SITE_URL}/#organization`;
@@ -323,7 +263,7 @@ function jsonLd(page: PageConfig) {
       publisher: { '@id': orgId },
     },
     {
-      '@type': 'ProfessionalService',
+      '@type': 'Organization',
       '@id': orgId,
       name: SITE_NAME,
       description: page.orgDescription,
@@ -331,20 +271,10 @@ function jsonLd(page: PageConfig) {
       email: EMAIL,
       image: SITE_URL + SHARE_IMAGE,
       logo: `${SITE_URL}/assets/logo.svg`,
-      priceRange: '$$',
       areaServed: AREA_SERVED,
-      geo: { '@type': 'GeoCoordinates', latitude: 37.6872, longitude: -97.3301 },
-      openingHoursSpecification: [
-        {
-          '@type': 'OpeningHoursSpecification',
-          dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
-          opens: '09:00',
-          closes: '17:00',
-        },
-      ],
       hasOfferCatalog: {
         '@type': 'OfferCatalog',
-        name: 'Websites, Web Applications & Business Software',
+        name: 'Esports AI bots and tools',
         itemListElement: OFFERS.map(([name, description]) => ({
           '@type': 'Offer',
           itemOffered: {

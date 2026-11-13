@@ -2,40 +2,6 @@
   "success_url": "https://circuit11.com/success",
   "items": [
     {
-      "slug": "static-site-payment",
-      "product": "Simple Static Site: payment",
-      "description": "One of three $500 payments for a simple static website: at the start, at the midpoint, and at launch ($1,500 total).",
-      "amount_usd": 500,
-      "recurring": null,
-      "quantity": {"default": 1, "max": 3},
-      "forge_label": "Simple Static Site payment (3 x $500)"
-    },
-    {
-      "slug": "web-app-payment",
-      "product": "Production Web Application: payment",
-      "description": "One of three $1,750 payments for a production-level custom web application: at the start, at the midpoint, and at launch ($5,250 total).",
-      "amount_usd": 1750,
-      "recurring": null,
-      "quantity": {"default": 1, "max": 3},
-      "forge_label": "Production Web Application payment (3 x $1,750)"
-    },
-    {
-      "slug": "static-site-care",
-      "product": "Static Site Care Plan",
-      "description": "Monthly care for a static website: hosting checks, updates, and small changes.",
-      "amount_usd": 100,
-      "recurring": "month",
-      "forge_label": "Static Site Care Plan ($100/month)"
-    },
-    {
-      "slug": "web-app-care",
-      "product": "Production Web Application Care Plan",
-      "description": "Monthly care for a production web application: monitoring, updates, fixes, and support.",
-      "amount_usd": 350,
-      "recurring": "month",
-      "forge_label": "Production Web Application Care Plan ($350/month)"
-    },
-    {
       "slug": "managed-agent",
       "product": "Custom Circuit11 AI Agent (managed)",
       "description": "A custom AI agent built and managed for your business. Starting at $199 per month.",

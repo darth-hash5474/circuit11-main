@@ -32,11 +32,10 @@ function stubResend(status = 200): Sent[] {
 
 const form = {
   customerName: 'Ann',
-  business: "Ann's Cafe",
+  business: "Ann's Assistants",
   email: 'ann@example.com',
-  phone: '555-0100',
-  address: 'Wichita, KS',
-  message: 'I need a site.',
+  topic: 'buy',
+  message: 'Does the CS2 League Desk support map vetoes?',
 };
 const post = (app: ReturnType<typeof createApp>, body: unknown, headers: Record<string, string> = {}) =>
   app.request('/api/contact', {
@@ -74,6 +73,15 @@ test('the contact form needs no sign-in or dashboard header, and sends both emai
   assert.deepEqual(sent[0]!.body.to, ['inbox@example.com']);
   assert.deepEqual(sent[1]!.body.to, ['ann@example.com']);
   assert.equal(res.headers.get('cache-control'), 'no-store');
+  assert.match(String(sent[0]!.body.subject), /A question about a bot/);
+});
+
+test('the contact form needs no company or location, so anyone in the US can write in', async () => {
+  const sent = stubResend();
+  const { app } = await makeWorld({ resendKey: 'rk', resendFrom: 'hi@circuit11.com' });
+  const res = await post(app, { customerName: 'Bo', email: 'bo@example.com', message: 'Hello there, quick question.' });
+  assert.equal(res.status, 200);
+  assert.equal(sent.length, 2);
 });
 
 test('the contact form rejects bad input and ignores the honeypot', async () => {
@@ -229,7 +237,7 @@ test('the tools host only serves known tools, and other hosts never reach them',
   assert.equal((await app.request('http://x/nothing', { headers: { host: 'tools.example.com' } })).status, 404);
   const root = await app.request('http://x/', { headers: { host: 'tools.example.com' } });
   assert.equal(root.status, 302);
-  assert.equal(root.headers.get('location'), 'https://circuit11.com/addons');
+  assert.equal(root.headers.get('location'), 'https://circuit11.com/bots');
   const bare = await app.request('http://x/outreach', { headers: { host: 'tools.example.com' } });
   assert.equal(bare.status, 301);
   assert.equal(bare.headers.get('location'), '/outreach/');
@@ -273,4 +281,23 @@ test('the real forwarder gives the tool the public Host, the path without its pr
   } finally {
     server.close();
   }
+});
+
+test('visitor text cannot inject headers or extra recipients into the notification email', async () => {
+  const sent = stubResend();
+  const { app } = await makeWorld({ resendKey: 'rk', resendFrom: 'hi@circuit11.com' });
+  const res = await post(app, { ...form, customerName: 'Eve\r\nBcc: x@evil.test <a@b.c>', business: 'Co\nSubject: hi' });
+  assert.equal(res.status, 200);
+  const { subject, reply_to } = sent[0]!.body as { subject: string; reply_to: string };
+  assert.doesNotMatch(subject, /[\r\n]/);
+  assert.doesNotMatch(String(reply_to).replace(/ <ann@example\.com>$/, ''), /[\r\n<>,]/);
+  assert.equal((await post(app, { ...form, email: 'a@b.c, d@e.f' })).status, 400);
+  assert.equal((await post(app, { ...form, email: `${'a'.repeat(250)}@b.cd` })).status, 400);
+});
+
+test('every response blocks framing and plugins with a content security policy', async () => {
+  const { app } = await makeWorld();
+  const csp = (await app.request('/healthz')).headers.get('content-security-policy') ?? '';
+  assert.match(csp, /frame-ancestors 'none'/);
+  assert.match(csp, /object-src 'none'/);
 });

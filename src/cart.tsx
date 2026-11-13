@@ -2,10 +2,10 @@
 // catalog, so this file only remembers which items were picked.
 import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router';
-import { ADDONS, SHOP_OPEN, TEMPLATES, findAddon, findTemplate } from './data/catalog';
+import { LISTINGS, SHOP_OPEN, findListing } from './data/bots';
 
 export interface CartItem {
-  kind: 'template' | 'addon';
+  kind: 'listing';
   slug: string;
 }
 const KEY = 'c11-cart';
@@ -16,12 +16,8 @@ export const usd = (cents: number): string => `$${(cents / 100).toLocaleString('
 
 /** What one item costs: once today, and per month. Zero for both means it can't be bought online. */
 export function priceOf(item: CartItem): { name: string; once: number; monthly: number } | null {
-  if (item.kind === 'template') {
-    const t = findTemplate(item.slug);
-    return t ? { name: t.name, once: t.priceCents ?? 0, monthly: 0 } : null;
-  }
-  const a = findAddon(item.slug);
-  return a ? { name: a.name, once: a.onceCents ?? 0, monthly: a.monthlyCents ?? 0 } : null;
+  const l = findListing(item.slug);
+  return l ? { name: l.name, once: l.priceCents ?? 0, monthly: l.monthlyCents ?? 0 } : null;
 }
 export const buyable = (item: CartItem): boolean => {
   const p = priceOf(item);
@@ -32,7 +28,7 @@ function read(): CartItem[] {
   try {
     const raw: unknown = JSON.parse(localStorage.getItem(KEY) || '[]');
     if (!Array.isArray(raw)) return [];
-    const known = new Set([...TEMPLATES.map((t) => `template:${t.slug}`), ...ADDONS.map((a) => `addon:${a.slug}`)]);
+    const known = new Set(LISTINGS.map((l) => `listing:${l.slug}`));
     return raw.filter((i): i is CartItem => known.has(`${i?.kind}:${i?.slug}`)).slice(0, MAX_ITEMS);
   } catch {
     return [];
@@ -76,7 +72,7 @@ export function AddToCart({ item }: { item: CartItem }) {
   return cart.has(item) ? (
     <Link to="/cart" className="btn-secondary mt-5 w-full">In your cart. View cart</Link>
   ) : (
-    <button type="button" className="btn-primary mt-5 w-full bg-signal-400 text-[#1a1204] hover:bg-signal-300" onClick={() => cart.add(item)}>
+    <button type="button" className="btn-primary mt-5 w-full" onClick={() => cart.add(item)}>
       Add to cart
     </button>
   );

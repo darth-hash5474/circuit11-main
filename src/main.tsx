@@ -2,9 +2,10 @@ import { StrictMode } from 'react';
 import { createRoot, hydrateRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router';
 import App from './App';
-import '@fontsource/b612/400.css';
-import '@fontsource/b612/700.css';
-import '@fontsource-variable/source-serif-4/index.css';
+import '@fontsource/rajdhani/500.css';
+import '@fontsource/rajdhani/600.css';
+import '@fontsource/rajdhani/700.css';
+import '@fontsource-variable/inter/index.css';
 import './index.css';
 
 const app = (

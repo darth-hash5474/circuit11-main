@@ -8,7 +8,7 @@ export default function Faq() {
         <div className="container-site">
           <div className="mx-auto max-w-2xl text-center">
             <h2 id="faq-heading" className="text-3xl font-bold tracking-tight text-ink-950 sm:text-4xl">Frequently Asked Questions</h2>
-            <p className="mt-4 text-lg text-ink-600">Common questions about our websites, web apps, and Circuit11 AI software: process, pricing, meetings, and local SEO for Wichita and Kansas businesses.</p>
+            <p className="mt-4 text-lg text-ink-600">Common questions about Circuit11's bots, subscriptions and Circuit11 AI, our own assistant.</p>
           </div>
           <div className="mx-auto mt-14 max-w-3xl space-y-4">
             {FAQS.map(({ question, answer }) => (
@@ -33,7 +33,7 @@ export default function Faq() {
             <p className="mt-4 text-lg text-ink-600">Reach out and we'll get back to you within one business day.</p>
             <div className="mt-8 flex flex-wrap justify-center gap-4">
               <Link to="/contact" className="btn-primary">Get in Touch</Link>
-              <Link to="/services" className="btn-secondary">See Services</Link>
+              <Link to="/bots" className="btn-secondary">See the Bots</Link>
             </div>
           </div>
         </div>

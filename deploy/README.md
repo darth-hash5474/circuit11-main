@@ -1,9 +1,8 @@
 # The Circuit11 assistant ("Forge")
 
-One Circuit11 AI assistant that lives on circuit11.com. It answers questions about our services and about Circuit11 AI,
-runs a short project-discovery chat (what do you want built, for whom, by when, rough budget), shares our booking and
-payment links when they're set, and hands every serious visitor to us as a **ticket** with a written brief. We reply
-within 24 hours.
+One Circuit11 AI assistant that lives on circuit11.com. It answers questions about the Circuit11 bots and about Circuit11 AI,
+collects early-access requests and listing inquiries, and hands every serious visitor to us as a **ticket**. There are no
+calls: we reply by email within one business day.
 
 `agents.json` is its definition. Everything else is a few one-time steps:
 
@@ -38,8 +37,8 @@ When `src/data/faqs.ts` changes, update the matching text in `agents.json` so th
 
 ## Stripe products and payment links
 
-`stripe-catalog.json` lists what Circuit11 sells (static sites, web apps, care plans, the managed agent, and a
-"customer enters the amount" link). `setup-stripe.py` creates them in Stripe and prints a block to paste into Forge's
+`stripe-catalog.json` lists what Circuit11 sells (the managed agent and a
+"customer enters the amount" link). The old custom-website items were removed when the business moved to the esports AI bots store. `setup-stripe.py` creates them in Stripe and prints a block to paste into Forge's
 *Payment link* info. Run it with a **test** key first:
 
     STRIPE_SECRET_KEY=sk_test_... python3 deploy/setup-stripe.py --dry-run

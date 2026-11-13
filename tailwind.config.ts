@@ -5,52 +5,52 @@ export default {
   theme: {
     extend: {
       colors: {
-        // Circuit green (Circuit11 "Circuit" look): accent text, links, focus rings and tinted panels. Solid buttons use `signal`.
+        // Cyan "scope" accent: links, focus rings, HUD lines and tinted panels. Solid buttons use `signal`.
         brand: {
-          50: '#e8f8ee',
-          100: '#c9f0d9',
-          200: '#a2e6bd',
-          300: '#7ee0a6',
-          400: '#4fcb85',
-          500: '#23904f',
-          600: '#1b7a45',
-          700: '#176b3d',
-          800: '#124f2e',
-          900: '#0d3a22',
-          950: '#082616',
+          50: '#e6fcff',
+          100: '#c2f7fc',
+          200: '#8ff0f9',
+          300: '#5ee7f5',
+          400: '#2bd3e6',
+          500: '#12a9bd',
+          600: '#0e869a',
+          700: '#0c6a7b',
+          800: '#0b505d',
+          900: '#083842',
+          950: '#04232a',
         },
-        // Solder-mask green neutrals, DARK scheme: the scale runs dark (50) to light (950), so `bg-ink-50` is the page,
-        // `bg-ink-100` a card, `text-ink-950` a heading and `text-ink-600` muted copy. Every text pairing on ink-50/100 is >= 4.5:1.
+        // Graphite neutrals, DARK scheme: the scale runs dark (50) to light (950), so `bg-ink-50` is the page,
+        // `bg-ink-100` a panel, `text-ink-950` a heading and `text-ink-600` muted copy. Text on ink-50/100 is >= 4.5:1.
         ink: {
-          50: '#06140e',
-          100: '#0d2f20',
-          200: '#1d4a33',
-          300: '#2a6044',
-          400: '#3f7a5a',
-          500: '#7fa690',
-          600: '#a9c9b6',
-          700: '#bdd8c7',
-          800: '#d3e8dc',
-          900: '#eaf6ee',
-          950: '#f5fbf7',
+          50: '#07090d',
+          100: '#0f131a',
+          200: '#1a212c',
+          300: '#2a3441',
+          400: '#3d4a5c',
+          500: '#8593a6',
+          600: '#a8b4c4',
+          700: '#bfc9d6',
+          800: '#d5dde7',
+          900: '#eaeff5',
+          950: '#f7f9fc',
         },
-        // Copper gold (the one action colour): buttons and small marks. Dark text on it.
+        // Hot red-orange (the one action colour): buttons and small marks. Dark text on it (about 7:1).
         signal: {
-          300: '#f2c565',
-          400: '#e6b34a',
-          500: '#bf922b',
+          300: '#ff8a73',
+          400: '#ff5a47',
+          500: '#e03a28',
         },
       },
       fontFamily: {
-        // B612 was designed by Airbus for cockpit displays. Headlines, navigation and controls.
-        sans: ['"B612"', 'system-ui', '-apple-system', '"Segoe UI"', 'Roboto', '"Helvetica Neue"', 'Arial', 'sans-serif'],
-        // Body copy: a sturdy text serif, easy to read on a phone
-        body: ['"Source Serif 4 Variable"', 'Georgia', '"Times New Roman"', 'serif'],
+        // Rajdhani: squared, condensed, scoreboard feel. Headlines, navigation, labels and buttons.
+        sans: ['"Rajdhani"', '"Arial Narrow"', 'system-ui', '-apple-system', '"Segoe UI"', 'Roboto', 'Arial', 'sans-serif'],
+        // Body copy: Inter, easy to read at small sizes on a phone
+        body: ['"Inter Variable"', 'system-ui', '-apple-system', '"Segoe UI"', 'Roboto', 'Arial', 'sans-serif'],
         mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Consolas', '"Liberation Mono"', 'monospace'],
       },
       borderRadius: {
         // Machined edges, not pillows
-        DEFAULT: '2px',
+        DEFAULT: '1px',
         md: '3px',
         lg: '4px',
         xl: '5px',
@@ -59,14 +59,7 @@ export default {
       boxShadow: {
         glow: 'none',
         card: '0 1px 0 rgba(0, 0, 0, 0.35)',
-        'card-hover': '0 6px 18px -8px rgba(13, 24, 40, 0.22)',
-      },
-      backgroundImage: {
-        // Faint chart grid, for the one diagram that earns it
-        grid: 'linear-gradient(rgba(23, 47, 88, 0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(23, 47, 88, 0.06) 1px, transparent 1px)',
-      },
-      backgroundSize: {
-        grid: '32px 32px',
+        'card-hover': '0 0 0 1px rgba(94, 231, 245, 0.35), 0 8px 24px -10px rgba(94, 231, 245, 0.25)',
       },
     },
   },

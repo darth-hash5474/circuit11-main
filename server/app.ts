@@ -41,6 +41,7 @@ export function createApp({ config, auth: maybeAuth, links: maybeLinks, toolsFor
   const links = maybeLinks as Links;
   const app = new Hono<Env>();
   const contactLimits = new RateLimiter(5, 3600, 30); // contact form sends, per address
+  const contactGlobal = new RateLimiter(60, 3600, 300); // all contact sends together: caps Resend spend and confirmation-email abuse
   const loginLimits = new RateLimiter(10, 900, 100); // wrong codes and wrong keys, per address
   const codeLimits = new RateLimiter(5, 900, 30); // code requests, per address
   const redirects = loadRedirects(config.staticDir);
@@ -84,6 +85,8 @@ export function createApp({ config, auth: maybeAuth, links: maybeLinks, toolsFor
     await next();
     c.header('x-content-type-options', 'nosniff');
     c.header('x-frame-options', 'DENY');
+    // A safe subset of CSP: it blocks framing, plugins and <base> tag tricks without risking the site's own scripts.
+    c.header('content-security-policy', "base-uri 'self'; object-src 'none'; frame-ancestors 'none'");
     c.header('referrer-policy', 'strict-origin-when-cross-origin');
     c.header('permissions-policy', 'camera=(), microphone=(), geolocation=()');
     if (config.production) c.header('strict-transport-security', 'max-age=31536000; includeSubDomains');
@@ -104,7 +107,7 @@ export function createApp({ config, auth: maybeAuth, links: maybeLinks, toolsFor
   // ----------------------------------------------------------------------- the contact form
   // Registered before the /api middleware below: it is a public form, so it takes no sign-in and no dashboard header.
   app.post('/api/contact', bodyLimit({ maxSize: 64 * 1024, onError: (c) => c.json({ error: 'That request is too large.' }, 413) }), async (c) => {
-    if (!contactLimits.allow(clientIp(c))) return c.json({ error: 'Too many messages. Please try again later.' }, 429);
+    if (!contactLimits.allow(clientIp(c)) || !contactGlobal.allow('all')) return c.json({ error: 'Too many messages. Please try again later.' }, 429);
     const res = await onRequestPost({
       request: c.req.raw,
       env: { RESEND_API_KEY: config.resendKey, RESEND_FROM: config.resendFrom, CONTACT_TO: config.contactTo },

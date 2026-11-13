@@ -33,7 +33,17 @@ interface PagesContext {
 }
 
 const MAX_FIELD_LENGTH = 2000;
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+// What the visitor picked on the form, in words for the notification email.
+const TOPICS: Record<string, string> = {
+  buy: 'A question about a bot',
+  access: 'Early access to a bot',
+  partner: 'Partnership or press',
+  other: 'Something else',
+};
+const EMAIL_RE = /^[^\s@<>",;]+@[^\s@<>",;]+\.[^\s@<>",;]+$/;
+const MAX_EMAIL_LENGTH = 254;
+// Visitor text that ends up in an email header (reply-to, subject): no line breaks or address punctuation.
+const headerSafe = (s: string): string => s.replace(/[\r\n<>",;]+/g, ' ').replace(/\s+/g, ' ').trim();
 
 export async function onRequestPost({ request, env }: PagesContext): Promise<Response> {
   let body: Record<string, unknown>;
@@ -53,22 +63,22 @@ export async function onRequestPost({ request, env }: PagesContext): Promise<Res
   const customerName = typeof body.customerName === 'string' ? body.customerName.trim() : '';
   const business = typeof body.business === 'string' ? body.business.trim() : '';
   const email = typeof body.email === 'string' ? body.email.trim() : '';
-  const phone = typeof body.phone === 'string' ? body.phone.trim() : '';
-  const address = typeof body.address === 'string' ? body.address.trim() : '';
+  const topicKey = typeof body.topic === 'string' ? body.topic.trim() : '';
+  const topic = TOPICS[topicKey] ?? TOPICS['other']!;
   const message = typeof body.message === 'string' ? body.message.trim() : '';
 
-  if (!customerName || !business || !email || !phone || !address || !message) {
+  if (!customerName || !email || !message) {
     return Response.json(
-      { error: 'Name, business name, email, phone, business location, and message are all required.' },
+      { error: 'Name, email, and message are all required.' },
       { status: 400 }
     );
   }
 
-  if (!EMAIL_RE.test(email)) {
+  if (email.length > MAX_EMAIL_LENGTH || !EMAIL_RE.test(email)) {
     return Response.json({ error: "That email address doesn't look valid." }, { status: 400 });
   }
 
-  for (const [field, value] of Object.entries({ customerName, business, email, phone, address, message })) {
+  for (const [field, value] of Object.entries({ customerName, business, email, message })) {
     if (value.length > MAX_FIELD_LENGTH) {
       return Response.json({ error: `${field} is too long.` }, { status: 400 });
     }
@@ -78,10 +88,9 @@ export async function onRequestPost({ request, env }: PagesContext): Promise<Res
   const leadText =
     `New contact form submission from circuit11.com\n\n` +
     `Name: ${customerName}\n` +
-    `Business: ${business}\n` +
-    `Email: ${email}\n` +
-    `Phone: ${phone}\n` +
-    `Location: ${address}\n\n` +
+    `Topic: ${topic}\n` +
+    `Company/product: ${business || '(not given)'}\n` +
+    `Email: ${email}\n\n` +
     `Message:\n${message}`;
 
   try {
@@ -95,10 +104,10 @@ export async function onRequestPost({ request, env }: PagesContext): Promise<Res
       body: JSON.stringify({
         from: `Circuit11 contact form <${env.RESEND_FROM}>`,
         to: [to],
-        reply_to: `${customerName} <${email}>`,
-        subject: `New contact form message from ${customerName} (${business})`,
+        reply_to: `${headerSafe(customerName) || 'Customer'} <${email}>`,
+        subject: `[${topic}] New message from ${headerSafe(customerName)}${business ? ` (${headerSafe(business)})` : ''}`,
         text: leadText,
-        html: `<p><strong>Name:</strong> ${escapeHtml(customerName)}</p><p><strong>Business:</strong> ${escapeHtml(business)}</p><p><strong>Email:</strong> ${escapeHtml(email)}</p><p><strong>Phone:</strong> ${escapeHtml(phone)}</p><p><strong>Location:</strong> ${escapeHtml(address)}</p><p>${escapeHtml(message).replace(/\n/g, '<br>')}</p>`,
+        html: `<p><strong>Name:</strong> ${escapeHtml(customerName)}</p><p><strong>Topic:</strong> ${escapeHtml(topic)}</p><p><strong>Company/product:</strong> ${escapeHtml(business || '(not given)')}</p><p><strong>Email:</strong> ${escapeHtml(email)}</p><p>${escapeHtml(message).replace(/\n/g, '<br>')}</p>`,
       }),
     });
 
@@ -129,12 +138,12 @@ export async function onRequestPost({ request, env }: PagesContext): Promise<Res
         subject: "Got it — thanks for reaching out to Circuit11",
         text:
           `Hi ${customerName},\n\n` +
-          `Thanks for reaching out about ${business} — I'll get back to you within one business day, usually by email, to set up a quick Zoom call about your project.\n\n` +
+          `Thanks for reaching out about ${topic.toLowerCase()} — I'll get back to you by email within one business day.\n\n` +
           `Here's what you sent, for your records:\n\n${message}\n\n` +
           `— Gavin, Circuit11`,
         html:
           `<p>Hi ${escapeHtml(customerName)},</p>` +
-          `<p>Thanks for reaching out about ${escapeHtml(business)} — I'll get back to you within one business day, usually by email, to set up a quick Zoom call about your project.</p>` +
+          `<p>Thanks for reaching out about ${escapeHtml(topic.toLowerCase())} — I'll get back to you by email within one business day.</p>` +
           `<p><strong>Your message:</strong><br>${escapeHtml(message).replace(/\n/g, '<br>')}</p>` +
           `<p>— Gavin, Circuit11</p>`,
       }),

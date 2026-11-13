@@ -16,8 +16,8 @@ export default function Logo({ priority = false, dark = false }: { priority?: bo
         decoding={priority ? 'sync' : 'async'}
         fetchPriority={priority ? 'high' : undefined}
       />
-      <span className={`font-sans text-lg font-bold tracking-tight ${dark ? 'text-white' : 'text-ink-950'}`}>
-        Circuit<span className={dark ? 'text-signal-400' : 'text-brand-300'}>11</span>
+      <span className={`font-sans text-xl font-bold uppercase tracking-wider ${dark ? 'text-white' : 'text-ink-950'}`}>
+        Circuit<span className={dark ? 'text-signal-400' : 'text-signal-400'}>11</span>
       </span>
     </Link>
   );
