@@ -32,6 +32,7 @@ export function testConfig(overrides: Partial<Config> = {}): Config {
     dataKey: Buffer.alloc(32, 7),
     cookieSecure: false,
     trustProxy: false,
+    clientIpHeader: '',
     operatorEmail: EMAIL,
     resendKey: '',
     resendFrom: '',

@@ -1,0 +1,48 @@
+# Circuit11 site on Render (replaces fly.toml). Create it with: Render dashboard > New > Blueprint > pick this repo.
+# Secrets marked `sync: false` are asked for once in the dashboard and never stored in git. Same names as before:
+#   Contact form:  RESEND_API_KEY, RESEND_FROM
+#   Dashboard:     DATABASE_URL (Neon), DATA_KEY, OPERATOR_EMAIL   (all of these plus the two above, or the dashboard stays OFF)
+#   Checkout:      STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET
+#   Optional:      SSO_APPS, KEY_TTL_DAYS
+services:
+  - type: web
+    name: circuit11
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: starter            # always on. The free plan sleeps after idle time, which would slow the first visitor.
+    region: ohio             # closest Render region to Fly's old Dallas machine
+    autoDeploy: false        # deploys come from .github/workflows/deploy.yml, after the tests pass
+    healthCheckPath: /healthz
+    envVars:
+      - key: PORT
+        value: "8080"
+      - key: CANONICAL_HOST
+        value: circuit11.com
+      - key: REDIRECT_HOSTS
+        value: www.circuit11.com,devforgeict.com,www.devforgeict.com,prairiewebstudio.com,www.prairiewebstudio.com
+      - key: CONTACT_TO
+        value: contact@circuit11.com
+      - key: COOKIE_SECURE
+        value: "1"
+      # Rate limits need the visitor's real address. Cloudflare (in front of Render) sets cf-connecting-ip on every request.
+      # CHECK THIS after the first deploy: if the header is missing the server falls back to the proxy's address, and every
+      # visitor shares one rate-limit bucket (the contact form would block everyone after 5 messages an hour).
+      - key: TRUST_PROXY
+        value: "1"
+      - key: CLIENT_IP_HEADER
+        value: cf-connecting-ip
+      # The tools proxy (tools.circuit11.com) is off until deskflyai and the outreach tool have new homes.
+      - key: RESEND_API_KEY
+        sync: false
+      - key: RESEND_FROM
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: DATA_KEY
+        sync: false
+      - key: OPERATOR_EMAIL
+        sync: false
+      - key: STRIPE_SECRET_KEY
+        sync: false
+      - key: STRIPE_WEBHOOK_SECRET
+        sync: false
