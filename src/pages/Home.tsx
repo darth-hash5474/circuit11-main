@@ -111,7 +111,7 @@ export default function Home() {
           </div>
           <p className="mt-6 text-ink-700">
             Tired of answering the same customer questions all day?{' '}
-            <Link to="/ai-assistant" className="text-link">Meet DeskFlyAI, our AI assistant for your website.</Link>
+            <Link to="/ai-assistant" className="text-link">Meet Circuit11 AI, our AI assistant for your website.</Link>
           </p>
         </div>
       </section>

@@ -3,4 +3,4 @@ Allow: /
 Disallow: /demo/
 Disallow: /dashboard
 
-Sitemap: https://devforgeict.com/sitemap.xml
+Sitemap: https://circuit11.com/sitemap.xml

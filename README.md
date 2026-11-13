@@ -1,6 +1,6 @@
-# DevForge ICT - Wichita, KS Web Studio & Software
+# Circuit11 - Wichita, KS Web Studio & Software
 
-The marketing site for DevForge ICT, a Wichita, KS web studio that builds custom websites and web apps and also makes its own software (DeskFlyAI, an AI assistant for small-business websites). It's a **React app** (Vite + React Router + Tailwind CSS) that gets **prerendered to static HTML** at build time. Every page ships its real content and SEO tags, and React takes over in the browser. It's hosted on Fly.io behind one Node server (`server/index.ts`, Hono) that serves the pages, applies the redirects, forwards old hostnames, runs the contact form handler (`functions/api/contact.ts`, which sends the lead through Resend) and hosts the private operator dashboard.
+The marketing site for Circuit11, a Wichita, KS web studio that builds custom websites and web apps and also makes its own software (Circuit11 AI, an AI assistant for small-business websites). It's a **React app** (Vite + React Router + Tailwind CSS) that gets **prerendered to static HTML** at build time. Every page ships its real content and SEO tags, and React takes over in the browser. It's hosted on Fly.io behind one Node server (`server/index.ts`, Hono) that serves the pages, applies the redirects, forwards old hostnames, runs the contact form handler (`functions/api/contact.ts`, which sends the lead through Resend) and hosts the private operator dashboard.
 
 ## Quick start
 
@@ -43,7 +43,7 @@ The Services page links to each demo through `/demo/<name>` (`/demo/plumbing`, `
 - **Email, nav links:** `src/site.ts`. The header, footer, and contact page all pick up changes.
 - **Business hours / service area:** `src/pages/Contact.tsx` (visible) and `openingHoursSpecification` in `src/seo.ts` (JSON-LD).
 - **Services & plans:** `src/pages/Services.tsx` (plan cards, comparison table, chooser cards) and the `OFFERS` list in `src/seo.ts`. Prices are intentionally not shown anywhere on the site or in the structured data.
-- **DeskFlyAI (our AI assistant software):** `src/pages/AiAssistant.tsx`. Keep its "working today" and "still on the workbench" lists in line with what deskflyai.com really does. The meeting policy (Zoom only, in person only in Wichita when truly needed) lives in `src/components/HowWeMeet.tsx`.
+- **Circuit11 AI (our AI assistant software):** `src/pages/AiAssistant.tsx`. Keep its "working today" and "still on the workbench" lists in line with what ai.circuit11.com really does. The meeting policy (Zoom only, in person only in Wichita when truly needed) lives in `src/components/HowWeMeet.tsx`.
 - **FAQ:** edit `src/data/faqs.ts`. The page and the structured data both update.
 - **Page titles / descriptions / social previews:** `PAGES` in `src/seo.ts`.
 
@@ -68,33 +68,33 @@ Required environment variables (Fly secrets):
 |------|------|-------|
 | `RESEND_API_KEY` | secret | from resend.com/api-keys |
 | `RESEND_FROM` | var | sender address. **Must be on a domain verified in Resend**, or every send fails |
-| `CONTACT_TO` | var | where leads go (defaults to `ggriffith@devforgeict.com`) |
+| `CONTACT_TO` | var | where leads go (defaults to `ggriffith@circuit11.com`) |
 
 ## Deployment (Fly.io)
 
-> **Automation:** pushes to `main` deploy this site after the tests pass, a *Deploy all* button deploys all three DevForge apps, and a health check watches them. See [docs/workflows.md](docs/workflows.md). From a terminal, `npm run deploy:all` does the same.
+> **Automation:** pushes to `main` deploy this site after the tests pass, a *Deploy all* button deploys all three Circuit11 apps, and a health check watches them. See [docs/workflows.md](docs/workflows.md). From a terminal, `npm run deploy:all` does the same.
 
 The app is `devforgeict` on Fly (`fly.toml`, `Dockerfile`). The Docker build runs `npm run build` and `npm run build:server`, then ships only `dist/` and `dist-server/`.
 
 ```bash
 fly deploy                          # build and release
-fly secrets set RESEND_API_KEY=re_... RESEND_FROM="DevForge ICT <contact@devforgeict.com>"
-fly certs add devforgeict.com       # then add the DNS records it prints at your registrar
-fly certs add www.devforgeict.com
+fly secrets set RESEND_API_KEY=re_... RESEND_FROM="Circuit11 <contact@circuit11.com>"
+fly certs add circuit11.com       # then add the DNS records it prints at your registrar
+fly certs add www.circuit11.com
 ```
 
 `server/index.ts` replaces what Cloudflare Pages used to do:
 
 - **Clean URLs:** `/faq` serves `dist/faq/index.html`; unknown paths get `dist/404.html` with a 404.
 - **Redirects:** reads `dist/_redirects` (copied from `public/_redirects`), first matching rule wins.
-- **Old domain:** requests for any host in `REDIRECT_HOSTS` (by default `www.devforgeict.com`, `prairiewebstudio.com`, `www.prairiewebstudio.com`) get a 301 to `https://devforgeict.com` with the same path. Point those domains at the Fly app and add certs for them to make this work.
+- **Old domain:** requests for any host in `REDIRECT_HOSTS` (by default `www.circuit11.com`, `prairiewebstudio.com`, `www.prairiewebstudio.com`) get a 301 to `https://circuit11.com` with the same path. Point those domains at the Fly app and add certs for them to make this work.
 - **Contact form:** `POST /api/contact` runs `functions/api/contact.ts` unchanged.
 - **Health check:** `GET /healthz`.
 - Gzip, cache headers, and basic security headers.
 
 ## Operator dashboard (private)
 
-`/dashboard` is a private launchpad of links to your tools (Fly, Stripe, GitHub, DeskFlyAI operator). You can add, edit and delete links. It is served by the Node backend in `server/` (Hono + Postgres) and is not linked from the site, is `noindex`, and is disallowed in `robots.txt`.
+`/dashboard` is a private launchpad of links to your tools (Fly, Stripe, GitHub, Circuit11 AI operator). You can add, edit and delete links. It is served by the Node backend in `server/` (Hono + Postgres) and is not linked from the site, is `noindex`, and is disallowed in `robots.txt`.
 
 **Sign-in has three steps, and no password.**
 1. Enter your email. A one-time 8-character code is sent to `OPERATOR_EMAIL` only (any other address gets the same on-screen answer and nothing is sent). It works once, expires in 10 minutes, and five wrong guesses burn it.

@@ -5,7 +5,7 @@ export default function Logo({ priority = false, dark = false }: { priority?: bo
     <Link
       to="/"
       className="flex items-center gap-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-400"
-      aria-label="DevForge ICT, home"
+      aria-label="Circuit11, home"
     >
       <img
         src="/assets/logo.svg"
@@ -17,7 +17,7 @@ export default function Logo({ priority = false, dark = false }: { priority?: bo
         fetchPriority={priority ? 'high' : undefined}
       />
       <span className={`font-sans text-lg font-bold tracking-tight ${dark ? 'text-white' : 'text-ink-950'}`}>
-        DevForge <span className={dark ? 'text-signal-400' : 'text-brand-300'}>ICT</span>
+        Circuit<span className={dark ? 'text-signal-400' : 'text-brand-300'}>11</span>
       </span>
     </Link>
   );

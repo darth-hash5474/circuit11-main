@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Create DevForge ICT's products, prices and payment links in Stripe from deploy/stripe-catalog.json.
+"""Create Circuit11's products, prices and payment links in Stripe from deploy/stripe-catalog.json.
 
     STRIPE_SECRET_KEY=sk_test_... python3 deploy/setup-stripe.py --dry-run
     STRIPE_SECRET_KEY=sk_test_... python3 deploy/setup-stripe.py

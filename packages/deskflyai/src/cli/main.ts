@@ -5,7 +5,7 @@ import { ConfigError, configPath, deleteConfig, loadConfig, saveConfig } from ".
 import { agentDetail, agentsTable, planText, tokenDetail } from "./format.js";
 
 export const VERSION = "0.1.0";
-export const DEFAULT_URL = "https://deskflyai.com";
+export const DEFAULT_URL = "https://ai.circuit11.com";
 
 /** Exit codes. Scripts can rely on these; they are part of the CLI's contract. */
 export const EXIT = {

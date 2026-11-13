@@ -10,12 +10,12 @@
 //   TRUST_PROXY=1           read the client address from X-Forwarded-For (only behind a proxy you control)
 //   OPERATOR_EMAIL          the one address allowed to sign in. Required in production.
 //   RESEND_API_KEY          sends the sign-in codes and notices. Required in production (with RESEND_FROM).
-//   RESEND_FROM             a sender address on a domain verified with Resend, e.g. "DevForge <login@devforgeict.com>"
+//   RESEND_FROM             a sender address on a domain verified with Resend, e.g. "Circuit11 <login@circuit11.com>"
 //   KEY_TTL_DAYS            how long an access key lasts. Default 20
 //   SSO_APPS                JSON for the apps you can open from the dashboard, each with its own secret (32+ chars):
 //                           {"outreach":{"url":"https://devforge-outreach.fly.dev/sso","secret":"..."}}
 //   STATIC_DIR              the built site. Default ./dist
-//   CANONICAL_HOST / REDIRECT_HOSTS   other hostnames 301 to the canonical one (default devforgeict.com)
+//   CANONICAL_HOST / REDIRECT_HOSTS   other hostnames 301 to the canonical one (default circuit11.com)
 //   CONTACT_TO              where contact-form messages are delivered
 //   HOST                    address to listen on. Default 0.0.0.0 in production, 127.0.0.1 otherwise
 //   In production, if DATABASE_URL, DATA_KEY, OPERATOR_EMAIL, RESEND_API_KEY or RESEND_FROM is missing, the dashboard
@@ -111,7 +111,7 @@ export function loadConfig(env: Env = process.env, root: string = process.cwd())
     }
   }
 
-  const canonicalHost = (env.CANONICAL_HOST || 'devforgeict.com').trim().toLowerCase();
+  const canonicalHost = (env.CANONICAL_HOST || 'circuit11.com').trim().toLowerCase();
   const keyDays = Number(env.KEY_TTL_DAYS);
   const secureDefault = production ? '1' : '0';
   return {

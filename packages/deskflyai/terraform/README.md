@@ -16,7 +16,7 @@ is idempotent and has `--dry-run`, so it can be driven from Terraform as below.
       }
     }
     variable "deskflyai_token" { type = string, sensitive = true }
-    variable "deskflyai_url"   { type = string, default = "https://deskflyai.com" }
+    variable "deskflyai_url"   { type = string, default = "https://ai.circuit11.com" }
 
 Caveats: no drift detection; removing the resource does not delete agents (apply never deletes).
 

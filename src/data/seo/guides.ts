@@ -43,7 +43,7 @@ export const GUIDES: Guide[] = [
         ],
       },
       {
-        heading: 'How we price at DevForge ICT',
+        heading: 'How we price at Circuit11',
         body: [
           'We quote after a free first call, once we understand what you need, and we put the scope and the price in writing before any work starts. We tell you plainly when something is more than you need.',
         ],

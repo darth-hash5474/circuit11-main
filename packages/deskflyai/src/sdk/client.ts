@@ -32,7 +32,7 @@ export class DeskFlyAIError extends Error {
 }
 
 export interface ClientOptions {
-  /** The API root, e.g. `https://deskflyai.com`. `/api/v1` is added if you leave it off. */
+  /** The API root, e.g. `https://ai.circuit11.com`. `/api/v1` is added if you leave it off. */
   baseUrl: string;
   /** An API token (`cmt_...`). It is only ever sent in the Authorization header. */
   token: string;

@@ -9,7 +9,7 @@ OpenAPI spec (`openapi/deskflyai-v1.json`); `npm test` fails if they drift.
     npm install && npm run build
     # In DeskFlyAI: unlock the operator console with your authenticator code,
     # then create a token (Operator console > API tokens). It is shown once.
-    echo "$TOKEN" | node dist/src/cli/bin.js login --url https://deskflyai.com --token-stdin
+    echo "$TOKEN" | node dist/src/cli/bin.js login --url https://ai.circuit11.com --token-stdin
     node dist/src/cli/bin.js whoami
     node dist/src/cli/bin.js agents list [--json]
     node dist/src/cli/bin.js agents get <id>

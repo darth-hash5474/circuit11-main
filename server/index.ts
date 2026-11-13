@@ -28,7 +28,7 @@ if (config.dashboardEnabled) {
 
 const app = createApp({ config, auth, links });
 const server = serve({ fetch: app.fetch, port: config.port, hostname: config.host }, (info) => {
-  console.log(`DevForge ICT is listening on ${config.host}:${info.port} (dashboard ${config.dashboardEnabled ? 'on' : 'off'})`);
+  console.log(`Circuit11 is listening on ${config.host}:${info.port} (dashboard ${config.dashboardEnabled ? 'on' : 'off'})`);
 });
 
 const shutdown = (): void => {

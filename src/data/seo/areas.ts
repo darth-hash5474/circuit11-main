@@ -1,6 +1,6 @@
 import type { Area } from './types';
 
-// Facts here are limited to things that are plainly true of the place. DevForge ICT works remotely with every
+// Facts here are limited to things that are plainly true of the place. Circuit11 works remotely with every
 // area, so each page says so honestly rather than implying an office or a visit.
 
 export const AREAS: Area[] = [
@@ -14,7 +14,7 @@ export const AREAS: Area[] = [
     description:
       'A Wichita-based web developer building fast websites and custom software for Wichita small businesses: salons, shops, trades, restaurants and more. Free first call.',
     h1: 'Web developer and software studio in Wichita, Kansas',
-    lede: 'DevForge ICT is a small studio based in Wichita. We build websites, booking tools and custom software for the independent businesses that make this city run.',
+    lede: 'Circuit11 is a small studio based in Wichita. We build websites, booking tools and custom software for the independent businesses that make this city run.',
     local: [
       'Wichita is Kansas\'s largest city and long known as the Air Capital of the World, so many local businesses serve the aerospace workforce and their families, from diners near the plants to auto shops and salons.',
       'Neighborhoods like Old Town, Delano and College Hill each have their own mix of restaurants, boutiques and service businesses that compete for the same searches.',
@@ -27,7 +27,7 @@ export const AREAS: Area[] = [
       {
         question: 'Are you a Wichita company?',
         answer:
-          'Yes. DevForge ICT is a small studio based in Wichita. We work mostly over Zoom and email, which keeps projects quick and costs down.',
+          'Yes. Circuit11 is a small studio based in Wichita. We work mostly over Zoom and email, which keeps projects quick and costs down.',
       },
       {
         question: 'Do I need to meet in person?',

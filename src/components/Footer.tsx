@@ -24,7 +24,7 @@ export default function Footer() {
             <p className="text-sm text-ink-700">Websites, web apps and software for small businesses anywhere in the US. Based in Wichita, Kansas, working with you by Zoom, phone and email.</p>
             <p className="text-sm"><a href={`mailto:${EMAIL}`} className="footer-link-light">{EMAIL}</a></p>
           </div>
-          <Col title="Services" items={[...SERVICES.map((s) => ({ to: servicePath(s.slug), label: s.name })), { to: '/ai-assistant', label: 'DeskFlyAI assistant' }]} />
+          <Col title="Services" items={[...SERVICES.map((s) => ({ to: servicePath(s.slug), label: s.name })), { to: '/ai-assistant', label: 'Circuit11 AI assistant' }]} />
           <Col title="Industries" items={INDUSTRIES.map((s) => ({ to: industryPath(s.slug), label: s.name }))} />
           <Col title="Wichita area" items={AREAS.filter((a) => a.slug === 'wichita' || a.group === 'wichita').map((a) => ({ to: areaPath(a.slug), label: a.name }))} />
           <Col title="Across Kansas" items={AREAS.filter((a) => a.slug !== 'wichita' && !a.group).map((a) => ({ to: areaPath(a.slug), label: a.name }))} />
@@ -35,7 +35,7 @@ export default function Footer() {
           <Link to="/contact" className="footer-link-light">Contact</Link>
           <Link to="/dashboard" rel="nofollow" className="footer-link-light opacity-60">Operator</Link>
         </div>
-        <p className="mt-4 text-sm text-ink-700">&copy; <time dateTime="2026">2026</time> DevForge ICT. Made in Wichita, Kansas.</p>
+        <p className="mt-4 text-sm text-ink-700">&copy; <time dateTime="2026">2026</time> Circuit11. Made in Wichita, Kansas.</p>
       </div>
     </footer>
   );

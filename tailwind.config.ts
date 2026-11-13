@@ -5,7 +5,7 @@ export default {
   theme: {
     extend: {
       colors: {
-        // Circuit green (DevForge ICT "Circuit" look): accent text, links, focus rings and tinted panels. Solid buttons use `signal`.
+        // Circuit green (Circuit11 "Circuit" look): accent text, links, focus rings and tinted panels. Solid buttons use `signal`.
         brand: {
           50: '#e8f8ee',
           100: '#c9f0d9',

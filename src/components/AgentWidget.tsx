@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { DESKFLYAI_URL, DESKFLYAI_WIDGET_KEY } from '../site';
 
-// The DevForge assistant: one DeskFlyAI chat bubble that answers questions, runs a short project-discovery chat,
+// The Circuit11 assistant: one Circuit11 AI chat bubble that answers questions, runs a short project-discovery chat,
 // and hands the visitor's brief to us as a ticket. It loads after the page is idle so it never slows first paint,
 // and it renders nothing (and loads nothing) until a key is set in site.ts.
 export default function AgentWidget() {

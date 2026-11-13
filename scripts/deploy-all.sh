@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Deploy all three DevForge apps with one command: devforgeict, deskflyai and the outreach tool.
+# Deploy all three Circuit11 apps with one command: devforgeict, deskflyai and the outreach tool.
 #
 #   npm run deploy:all                    # deploy all three, in order, checking each is healthy afterwards
 #   npm run deploy:all -- --dry-run       # show what would happen, change nothing
@@ -21,9 +21,9 @@ declare -A DIR=(
   [devforge-outreach]="${OUTREACH_DIR:-$HOME/devforge-outreach}"
 )
 declare -A HEALTH=(
-  [devforgeict]="https://devforgeict.com/healthz"
-  [deskflyai]="https://deskflyai.com/health"
-  [devforge-outreach]="https://outreach.devforgeict.com/"
+  [devforgeict]="https://circuit11.com/healthz"
+  [deskflyai]="https://ai.circuit11.com/health"
+  [devforge-outreach]="https://outreach.circuit11.com/"
 )
 # The outreach tool sits behind a sign-in, so a 401 means "running, and refusing strangers" and counts as healthy.
 declare -A OK=([devforgeict]="200" [deskflyai]="200" [devforge-outreach]="200 401")

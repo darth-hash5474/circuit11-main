@@ -270,13 +270,13 @@ export default function Services() {
           <div className="mx-auto mt-10 max-w-md">
             <article className="pricing-card" aria-labelledby="plan-deskflyai-title">
               <span className="inline-flex w-fit items-center rounded-md border border-signal-400 bg-signal-300/20 px-2.5 py-1 font-mono text-[0.7rem] font-semibold uppercase tracking-wider text-ink-900">Early access &middot; still being built</span>
-              <h3 id="plan-deskflyai-title" className="mt-3 text-xl font-bold text-ink-900">DeskFlyAI AI Assistant</h3>
+              <h3 id="plan-deskflyai-title" className="mt-3 text-xl font-bold text-ink-900">Circuit11 AI AI Assistant</h3>
               <p className="mt-1 text-lg text-ink-600">A chat assistant for your website that answers customers' everyday questions and hands the tricky ones to you.</p>
               <div className="pricing-box">
                 <img src="/assets/chat.svg" alt="" width="24" height="24" />
                 <FeatureList features={DESKFLYAI_FEATURES} />
               </div>
-              <Link to="/ai-assistant" className="btn-primary pricing-cta">Learn About DeskFlyAI</Link>
+              <Link to="/ai-assistant" className="btn-primary pricing-cta">Learn About Circuit11 AI</Link>
             </article>
           </div>
         </div>
@@ -314,7 +314,7 @@ export default function Services() {
             <p className="mt-4 text-lg text-ink-600">Tell us what you want your customers to be able to do, and we'll tell you honestly which fits, even if the answer is our off-the-shelf software instead of a custom build. We'll talk it over on a quick Zoom call. No pressure, no big-agency runaround.</p>
             <div className="mt-8 flex flex-wrap justify-center gap-4">
               <Link to="/contact" className="btn-primary">Get a Free Quote</Link>
-              <Link to="/ai-assistant" className="btn-secondary">See DeskFlyAI</Link>
+              <Link to="/ai-assistant" className="btn-secondary">See Circuit11 AI</Link>
             </div>
           </div>
         </div>

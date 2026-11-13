@@ -1,4 +1,4 @@
-# Workflows: testing and deploying the three DevForge apps
+# Workflows: testing and deploying the three Circuit11 apps
 
 One home for keeping track of devforgeict, deskflyai and the outreach tool. All of this runs on GitHub (the **Actions**
 tab of each repo) and on Fly.

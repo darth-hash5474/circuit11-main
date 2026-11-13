@@ -1,5 +1,5 @@
 {
-  "success_url": "https://devforgeict.com/success",
+  "success_url": "https://circuit11.com/success",
   "items": [
     {
       "slug": "static-site-payment",
@@ -37,15 +37,15 @@
     },
     {
       "slug": "managed-agent",
-      "product": "Custom DeskFlyAI Agent (managed)",
+      "product": "Custom Circuit11 AI Agent (managed)",
       "description": "A custom AI agent built and managed for your business. Starting at $199 per month.",
       "amount_usd": 199,
       "recurring": "month",
-      "forge_label": "Custom DeskFlyAI Agent, managed ($199/month and up)"
+      "forge_label": "Custom Circuit11 AI Agent, managed ($199/month and up)"
     },
     {
       "slug": "custom-amount",
-      "product": "DevForge ICT: custom payment or invoice",
+      "product": "Circuit11: custom payment or invoice",
       "description": "A payment for a quoted project, deposit, or invoice. You enter the agreed amount.",
       "amount_usd": null,
       "recurring": null,
