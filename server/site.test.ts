@@ -1,8 +1,10 @@
 // The public side of the server: health check, hostnames, the contact form, and running without the dashboard.
 import assert from 'node:assert/strict';
 import test, { afterEach } from 'node:test';
+import http from 'node:http';
 import { createApp } from './app.ts';
 import { loadConfig } from './config.ts';
+import type { Forward } from './tools.ts';
 import { makeWorld, testConfig } from './test-helpers.ts';
 
 const realFetch = globalThis.fetch;
@@ -185,22 +187,22 @@ interface Hit {
   forwarded: string | null;
   body: string;
 }
-function stubTool(reply: () => Response): Hit[] {
+async function toolsWorld(reply: () => Response) {
+  const world = await makeWorld();
   const hits: Hit[] = [];
-  globalThis.fetch = (async (url: string | URL | Request, init?: RequestInit) => {
-    const h = new Headers(init?.headers);
+  const toolsForward: Forward = async (target, init) => {
     hits.push({
-      url: String(url), method: String(init?.method), host: h.get('host'), forwarded: h.get('x-forwarded-for'),
-      body: init?.body ? new TextDecoder().decode(init.body as ArrayBuffer) : '',
+      url: target.href, method: init.method, host: init.headers.get('host'), forwarded: init.headers.get('x-forwarded-for'),
+      body: init.body ? new TextDecoder().decode(init.body) : '',
     });
     return reply();
-  }) as typeof fetch;
-  return hits;
+  };
+  const app = createApp({ config: world.config, auth: world.auth, links: world.links, toolsForward });
+  return { app, hits };
 }
 
 test('a tool is reached at tools.<host>/<tool>, with the prefix removed and the host kept', async () => {
-  const { app } = await makeWorld();
-  const hits = stubTool(() => new Response('<p>hi</p>', { status: 200, headers: { 'content-type': 'text/html' } }));
+  const { app, hits } = await toolsWorld(() => new Response('<p>hi</p>', { status: 200, headers: { 'content-type': 'text/html' } }));
   const res = await app.request('http://x/receptionist/businesses/3?msg=a', { headers: { host: 'tools.example.com' } });
   assert.equal(res.status, 200);
   assert.equal(await res.text(), '<p>hi</p>');
@@ -209,8 +211,7 @@ test('a tool is reached at tools.<host>/<tool>, with the prefix removed and the 
 });
 
 test('posts, cookies and redirects pass through a tool unchanged', async () => {
-  const { app } = await makeWorld();
-  const hits = stubTool(
+  const { app, hits } = await toolsWorld(
     () => new Response(null, { status: 303, headers: { location: '/outreach/campaigns/1', 'set-cookie': 'outreach_session=abc; Path=/outreach; HttpOnly' } }),
   );
   const res = await app.request('http://x/outreach/campaigns', {
@@ -224,8 +225,7 @@ test('posts, cookies and redirects pass through a tool unchanged', async () => {
 });
 
 test('the tools host only serves known tools, and other hosts never reach them', async () => {
-  const { app } = await makeWorld();
-  const hits = stubTool(() => new Response('x'));
+  const { app, hits } = await toolsWorld(() => new Response('x'));
   assert.equal((await app.request('http://x/nothing', { headers: { host: 'tools.example.com' } })).status, 404);
   const root = await app.request('http://x/', { headers: { host: 'tools.example.com' } });
   assert.equal(root.status, 302);
@@ -238,10 +238,39 @@ test('the tools host only serves known tools, and other hosts never reach them',
 });
 
 test('a tool that is down gives a plain message, not a crash', async () => {
-  const { app } = await makeWorld();
-  globalThis.fetch = (async () => {
+  const { app } = await toolsWorld(() => {
     throw new Error('connect ECONNREFUSED');
-  }) as typeof fetch;
+  });
   const res = await app.request('http://x/receptionist/', { headers: { host: 'tools.example.com' } });
   assert.equal(res.status, 502);
+});
+
+test('the real forwarder gives the tool the public Host, the path without its prefix, and every Set-Cookie', async () => {
+  const seen: { host?: string; url?: string; ip?: string; body: string }[] = [];
+  const server = http.createServer((req, res) => {
+    const chunks: Buffer[] = [];
+    req.on('data', (d: Buffer) => chunks.push(d));
+    req.on('end', () => {
+      seen.push({ host: req.headers.host, url: req.url, ip: String(req.headers['x-forwarded-for']), body: Buffer.concat(chunks).toString() });
+      res.setHeader('set-cookie', ['a=1; Path=/outreach', 'b=2; Path=/outreach']);
+      res.statusCode = 200;
+      res.end('hello');
+    });
+  });
+  await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
+  try {
+    const port = (server.address() as { port: number }).port;
+    const world = await makeWorld({ tools: { outreach: `http://127.0.0.1:${port}`, receptionist: `http://127.0.0.1:${port}` } });
+    const res = await world.app.request('http://x/outreach/campaigns/2?x=1', {
+      method: 'POST', headers: { host: 'tools.example.com', 'content-type': 'text/plain' }, body: 'ping',
+    });
+    assert.equal(res.status, 200);
+    assert.equal(await res.text(), 'hello');
+    assert.deepEqual(res.headers.getSetCookie(), ['a=1; Path=/outreach', 'b=2; Path=/outreach']);
+    assert.equal(seen[0]!.host, 'tools.example.com');
+    assert.equal(seen[0]!.url, '/campaigns/2?x=1');
+    assert.equal(seen[0]!.body, 'ping');
+  } finally {
+    server.close();
+  }
 });

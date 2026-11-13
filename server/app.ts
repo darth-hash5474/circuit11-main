@@ -7,7 +7,7 @@ import { compress } from 'hono/compress';
 import { deleteCookie, getCookie, setCookie } from 'hono/cookie';
 import { onRequestPost } from '../functions/api/contact.ts';
 import { Auth, LOCKED_MESSAGE } from './auth.ts';
-import { toolsProxy } from './tools.ts';
+import { toolsProxy, type Forward } from './tools.ts';
 import type { Session } from './auth.ts';
 import type { Config } from './config.ts';
 import { UserError } from './errors.ts';
@@ -28,9 +28,11 @@ export interface Deps {
   /** Null when the dashboard is switched off (see config.dashboardMissing). The site and contact form still work. */
   auth: Auth | null;
   links: Links | null;
+  /** How requests reach the tools. Tests replace it. */
+  toolsForward?: Forward;
 }
 
-export function createApp({ config, auth: maybeAuth, links: maybeLinks }: Deps): Hono<Env> {
+export function createApp({ config, auth: maybeAuth, links: maybeLinks, toolsForward }: Deps): Hono<Env> {
   // When these are null, the gate on /api/* below answers 503 before anything uses them.
   const auth = maybeAuth as Auth;
   const links = maybeLinks as Links;
@@ -91,7 +93,7 @@ export function createApp({ config, auth: maybeAuth, links: maybeLinks }: Deps):
     }
     await next();
   });
-  app.use('*', toolsProxy(config, clientIp));
+  app.use('*', toolsProxy(config, clientIp, toolsForward));
   app.get('/healthz', (c) => c.text('ok', 200, { 'cache-control': 'no-store' }));
 
   // ----------------------------------------------------------------------- the contact form
