@@ -15,7 +15,7 @@ Usage:
 
 Options:
   --json          Print machine-readable JSON (errors go to stderr as JSON)
-  --url URL       Server to use (default https://deskflyai.com; or set DESKFLYAI_URL)
+  --url URL       Server to use (default https://ai.circuit11.com; or set DESKFLYAI_URL)
   -f, --file F    agents.json to apply ("-" reads standard input)
   --dry-run       Show what apply would change and write nothing
   --detailed-exitcode

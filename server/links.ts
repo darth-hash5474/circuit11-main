@@ -21,10 +21,10 @@ export interface LinkInput {
 }
 
 export const DEFAULT_LINKS: LinkInput[] = [
-  { label: 'Fly.io', url: 'https://fly.io/dashboard', note: 'DeskFlyAI hosting' },
+  { label: 'Fly.io', url: 'https://fly.io/dashboard', note: 'Circuit11 AI hosting' },
   { label: 'Stripe', url: 'https://dashboard.stripe.com', note: 'Payments and subscriptions' },
   { label: 'GitHub', url: 'https://github.com', note: 'Code and pull requests' },
-  { label: 'DeskFlyAI operator', url: 'https://deskflyai.com/console#/operator', note: 'All client workspaces' },
+  { label: 'Circuit11 AI operator', url: 'https://ai.circuit11.com/console#/operator', note: 'All client workspaces' },
 ];
 
 const MAX_LINKS = 200;

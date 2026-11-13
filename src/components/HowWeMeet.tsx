@@ -41,7 +41,7 @@ export default function HowWeMeet({ headingId = 'how-we-meet-heading' }: { headi
     <div className="rounded-3xl border border-ink-100 bg-ink-100 p-6 shadow-card sm:p-8">
       <h2 id={headingId} className="text-2xl font-bold tracking-tight text-ink-950">How we meet</h2>
       <p className="mt-2 text-lg text-ink-600">
-        DevForge ICT is a remote-first shop. That keeps our overhead low, which keeps your price low.
+        Circuit11 is a remote-first shop. That keeps our overhead low, which keeps your price low.
       </p>
       <ul className="mt-6 space-y-5">
         {POINTS.map(({ title, body, icon }) => (

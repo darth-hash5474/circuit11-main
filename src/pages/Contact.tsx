@@ -86,7 +86,7 @@ export default function Contact() {
         <div className="grid gap-12 lg:grid-cols-2">
           <div>
             <h1 id="contact-heading" className="text-3xl font-bold tracking-tight text-ink-950 sm:text-4xl">Let's talk about your business</h1>
-            <p className="mt-4 text-lg text-ink-600">Need a website, a custom web app, or a hand with DeskFlyAI? Reach out and we'll get back to you within one business day, usually by email, to set up a quick Zoom call.</p>
+            <p className="mt-4 text-lg text-ink-600">Need a website, a custom web app, or a hand with Circuit11 AI? Reach out and we'll get back to you within one business day, usually by email, to set up a quick Zoom call.</p>
 
             <address className="mt-8 space-y-4 not-italic">
               <InfoItem
@@ -98,7 +98,7 @@ export default function Contact() {
                   </>
                 }
               >
-                <p className="text-ink-600">Based in Wichita, serving businesses across Kansas. Meetings over Zoom.</p>
+                <p className="text-ink-600">Based in Wichita, Kansas. We work with small businesses anywhere in the US, by Zoom, phone and email.</p>
               </InfoItem>
               <InfoItem
                 title="Business Hours"
@@ -205,7 +205,7 @@ export default function Contact() {
                     autoComplete="off"
                     spellCheck="true"
                     className="field-input min-h-[8rem] resize-y"
-                    placeholder="Tell me a little about your business and what you need — a website, a web app, help with DeskFlyAI, or not sure yet."
+                    placeholder="Tell me a little about your business and what you need — a website, a web app, help with Circuit11 AI, or not sure yet."
                   />
                 </div>
 

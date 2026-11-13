@@ -1,5 +1,5 @@
 // Signed, short-lived "bridge" tokens. After you are fully signed in here, one click hands a token to another
-// app (the outreach tool, later DeskFlyAI). The app checks the signature, the audience and the expiry, and accepts
+// app (the outreach tool, later Circuit11 AI). The app checks the signature, the audience and the expiry, and accepts
 // each token only once, then starts its own session. Each app has its own secret, so one leaked secret opens one app.
 import { createHmac, randomBytes, timingSafeEqual } from 'node:crypto';
 
@@ -16,7 +16,7 @@ const mac = (secret: string, body: string): Buffer => createHmac('sha256', secre
 
 export function signSsoToken(app: string, sub: string, secret: string, keyExpiresAt: number, nowS = Date.now() / 1000): string {
   const payload = {
-    iss: 'devforgeict.com',
+    iss: 'circuit11.com',
     aud: app,
     sub,
     iat: Math.floor(nowS),

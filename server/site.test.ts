@@ -53,17 +53,17 @@ test('the health check answers ok and is never cached', async () => {
 
 test('other hostnames are redirected to the main one, keeping path and query', async () => {
   const { app } = await makeWorld();
-  for (const host of ['www.devforgeict.com', 'prairiewebstudio.com']) {
+  for (const host of ['www.circuit11.com', 'prairiewebstudio.com']) {
     const res = await app.request('http://x/services?plan=a', { headers: { host } });
     assert.equal(res.status, 301);
-    assert.equal(res.headers.get('location'), 'https://devforgeict.com/services?plan=a');
+    assert.equal(res.headers.get('location'), 'https://circuit11.com/services?plan=a');
   }
-  assert.notEqual((await app.request('/healthz', { headers: { host: 'devforgeict.com' } })).status, 301);
+  assert.notEqual((await app.request('/healthz', { headers: { host: 'circuit11.com' } })).status, 301);
 });
 
 test('the contact form needs no sign-in or dashboard header, and sends both emails', async () => {
   const sent = stubResend();
-  const { app } = await makeWorld({ resendKey: 'rk', resendFrom: 'hi@devforgeict.com' });
+  const { app } = await makeWorld({ resendKey: 'rk', resendFrom: 'hi@circuit11.com' });
   const res = await post(app, form);
   assert.equal(res.status, 200);
   assert.deepEqual(await res.json(), { ok: true });
@@ -76,7 +76,7 @@ test('the contact form needs no sign-in or dashboard header, and sends both emai
 
 test('the contact form rejects bad input and ignores the honeypot', async () => {
   const sent = stubResend();
-  const { app } = await makeWorld({ resendKey: 'rk', resendFrom: 'hi@devforgeict.com' });
+  const { app } = await makeWorld({ resendKey: 'rk', resendFrom: 'hi@circuit11.com' });
   assert.equal((await post(app, { ...form, email: 'nope' })).status, 400);
   assert.equal((await post(app, { ...form, message: '' })).status, 400);
   assert.equal((await post(app, [1])).status, 400);
@@ -86,7 +86,7 @@ test('the contact form rejects bad input and ignores the honeypot', async () => 
 
 test('a failed lead email is reported, and the form cannot be abused to send forever', async () => {
   stubResend(500);
-  const { app } = await makeWorld({ resendKey: 'rk', resendFrom: 'hi@devforgeict.com' });
+  const { app } = await makeWorld({ resendKey: 'rk', resendFrom: 'hi@circuit11.com' });
   assert.equal((await post(app, form)).status, 502);
   for (let i = 0; i < 4; i++) await post(app, form);
   assert.equal((await post(app, form)).status, 429);
@@ -94,7 +94,7 @@ test('a failed lead email is reported, and the form cannot be abused to send for
 
 test('the contact form refuses big bodies and other methods', async () => {
   stubResend();
-  const { app } = await makeWorld({ resendKey: 'rk', resendFrom: 'hi@devforgeict.com' });
+  const { app } = await makeWorld({ resendKey: 'rk', resendFrom: 'hi@circuit11.com' });
   assert.equal((await post(app, { ...form, message: 'x'.repeat(70_000) })).status, 413);
   const get = await app.request('/api/contact');
   assert.equal(get.status, 405);
@@ -103,7 +103,7 @@ test('the contact form refuses big bodies and other methods', async () => {
 
 test('the contact form rate limit uses the address Fly reports when behind the proxy', async () => {
   stubResend();
-  const { app } = await makeWorld({ trustProxy: true, resendKey: 'rk', resendFrom: 'hi@devforgeict.com' });
+  const { app } = await makeWorld({ trustProxy: true, resendKey: 'rk', resendFrom: 'hi@circuit11.com' });
   for (let i = 0; i < 5; i++) assert.equal((await post(app, form, { 'fly-client-ip': '1.1.1.1' })).status, 200);
   assert.equal((await post(app, form, { 'fly-client-ip': '1.1.1.1' })).status, 429);
   assert.equal((await post(app, form, { 'fly-client-ip': '2.2.2.2', 'x-forwarded-for': '1.1.1.1' })).status, 200);
@@ -111,7 +111,7 @@ test('the contact form rate limit uses the address Fly reports when behind the p
 
 test('without the dashboard settings the site and contact form still run, and the dashboard says it is off', async () => {
   const sent = stubResend();
-  const app = createApp({ config: testConfig({ resendKey: 'rk', resendFrom: 'hi@devforgeict.com' }), auth: null, links: null });
+  const app = createApp({ config: testConfig({ resendKey: 'rk', resendFrom: 'hi@circuit11.com' }), auth: null, links: null });
   assert.equal((await app.request('/healthz')).status, 200);
   assert.equal((await post(app, form)).status, 200);
   assert.equal(sent.length, 2);

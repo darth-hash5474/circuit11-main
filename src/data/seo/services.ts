@@ -4,10 +4,10 @@ export const SERVICES: Service[] = [
   {
     slug: 'web-design',
     name: 'Website design',
-    title: 'Website Design for Kansas Small Businesses',
+    title: 'Website Design for Small Businesses',
     description:
-      'Fast, custom websites for Kansas small businesses. Quick on a phone, set up for Google, and yours to keep. Wichita-based, working over Zoom statewide.',
-    h1: 'Website design for Kansas small businesses',
+      'Fast, custom websites for small businesses. Quick on a phone, set up for Google, and yours to keep. Wichita-based, working with you anywhere by Zoom.',
+    h1: 'Website design for small businesses',
     lede: 'A custom website that loads fast on a phone, says plainly what you do, and sends customers to your phone or inbox. Built in Wichita, yours to keep.',
     sections: [
       {
@@ -68,7 +68,7 @@ export const SERVICES: Service[] = [
       {
         question: 'Do you work with businesses outside Wichita?',
         answer:
-          'Yes. We work with businesses across Kansas over Zoom and email, so you never have to travel for a meeting.',
+          'Yes. We work with businesses anywhere over Zoom and email, so you never have to travel for a meeting.',
       },
     ],
     related: {
@@ -79,10 +79,10 @@ export const SERVICES: Service[] = [
   {
     slug: 'web-apps',
     name: 'Custom web apps',
-    title: 'Custom Web Applications & Business Software in Kansas',
+    title: 'Custom Web Applications & Business Software',
     description:
-      'Custom web apps for Kansas businesses: customer logins, online payments, booking and staff dashboards you own. Built in Wichita, remote statewide.',
-    h1: 'Custom web applications and business software for Kansas businesses',
+      'Custom web apps for small businesses: customer logins, online payments, booking and staff dashboards you own. Built in Wichita, remote anywhere.',
+    h1: 'Custom web applications and business software for small businesses',
     lede: 'When a brochure site is not enough: customer logins, online payments, appointment booking or a private staff dashboard, built around how your business works.',
     sections: [
       {
@@ -149,10 +149,10 @@ export const SERVICES: Service[] = [
   {
     slug: 'local-seo',
     name: 'Local SEO',
-    title: 'Local SEO for Kansas Small Businesses',
+    title: 'Local SEO for Small Businesses',
     description:
-      'Local search setup for Kansas small businesses: site structure, fast pages and Google Business Profile guidance so nearby customers find you. No ranking promises.',
-    h1: 'Local SEO for Kansas small businesses',
+      'Local search setup for small businesses: site structure, fast pages and Google Business Profile guidance so nearby customers find you. No ranking promises.',
+    h1: 'Local SEO for small businesses',
     lede: 'Help the people who are searching for what you do, in your town, find your business instead of a competitor. Honest groundwork, no ranking guarantees.',
     sections: [
       {
@@ -221,7 +221,7 @@ export const SERVICES: Service[] = [
     name: 'Website care plans',
     title: 'Website Care & Maintenance Plans for Small Businesses',
     description:
-      'Optional website care plans: hosting, uptime monitoring, small monthly updates and priority support. Kansas-based, cancel any time.',
+      'Optional website care plans: hosting, uptime monitoring, small monthly updates and priority support. Wichita-based, cancel any time.',
     h1: 'Website care and maintenance plans',
     lede: 'Keep your site running, current and fast without thinking about it. Hosting, monitoring, small updates and a person to call.',
     sections: [

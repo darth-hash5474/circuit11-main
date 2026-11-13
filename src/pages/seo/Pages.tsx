@@ -98,7 +98,7 @@ export function AreaPage() {
           <H2>How people in {a.name} find us</H2>
           <p>{a.searchers}</p>
           <p className="border-l-4 border-signal-400 pl-4">
-            {a.county}. We work with every Kansas client over Zoom, phone and email, so there is no travel and nothing to schedule around a drive.
+            {a.county}. We work with every client over Zoom, phone and email, so there is no travel and nothing to schedule around a drive.
           </p>
         </Prose>
       </section>
@@ -145,7 +145,7 @@ export function GuidePage() {
 export function IndustriesHub() {
   return (
     <>
-      <PageHeader trail={[['Home', '/'], ['Industries']]} h1="Websites for the businesses that keep Kansas running" lede="Pick your kind of business to see what its website needs to do, and what usually goes wrong." />
+      <PageHeader trail={[['Home', '/'], ['Industries']]} h1="Websites for the businesses that keep their towns running" lede="Pick your kind of business to see what its website needs to do, and what usually goes wrong." />
       <LinkList heading="Industries" items={INDUSTRIES.map((x) => ({ to: industryPath(x.slug), label: x.name, note: x.description.slice(0, 70) + '…' }))} />
       <CtaBand />
     </>
@@ -155,7 +155,7 @@ export function IndustriesHub() {
 export function AreasHub() {
   return (
     <>
-      <PageHeader trail={[['Home', '/'], ['Kansas']]} h1="Serving Wichita and all of Kansas" lede="Based in Wichita, working with small businesses across the state by Zoom, phone and email." />
+      <PageHeader trail={[['Home', '/'], ['Kansas']]} h1="The Kansas towns we know best" lede="Based in Wichita. We work with small businesses anywhere by Zoom, phone and email, and these are the Kansas towns we know best." />
       <LinkList heading="Where we work" items={AREAS.map((x) => ({ to: areaPath(x.slug), label: x.name, note: x.county }))} />
       <CtaBand />
     </>
@@ -165,7 +165,7 @@ export function AreasHub() {
 export function GuidesHub() {
   return (
     <>
-      <PageHeader trail={[['Home', '/'], ['Guides']]} h1="Plain-language guides for small business websites" lede="Short, practical answers to what Kansas business owners ask us most." />
+      <PageHeader trail={[['Home', '/'], ['Guides']]} h1="Plain-language guides for small business websites" lede="Short, practical answers to what small business owners ask us most." />
       <LinkList heading="Guides" items={GUIDES.map((x) => ({ to: guidePath(x.slug), label: x.h1 }))} />
       <CtaBand />
     </>

@@ -19,15 +19,15 @@ describe("connecting", () => {
   });
 
   test("the base URL gets /api/v1 added once", () => {
-    assert.equal(normalizeBaseUrl("https://deskflyai.com"), "https://deskflyai.com/api/v1");
-    assert.equal(normalizeBaseUrl("https://deskflyai.com/"), "https://deskflyai.com/api/v1");
-    assert.equal(normalizeBaseUrl("https://deskflyai.com/api/v1/"), "https://deskflyai.com/api/v1");
+    assert.equal(normalizeBaseUrl("https://ai.circuit11.com"), "https://ai.circuit11.com/api/v1");
+    assert.equal(normalizeBaseUrl("https://ai.circuit11.com/"), "https://ai.circuit11.com/api/v1");
+    assert.equal(normalizeBaseUrl("https://ai.circuit11.com/api/v1/"), "https://ai.circuit11.com/api/v1");
   });
 
   test("a token is never sent over plaintext HTTP to another machine", () => {
-    assert.throws(() => normalizeBaseUrl("http://deskflyai.com"), /plaintext/);
+    assert.throws(() => normalizeBaseUrl("http://ai.circuit11.com"), /plaintext/);
     assert.throws(() => normalizeBaseUrl("http://10.0.0.5:8000"), /plaintext/);
-    assert.throws(() => normalizeBaseUrl("ftp://deskflyai.com"), /plaintext/);
+    assert.throws(() => normalizeBaseUrl("ftp://ai.circuit11.com"), /plaintext/);
     assert.throws(() => normalizeBaseUrl("not a url"), /valid URL/);
     for (const ok of ["http://localhost:8000", "http://127.0.0.1:1", "http://[::1]:8000", "http://dev.localhost"]) {
       assert.doesNotThrow(() => normalizeBaseUrl(ok), ok);

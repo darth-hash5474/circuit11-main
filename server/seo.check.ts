@@ -41,16 +41,16 @@ test('area pages carry distinct local content', () => {
 });
 
 test('sitemap lists every indexable page once', () => {
-  const xml = sitemapXml('https://devforgeict.com');
+  const xml = sitemapXml('https://circuit11.com');
   const locs = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]);
   assert.equal(new Set(locs).size, locs.length);
-  for (const r of generatedRoutes()) assert.ok(locs.includes('https://devforgeict.com' + r.path), r.path);
+  for (const r of generatedRoutes()) assert.ok(locs.includes('https://circuit11.com' + r.path), r.path);
   assert.ok(!locs.some((l) => /dashboard|success/.test(l ?? '')));
 });
 
 test('generated pages emit canonical, breadcrumbs and FAQ markup', () => {
   const tags = headTags('/areas/wichita');
-  assert.ok(tags.some((t) => t.attrs['rel'] === 'canonical' && t.attrs['href'] === 'https://devforgeict.com/areas/wichita'));
+  assert.ok(tags.some((t) => t.attrs['rel'] === 'canonical' && t.attrs['href'] === 'https://circuit11.com/areas/wichita'));
   const ld = tags.find((t) => t.attrs['type'] === 'application/ld+json')!.children!;
   assert.ok(ld.includes('BreadcrumbList') && ld.includes('FAQPage') && ld.includes('"Service"'));
 });

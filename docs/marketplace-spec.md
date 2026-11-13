@@ -1,14 +1,14 @@
-# DevForge ICT Shop: build spec
+# Circuit11 Shop: build spec
 
-A store on devforgeict.com, run by DevForge ICT as a local tech shop, that sells **websites and the software that goes with them**: ready-made
-site templates by business type, add-ons and software (DeskFlyAI assistant, online booking, review requests, menu editor, care
+A store on circuit11.com, run by Circuit11 as a local tech shop, that sells **websites and the software that goes with them**: ready-made
+site templates by business type, add-ons and software (Circuit11 AI assistant, online booking, review requests, menu editor, care
 plan), one cart, one checkout with a saved card, and a "My shop" page of everything a client owns.
 
 ## Scope rules (this is a one-person business)
 
 - **Everything is sold, built and supported online.** Work happens by email and Zoom; nothing needs a site visit, and nothing is remote-desktop IT repair. There is no "fixes and setup" department, no hourly tech help, no on-site anything.
 - **Capacity is a product feature.** The store shows "build slots" per month (for example 3 of 4 open) and the order panel says when the next slot opens. When slots are full, ordering still works but the start date moves out. Set the real number from how many launches you can deliver, not from the 5-day promise.
-- **Add-ons stay productized.** Software that runs on its own (DeskFlyAI, booking, review requests) scales; anything that needs your hands per customer does not belong on the shelf.
+- **Add-ons stay productized.** Software that runs on its own (Circuit11 AI, booking, review requests) scales; anything that needs your hands per customer does not belong on the shelf.
 
 ## Look and feel
 
@@ -21,7 +21,7 @@ with customers.
 `#06140e`, band `#040d09`, card `#0d2f20` / `#11382a`, border `#1d4a33` / `#2f7a52`, text `#eaf6ee`, muted `#a9c9b6`, copper
 gold `#e6b34a` (the one action color; button text `#1a1204`), link mint `#7ee0a6`, ok `#5ee38f`. B612 headings and body, B612
 Mono for readouts, part numbers and prices. A faint 28px grid pattern on the background. Lowest text pairing is 7.2:1.
-The company is **DevForge ICT**; the shop is a section of it, so the header reads "DevForge ICT" with "Tech Shop" under it.
+The company is **Circuit11**; the shop is a section of it, so the header reads "Circuit11" with "Tech Shop" under it.
 Copy is plain-spoken and local: Wichita and Kansas, "by email and Zoom", posted prices, one real person answers.
 
 A clickable mockup of every screen below was made alongside this file.
@@ -55,7 +55,7 @@ template page is static and indexable. No catalog database is needed for version
 ## Payments, the way a game store does it
 
 What makes that kind of checkout feel good is a persistent account: one cart, one checkout, a card saved once, and a library
-that remembers what you own. Mapped to Stripe, so DevForge never touches card data:
+that remembers what you own. Mapped to Stripe, so Circuit11 never touches card data:
 
 1. **One Stripe Customer per client**, created at first checkout. Clients sign in with the existing emailed 6-digit code (no password); the server already has `login_codes`.
 2. **Cart to one Checkout Session.** Hosted Stripe Checkout. When the cart has monthly plugins the session is in subscription mode with the one-time template and plugin prices as extra line items; a cart with no monthly items is a one-time payment.
@@ -63,7 +63,7 @@ that remembers what you own. Mapped to Stripe, so DevForge never touches card da
 4. **My shop from webhooks.** `checkout.session.completed`, `invoice.paid`, `customer.subscription.updated`, `customer.subscription.deleted` and `charge.refunded` keep orders, projects and plugin subscriptions in our database current. My shop is read from our database, never trusted from the browser.
 5. **Manage billing** opens a Stripe Billing Portal session: update a card, view invoices, cancel a plugin.
 6. **Receipts** come from Stripe and are listed in the library.
-7. **Test mode first.** Build and demo against Stripe test keys, as DeskFlyAI does, before live keys.
+7. **Test mode first.** Build and demo against Stripe test keys, as Circuit11 AI does, before live keys.
 
 Phase 0 needs none of this: each template is a Stripe product with a Payment Link, created by the existing
 `deploy/stripe-catalog.json` and `deploy/setup-stripe.py`, and `/success` already exists.
@@ -86,15 +86,15 @@ a styled page from its own site, logo and notes.
 
 ## Plugins
 
-Sold on the side and addable later from the library. Placeholders: DeskFlyAI assistant (monthly), online booking, review
-requests, menu editor, TLC care plan (monthly). Each lists the genres it fits. DeskFlyAI plugins link
-to the client's DeskFlyAI workspace through the existing single sign-on.
+Sold on the side and addable later from the library. Placeholders: Circuit11 AI assistant (monthly), online booking, review
+requests, menu editor, TLC care plan (monthly). Each lists the genres it fits. Circuit11 AI plugins link
+to the client's Circuit11 AI workspace through the existing single sign-on.
 
 ## Build order
 
 0. **Catalog and Payment Links** (days): templates data file, `/templates` pages, one Payment Link per template, intake by email form. Sells the first sites with no accounts.
 1. **Cart, Checkout, accounts, library**: customers, email-code sign-in, Checkout Sessions, webhooks, orders and projects tables, read-only library, operator Orders board.
-2. **Plugins and billing**: plugin subscriptions, Billing Portal, add a plugin to an existing site, DeskFlyAI link.
+2. **Plugins and billing**: plugin subscriptions, Billing Portal, add a plugin to an existing site, Circuit11 AI link.
 3. **Growth**: genre voting results in the operator dashboard, outreach tool feeding drafts, reviews and case studies.
 
 ## Open decisions

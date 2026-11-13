@@ -103,7 +103,7 @@ export class Auth {
     await this.audit('login.code_sent');
     await this.mailer.send({
       to: email,
-      subject: 'Your DevForge sign-in code',
+      subject: 'Your Circuit11 sign-in code',
       text: `Your sign-in code is ${code}\n\nIt works once and expires in 10 minutes. After entering it you'll be asked for your access key.\n\nIf you didn't ask for this, ignore this email.`,
     });
   }
@@ -274,7 +274,7 @@ export class Auth {
     await this.mailer
       .send({
         to: session.email,
-        subject: mode === 'rotate' ? 'Your DevForge access key was rotated' : 'Your DevForge access key was reset',
+        subject: mode === 'rotate' ? 'Your Circuit11 access key was rotated' : 'Your Circuit11 access key was reset',
         text:
           `Your access key was ${mode === 'rotate' ? 'rotated' : 'reset'} just now, and every other session was signed out.\n` +
           `The new key expires in ${Math.round(this.config.keyTtlS / 86400)} days.\n\n` +

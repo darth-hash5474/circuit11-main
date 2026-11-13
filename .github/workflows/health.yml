@@ -35,8 +35,8 @@ jobs:
             echo "$name $url -> $code ($result)"
             echo "| $name | $url | $code | $result |" >> "$GITHUB_STEP_SUMMARY"
           }
-          check devforgeict https://devforgeict.com/healthz "200"
-          check deskflyai https://deskflyai.com/health "200"
+          check devforgeict https://circuit11.com/healthz "200"
+          check deskflyai https://ai.circuit11.com/health "200"
           # The outreach tool is behind a sign-in, so "401" means it is running and correctly refusing strangers.
-          check outreach https://outreach.devforgeict.com/ "200 401"
+          check outreach https://outreach.circuit11.com/ "200 401"
           exit $fail

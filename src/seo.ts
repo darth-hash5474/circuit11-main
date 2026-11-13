@@ -14,7 +14,7 @@ const INDEX_ROBOTS = 'index, follow, max-image-preview:large, max-snippet:-1, ma
 const NOINDEX_ROBOTS = 'noindex, nofollow';
 
 const ORG_DESCRIPTION =
-  'DevForge ICT is a Wichita, KS web studio and software company. We build fast, affordable websites and custom web applications for Kansas small businesses, and we make DeskFlyAI, an AI assistant that answers customer questions on your website.';
+  'Circuit11 is a Wichita, KS tech shop. We build fast, affordable websites and custom web applications for small businesses anywhere in the US, and we make Circuit11 AI, an AI assistant that answers customer questions on your website.';
 
 export type PageConfig = {
   title: string;
@@ -40,65 +40,65 @@ export type HeadTag = {
 
 export const PAGES: Record<string, PageConfig> = {
   '/': {
-    title: 'Web Design, Web Apps & Business Software | Wichita, KS',
+    title: 'Websites, Web Apps & Software for Small Business | Circuit11',
     description:
-      'DevForge ICT builds fast, affordable websites and custom web applications for Wichita and Kansas small businesses, and makes DeskFlyAI, an AI assistant for your website. Honest pricing, meetings over Zoom.',
-    ogTitle: 'DevForge ICT — Wichita Web Design, Web Apps & Software',
+      'Circuit11 is a Wichita, KS tech shop. We build fast websites and web apps for small businesses anywhere in the US, plus Circuit11 AI, an AI assistant. Posted prices.',
+    ogTitle: 'Circuit11: Websites & Software for Small Business',
     ogDescription:
-      'Custom websites and web apps you own, plus ready-made software for Kansas small businesses. Quick to load, easy to find on Google, and priced for Main Street.',
+      'Websites and web apps you own, plus an AI assistant for your site. Quick to load, easy to find on Google, priced in plain sight. A Wichita tech shop that works with you anywhere.',
     orgDescription: ORG_DESCRIPTION,
   },
   '/services': {
-    title: 'Services — Websites, Web Apps & Software | Wichita, KS',
+    title: 'Services: Websites, Web Apps & Software | Circuit11',
     description:
-      'Simple Sites for getting found, Multi-Layer Sites (custom web apps with logins, payments & dashboards), and DeskFlyAI, our AI website assistant, for Wichita & Kansas businesses. Compare them and see live demos.',
-    ogTitle: 'Services — Wichita, KS | DevForge ICT',
+      'Simple Sites for getting found, Multi-Layer Sites (web apps with logins and payments), and Circuit11 AI, our AI website assistant, for small businesses anywhere. Compare them.',
+    ogTitle: 'Services: Websites, Web Apps & Software | Circuit11',
     ogDescription:
       'Simple Sites for getting found, Multi-Layer Sites for logins, payments & bookings, and ready-made software. Compare them side by side.',
     orgDescription: ORG_DESCRIPTION,
   },
   '/ai-assistant': {
-    title: 'DeskFlyAI AI Assistant for Small Business Websites | Wichita, KS',
+    title: 'Circuit11 AI: An AI Assistant for Small Business Websites | Circuit11',
     description:
-      'DeskFlyAI is an AI assistant for small-business websites, made in Wichita by DevForge ICT. It answers customer questions from your info and hands tricky ones to you. Free to try. Early access, still being built.',
-    ogTitle: 'DeskFlyAI — Let Your Website Answer the Easy Questions',
+      'Circuit11 AI is an AI assistant for small-business websites, made in Wichita by Circuit11. It answers customer questions from your info and hands tricky ones to you.',
+    ogTitle: 'Circuit11 AI — Let Your Website Answer the Easy Questions',
     ogDescription:
       'An AI assistant for small-business websites, made in Wichita. Answers from your info, always says it\'s an AI, and hands tricky questions to you. Free to try.',
     orgDescription: ORG_DESCRIPTION,
   },
   '/faq': {
-    title: 'Web Design & Software FAQ | Wichita, KS',
+    title: 'Web Design & Software FAQ | Circuit11',
     description:
-      'Answers to common questions about DevForge ICT — timelines, Zoom meetings, ownership, local SEO, and our DeskFlyAI AI assistant — for Wichita and Kansas businesses.',
-    ogTitle: 'FAQ — Wichita, KS | DevForge ICT',
+      'Answers to common questions about Circuit11: timelines, Zoom meetings, ownership, local SEO, and our Circuit11 AI AI assistant, for small businesses anywhere in the US.',
+    ogTitle: 'FAQ | Circuit11',
     ogDescription:
-      'Common questions about our websites, web apps, software, and how we work with Wichita and Kansas businesses.',
+      'Common questions about our websites, web apps and software, and how we work with small businesses by Zoom and email.',
     orgDescription: ORG_DESCRIPTION,
     faq: true,
   },
   '/contact': {
-    title: 'Contact Us | Wichita, KS',
+    title: 'Contact Circuit11 | Wichita, KS',
     description:
-      'Get in touch with DevForge ICT for a free website or web app quote, or questions about DeskFlyAI. Serving Wichita and all of Kansas over Zoom and email. We respond within one business day.',
-    ogTitle: 'Contact — Wichita, KS | DevForge ICT',
+      'Get in touch with Circuit11 for a free website or web app quote, or questions about Circuit11 AI. We work with small businesses anywhere in the US by Zoom and email.',
+    ogTitle: 'Contact | Circuit11',
     ogDescription:
-      'Need a website, a custom web app, or help answering customer questions? Serving Wichita and all of Kansas over Zoom and email. We respond within one business day.',
+      'Need a website, a web app, or help answering customer questions? We work with small businesses anywhere in the US by Zoom and email, and we answer fast.',
     orgDescription: ORG_DESCRIPTION,
   },
   '/success': {
-    title: 'Thank You | DevForge ICT',
-    description: 'Your payment was successful. Thank you for choosing DevForge ICT.',
+    title: 'Thank You | Circuit11',
+    description: 'Your payment was successful. Thank you for choosing Circuit11.',
     noindex: true,
   },
   '/dashboard': {
-    title: 'Dashboard | DevForge ICT',
+    title: 'Dashboard | Circuit11',
     description: 'Private operator dashboard.',
     noindex: true,
     minimal: true,
   },
   404: {
-    title: 'Page Not Found | DevForge ICT',
-    description: "The page you're looking for doesn't exist. Head back to DevForge ICT's homepage.",
+    title: 'Page Not Found | Circuit11',
+    description: "The page you're looking for doesn't exist. Head back to Circuit11's homepage.",
     noindex: true,
     minimal: true,
   },
@@ -125,7 +125,7 @@ const faqNode = (path: string, faqs: Faq[]) => ({
 });
 
 // Adds the brand to a title only when it still fits in a search result.
-const brand = (t: string) => (t.length + 15 <= 66 ? `${t} | DevForge ICT` : t);
+const brand = (t: string) => (t.length + 12 <= 66 ? `${t} | Circuit11` : t);
 
 const ORG_REF = { '@id': `${SITE_URL}/#organization` };
 
@@ -134,11 +134,11 @@ function generatedPage(pathname: string): PageConfig | undefined {
   const base = { orgDescription: ORG_DESCRIPTION };
 
   if (pathname === '/industries')
-    return { ...base, title: 'Websites for Kansas Industries | DevForge ICT', description: 'Websites and software for Kansas farms, salons, restaurants, contractors, auto shops, retail, wellness practices and nonprofits. See what your site needs.', graph: [crumbs([['Home', '/'], ['Industries', '/industries']])] };
+    return { ...base, title: 'Websites for Every Kind of Small Business | Circuit11', description: 'Websites and software for farms, salons, restaurants, contractors, auto shops, retail, wellness practices and nonprofits. See what your site needs to do.', graph: [crumbs([['Home', '/'], ['Industries', '/industries']])] };
   if (pathname === '/areas')
-    return { ...base, title: 'Web Developer Serving Wichita & All of Kansas | DevForge ICT', description: 'Websites and software for small businesses in Wichita, Newton, Hutchinson, Salina, Manhattan, Topeka, Lawrence, Dodge City, Garden City and across Kansas, by Zoom and email.', graph: [crumbs([['Home', '/'], ['Kansas', '/areas']])] };
+    return { ...base, title: 'Web Developer in Wichita & the Kansas Towns We Know Best | Circuit11', description: 'Based in Wichita, working by Zoom and email with small businesses anywhere. The Kansas towns we know best: Newton, Hutchinson, Salina, Manhattan, Topeka, Lawrence, Dodge City.', graph: [crumbs([['Home', '/'], ['Kansas', '/areas']])] };
   if (pathname === '/guides')
-    return { ...base, title: 'Small Business Website Guides | DevForge ICT', description: 'Plain-language guides for Kansas small businesses: what a website costs, setting up a Google Business Profile, a website checklist, and Facebook versus a website.', graph: [crumbs([['Home', '/'], ['Guides', '/guides']])] };
+    return { ...base, title: 'Small Business Website Guides | Circuit11', description: 'Plain-language guides for small businesses: what a website costs, setting up a Google Business Profile, a website checklist, and Facebook versus a website.', graph: [crumbs([['Home', '/'], ['Guides', '/guides']])] };
 
   if (section === 'services') {
     const s = findService(slug);
@@ -261,9 +261,9 @@ const AREA_SERVED = [
 const OFFERS: [name: string, description: string][] = [
   ['Simple Static Site', 'Custom multi-page static website. Fast, search-friendly, and fully yours at launch.'],
   ['Full Custom Web Application', 'Custom web application with secure authentication and two free code reviews after deployment.'],
-  ['DeskFlyAI AI Assistant', 'Self-serve AI chat assistant for small-business websites, made by DevForge ICT. Answers customer questions from the business\'s own information, discloses that it is an AI, and hands conversations to a person when needed. Free plan available; early access.'],
-  ['TLC (Monthly)', 'Optional post-launch care plan for any DevForge ICT project, static site or web application: hosting and uptime monitoring, up to two small updates a month, and priority phone support. Cancel anytime.'],
-  ['TLC (Quarterly)', 'Optional post-launch care plan for any DevForge ICT project billed every three months: everything in the monthly TLC plan, plus one seasonal refresh of copy, photos, and a speed/security check.'],
+  ['Circuit11 AI AI Assistant', 'Self-serve AI chat assistant for small-business websites, made by Circuit11. Answers customer questions from the business\'s own information, discloses that it is an AI, and hands conversations to a person when needed. Free plan available; early access.'],
+  ['TLC (Monthly)', 'Optional post-launch care plan for any Circuit11 project, static site or web application: hosting and uptime monitoring, up to two small updates a month, and priority phone support. Cancel anytime.'],
+  ['TLC (Quarterly)', 'Optional post-launch care plan for any Circuit11 project billed every three months: everything in the monthly TLC plan, plus one seasonal refresh of copy, photos, and a speed/security check.'],
   ['Static Site Bug Fix — Diagnostic', 'Flat diagnostic fee to investigate a static site issue, credited toward the repair cost if you approve the quote.'],
   ['Web App Bug Fix — Diagnostic', 'Flat diagnostic fee to investigate a web application issue, credited toward the repair cost if you approve the quote.'],
   ['Minor Bug Fix', 'Flat-rate fix for a minor issue such as a typo, broken link, image swap, or styling tweak, on either a static site or web application.'],

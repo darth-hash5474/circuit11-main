@@ -1,4 +1,4 @@
-# DevForge ICT marketing site (devforgeict.com).
+# Circuit11 marketing site (circuit11.com).
 # Secrets (set with `fly secrets set`, never committed):
 #   Contact form:  RESEND_API_KEY, RESEND_FROM (CONTACT_TO is below)
 #   Dashboard login (all five of these plus the two above must be set, or the dashboard stays OFF and only the site runs):
@@ -12,9 +12,9 @@ primary_region = "dfw"
 
 [env]
   PORT = "8080"
-  CANONICAL_HOST = "devforgeict.com"
-  REDIRECT_HOSTS = "www.devforgeict.com,prairiewebstudio.com,www.prairiewebstudio.com"
-  CONTACT_TO = "contact@devforgeict.com"
+  CANONICAL_HOST = "circuit11.com"
+  REDIRECT_HOSTS = "www.circuit11.com,devforgeict.com,www.devforgeict.com,prairiewebstudio.com,www.prairiewebstudio.com"
+  CONTACT_TO = "contact@circuit11.com"
   TRUST_PROXY = "1" # Fly is the proxy: use its client address for rate limits
 
 [http_service]

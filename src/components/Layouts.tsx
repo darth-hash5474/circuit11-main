@@ -40,7 +40,7 @@ export function MinimalLayout() {
 
         <footer className="border-t border-ink-100 bg-ink-100 py-6">
           <p className="text-center text-sm text-ink-500">
-            &copy; <span suppressHydrationWarning>{new Date().getFullYear()}</span> DevForge ICT. All rights reserved.
+            &copy; <span suppressHydrationWarning>{new Date().getFullYear()}</span> Circuit11. All rights reserved.
           </p>
         </footer>
       </div>
