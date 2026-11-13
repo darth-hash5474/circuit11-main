@@ -26,7 +26,7 @@ export function PageHeader({ trail, h1, lede }: { trail: [string, string?][]; h1
         <h1 className="mt-6 max-w-3xl text-3xl font-bold tracking-tight text-white sm:text-5xl">{h1}</h1>
         <p className="mt-5 max-w-2xl text-lg text-ink-800">{lede}</p>
         <div className="mt-8 flex flex-wrap gap-3">
-          <Link to="/contact" className="btn-primary bg-signal-400 text-[#0d1828] hover:bg-signal-300">Book a free call</Link>
+          <Link to="/contact" className="btn-primary bg-signal-400 text-[#1a1204] hover:bg-signal-300">Book a free call</Link>
           <Link to="/services" className="btn-secondary">See services</Link>
         </div>
       </div>

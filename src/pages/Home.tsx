@@ -19,15 +19,15 @@ function KansasChart() {
   const pts = OUTLINE.map(([lo, la]) => `${px(lo).toFixed(1)},${py(la).toFixed(1)}`).join(' ');
   return (
     <svg viewBox={`0 0 ${w.toFixed(0)} ${h.toFixed(0)}`} role="img" aria-label="Map of Kansas showing the towns we serve" className="w-full">
-      <polygon points={pts} fill="#162235" stroke="#5a8ad6" strokeWidth="1.5" />
+      <polygon points={pts} fill="#0d2f20" stroke="#4fcb85" strokeWidth="1.5" />
       {AREAS.filter((a) => !a.group).map((a) => (
         <Link key={a.slug} to={areaPath(a.slug)} aria-label={`${a.name}, Kansas`}>
-          <circle cx={px(a.lon)} cy={py(a.lat)} r={a.slug === 'wichita' ? 6 : 4} fill={a.slug === 'wichita' ? '#e8c873' : '#8aaee6'} stroke="#0d1828" strokeWidth="1.5" />
+          <circle cx={px(a.lon)} cy={py(a.lat)} r={a.slug === 'wichita' ? 6 : 4} fill={a.slug === 'wichita' ? '#e6b34a' : '#7ee0a6'} stroke="#06140e" strokeWidth="1.5" />
           <text
             x={px(a.lon) + (LEFT.has(a.slug) ? -8 : ABOVE.has(a.slug) ? 0 : 8)}
             y={py(a.lat) + (ABOVE.has(a.slug) ? -9 : 4)}
             textAnchor={LEFT.has(a.slug) ? 'end' : ABOVE.has(a.slug) ? 'middle' : 'start'}
-            fontSize="11" fontFamily="B612, sans-serif" fill="#e8ecf1"
+            fontSize="11" fontFamily="B612, sans-serif" fill="#eaf6ee"
           >{a.name}</text>
         </Link>
       ))}
@@ -63,7 +63,7 @@ export default function Home() {
               We build fast websites, booking tools and custom software for the farms, shops, salons, restaurants and trades that keep Kansas running. Owned by a small business owner, for small business owners.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link to="/contact" className="btn-primary bg-signal-400 text-[#0d1828] hover:bg-signal-300">Book a free call</Link>
+              <Link to="/contact" className="btn-primary bg-signal-400 text-[#1a1204] hover:bg-signal-300">Book a free call</Link>
               <Link to="/services" className="btn-secondary">See services</Link>
             </div>
           </div>

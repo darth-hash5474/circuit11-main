@@ -43,11 +43,14 @@
   *,
   ::before,
   ::after {
-    --tw-ring-offset-color: #0d1828;
+    --tw-ring-offset-color: #06140e;
   }
 
   body {
     background-color: theme('colors.ink.50');
+    background-image: linear-gradient(rgba(126, 224, 166, 0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(126, 224, 166, 0.04) 1px, transparent 1px);
+    background-size: 28px 28px;
+    background-attachment: fixed;
     font-size: 1.0625rem;
     line-height: 1.65;
   }
@@ -78,7 +81,7 @@
   }
 
   .btn-primary {
-    @apply inline-flex min-h-[2.75rem] items-center justify-center rounded-lg bg-brand-600 px-6 py-3 font-sans text-sm font-bold text-white transition-colors hover:bg-brand-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-300;
+    @apply inline-flex min-h-[2.75rem] items-center justify-center rounded-lg bg-signal-400 px-6 py-3 font-sans text-sm font-bold text-[#1a1204] transition-colors hover:bg-signal-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-300;
   }
 
   .btn-secondary {
@@ -142,7 +145,7 @@
 
 /* Solid darker band: the hero, page headers and footer sit one step below the page so the rhythm survives a dark page. */
 .band-navy {
-  background-color: #091321;
+  background-color: #040d09;
   color: #fff;
 }
 
@@ -156,26 +159,26 @@
   font-size: 0.75rem;
   line-height: 1rem;
   font-weight: 700;
-  border: 1px solid #364559;
-  background: #162235;
-  color: #d5dce4;
+  border: 1px solid #2a6044;
+  background: #0d2f20;
+  color: #d3e8dc;
 }
 .svc-band-simple {
-  background: #0d1828;
-  border-top: 1px solid #243245;
+  background: #06140e;
+  border-top: 1px solid #1d4a33;
 }
 .svc-band-multi {
-  background-color: #091321;
+  background-color: #040d09;
   color: #fff;
 }
 .svc-band-multi .svc-eyebrow {
-  border-color: #364559;
-  background: #162235;
-  color: #d5dce4;
+  border-color: #2a6044;
+  background: #0d2f20;
+  color: #d3e8dc;
 }
 .svc-band-multi .pricing-card,
 .svc-band-multi .card {
-  color: #e8ecf1;
+  color: #eaf6ee;
 }
 
 .svc-choice {
@@ -184,30 +187,30 @@
   align-items: flex-start;
   gap: 0.75rem;
   border-radius: 5px;
-  border: 1px solid #364559;
-  background: #162235;
+  border: 1px solid #2a6044;
+  background: #0d2f20;
   padding: 1.75rem;
   text-decoration: none;
-  color: #e8ecf1;
+  color: #eaf6ee;
   transition: border-color 0.15s, box-shadow 0.15s;
 }
 .svc-choice:hover {
-  border-color: #5a8ad6;
+  border-color: #4fcb85;
   box-shadow: 0 6px 18px -8px rgba(0, 0, 0, 0.6);
 }
 .svc-choice:focus-visible {
-  outline: 2px solid #8aaee6;
+  outline: 2px solid #7ee0a6;
   outline-offset: 3px;
 }
 .svc-choice-multi {
-  background: #091321;
-  border-color: #364559;
+  background: #040d09;
+  border-color: #2a6044;
   color: #fff;
 }
 .svc-choice-multi .svc-eyebrow {
-  border-color: #364559;
-  background: #162235;
-  color: #d5dce4;
+  border-color: #2a6044;
+  background: #0d2f20;
+  color: #d3e8dc;
 }
 /* The line icons are dark-on-light artwork; on a dark card they are drawn white. */
 .svc-choice img {
@@ -218,20 +221,20 @@
   line-height: 1.5;
 }
 .svc-choice-body {
-  color: #b3bfcc;
+  color: #bdd8c7;
 }
 .svc-choice-multi .svc-choice-body {
-  color: #d5dce4;
+  color: #d3e8dc;
 }
 .svc-choice-link {
   margin-top: auto;
   font-family: theme('fontFamily.sans');
   font-size: 0.875rem;
   font-weight: 700;
-  color: #8aaee6;
+  color: #7ee0a6;
 }
 .svc-choice-multi .svc-choice-link {
-  color: #e8c873;
+  color: #e6b34a;
 }
 
 .svc-compare {
@@ -239,9 +242,9 @@
   border-collapse: separate;
   border-spacing: 0;
   overflow: hidden;
-  border: 1px solid #364559;
+  border: 1px solid #2a6044;
   border-radius: 5px;
-  background: #162235;
+  background: #0d2f20;
   font-size: 1rem;
   line-height: 1.5;
 }
@@ -250,7 +253,7 @@
   padding: 0.875rem 1rem;
   text-align: left;
   vertical-align: top;
-  border-top: 1px solid #243245;
+  border-top: 1px solid #1d4a33;
 }
 .svc-compare thead th,
 .svc-compare thead td {
@@ -262,25 +265,25 @@
 .svc-compare tbody th {
   width: 30%;
   font-weight: 600;
-  color: #d5dce4;
+  color: #d3e8dc;
 }
 .svc-compare td {
-  color: #d5dce4;
+  color: #d3e8dc;
 }
 .svc-compare .svc-col-multi {
-  background: #091321;
+  background: #040d09;
   color: #fff;
-  border-top-color: #364559;
+  border-top-color: #2a6044;
 }
 .svc-yes {
   font-weight: 700;
-  color: #8aaee6;
+  color: #7ee0a6;
 }
 .svc-col-multi .svc-yes {
-  color: #e8c873;
+  color: #e6b34a;
 }
 .svc-no {
-  color: #8796a8;
+  color: #86a898;
 }
 @media (max-width: 639px) {
   .svc-compare thead {
@@ -294,7 +297,7 @@
     grid-column: 1 / -1;
     width: auto;
     padding-bottom: 0.25rem;
-    background: #1c2b40;
+    background: #11382a;
   }
   .svc-compare tbody tr:first-child th {
     border-top: 0;

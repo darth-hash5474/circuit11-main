@@ -5,39 +5,39 @@ export default {
   theme: {
     extend: {
       colors: {
-        // Cobalt: instrument-panel blue, deep enough for white text at AA
+        // Circuit green (DevForge ICT "Circuit" look): accent text, links, focus rings and tinted panels. Solid buttons use `signal`.
         brand: {
-          50: '#edf3fc',
-          100: '#d9e6f9',
-          200: '#b7cef2',
-          300: '#8aaee6',
-          400: '#5a8ad6',
-          500: '#3a6bbf',
-          600: '#2757a8',
-          700: '#1f4687',
-          800: '#1b396d',
-          900: '#172f58',
-          950: '#0f1f3b',
+          50: '#e8f8ee',
+          100: '#c9f0d9',
+          200: '#a2e6bd',
+          300: '#7ee0a6',
+          400: '#4fcb85',
+          500: '#23904f',
+          600: '#1b7a45',
+          700: '#176b3d',
+          800: '#124f2e',
+          900: '#0d3a22',
+          950: '#082616',
         },
-        // Cool slate, DARK scheme: the scale runs dark (50) to light (950), so `bg-ink-50` is the page, `bg-ink-100`
-        // a card, `text-ink-950` a heading and `text-ink-600` muted copy. Every text pairing on ink-50/100 is >= 4.5:1.
+        // Solder-mask green neutrals, DARK scheme: the scale runs dark (50) to light (950), so `bg-ink-50` is the page,
+        // `bg-ink-100` a card, `text-ink-950` a heading and `text-ink-600` muted copy. Every text pairing on ink-50/100 is >= 4.5:1.
         ink: {
-          50: '#0d1828',
-          100: '#162235',
-          200: '#243245',
-          300: '#364559',
-          400: '#4a5b70',
-          500: '#7a8ca1',
-          600: '#a9b6c6',
-          700: '#b3bfcc',
-          800: '#d5dce4',
-          900: '#e8ecf1',
-          950: '#f5f7f9',
+          50: '#06140e',
+          100: '#0d2f20',
+          200: '#1d4a33',
+          300: '#2a6044',
+          400: '#3f7a5a',
+          500: '#7fa690',
+          600: '#a9c9b6',
+          700: '#bdd8c7',
+          800: '#d3e8dc',
+          900: '#eaf6ee',
+          950: '#f5fbf7',
         },
-        // Wheat gold (Kansas field, runway stripe): small marks only
+        // Copper gold (the one action colour): buttons and small marks. Dark text on it.
         signal: {
-          300: '#e8c873',
-          400: '#d9ad43',
+          300: '#f2c565',
+          400: '#e6b34a',
           500: '#bf922b',
         },
       },
