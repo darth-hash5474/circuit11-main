@@ -10,6 +10,11 @@ export const SHOP_OPEN = true;
 /** Stripe product tax code sent with every checkout item (Stripe's Managed Payments refuses items without one).
  *  txcd_10103001 = software as a service, business use. Override per listing with `taxCode`. Confirm the right code for each
  *  product at https://docs.stripe.com/tax/tax-categories. */
+/** Adds BotGuard to a Discord server (Application ID is public). Permissions: View Channels, Send Messages, Embed Links,
+ *  Read Message History, Connect, Move Members. */
+export const BOTGUARD_INVITE_URL =
+  'https://discord.com/oauth2/authorize?client_id=1570945145397055600&permissions=17910784&scope=bot%20applications.commands';
+
 export const DEFAULT_TAX_CODE = 'txcd_10103001';
 
 export interface Category {
@@ -136,9 +141,9 @@ function bot(spec: BotSpec, audience: 'competitive' | 'casual', n: number): List
 
 LISTINGS.push(
   {
-    slug: 'botguard', part: 'AI-00', name: 'BotGuard', category: 'league', games: ['cs2'], audience: 'competitive', maker: 'Circuit11', status: 'Coming soon',
+    slug: 'botguard', part: 'AI-00', name: 'BotGuard', category: 'league', games: ['cs2'], audience: 'competitive', maker: 'Circuit11', status: 'Early access',
     title: 'BotGuard: 10-Player CS2 Matchmaking for Discord',
-    description: 'BotGuard is a Discord bot that runs 10-player CS2 lobbies: queue, ready check, balanced 5v5 teams, voice moving and rated results. Request early access.',
+    description: 'BotGuard is a Discord bot that runs 10-player CS2 lobbies: queue, ready check, balanced 5v5 teams, voice moving and rated results. Free to add, Pro for more.',
     h1: 'BotGuard: balanced 5v5 lobbies, run by a Discord bot',
     lede: 'Players queue in your Discord server, ready up, and BotGuard splits them into two teams as close to even as the numbers allow, moves them into voice and keeps a rating for every player.',
     what: [
@@ -149,9 +154,12 @@ LISTINGS.push(
       'Confirms results by admin click or a 6-of-10 player vote, then updates every rating and the leaderboard',
     ],
     bestFor: ['CS2 community servers that run their own 10-man lobbies', 'League and scrim organizers who balance teams by hand today', 'Admins who want fair teams and a leaderboard without a spreadsheet'],
-    price: 'Pricing posted at launch',
+    price: 'Free to add. Pro $8/month or $80/year, 14-day free trial', billing: 'Free tier + monthly Pro',
+    // The bot is added to a Discord server, and Pro is bought from inside Discord with /upgrade (not from the cart).
+    tryUrl: BOTGUARD_INVITE_URL, tryLabel: 'Add to Discord',
     faqs: [
-      { question: 'Is BotGuard available yet?', answer: 'Not yet. It is coming soon, and you can request early access.' },
+      { question: 'Is BotGuard available yet?', answer: 'It is in early access. You can add it to your Discord server now. The Free tier covers one queue with fair teams and ratings, and Pro adds role-weighted balancing, automatic voice moving, tunable ratings and multiple queues.' },
+      { question: 'How do I upgrade to Pro?', answer: 'An admin runs /upgrade in the server and pays on Stripe: $8 a month or $80 a year, with the first 14 days free. /billing opens the page to manage or cancel it.' },
       { question: 'Does it work during a match?', answer: 'No. BotGuard runs the lobby before the match and records the result after it. It never reads or acts on the game itself.' },
       { question: 'Which games does it support?', answer: 'Counter-Strike 2 (5v5) first. Other games are planned and will be announced when they are ready.' },
     ],
