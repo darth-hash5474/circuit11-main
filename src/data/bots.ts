@@ -58,6 +58,7 @@ export interface Listing {
 }
 
 export const CATEGORIES: Category[] = [
+  { slug: 'matchmaking', name: 'Matchmaking & lobbies', blurb: 'Discord bots that run pickup lobbies for your community: queue, ready check, fair teams and ratings.' },
   { slug: 'coaching', name: 'AI coaching & review', blurb: 'Review your demos, VODs and replays for positioning, economy and habits to fix. For prep, never for use during a match.' },
   { slug: 'scouting', name: 'Scouting & opponent prep', blurb: 'Study the next opponent: their maps, drafts, compositions and tendencies, boiled down before you queue.' },
   { slug: 'team', name: 'Team ops & scrims', blurb: 'Keep rosters, schedules, scrim notes and practice plans in one place so the team spends time playing.' },
@@ -141,7 +142,7 @@ function bot(spec: BotSpec, audience: 'competitive' | 'casual', n: number): List
 
 LISTINGS.push(
   {
-    slug: 'botguard', part: 'AI-00', name: 'BotGuard', category: 'league', games: ['cs2'], audience: 'competitive', maker: 'Circuit11', status: 'Early access',
+    slug: 'botguard', part: 'AI-00', name: 'BotGuard', category: 'matchmaking', games: ['cs2'], audience: 'casual', maker: 'Circuit11', status: 'Early access',
     title: 'BotGuard: 10-Player CS2 Matchmaking for Discord',
     description: 'BotGuard is a Discord bot that runs 10-player CS2 lobbies: queue, ready check, balanced 5v5 teams, voice moving and rated results. Free to add, Pro for more.',
     h1: 'BotGuard: balanced 5v5 lobbies, run by a Discord bot',
