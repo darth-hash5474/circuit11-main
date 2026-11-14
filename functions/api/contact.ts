@@ -84,7 +84,7 @@ export async function onRequestPost({ request, env }: PagesContext): Promise<Res
     }
   }
 
-  const to = env.CONTACT_TO || 'ggriffith@circuit11.com';
+  const to = env.CONTACT_TO || 'contact@circuit11.com';
   const leadText =
     `New contact form submission from circuit11.com\n\n` +
     `Name: ${customerName}\n` +

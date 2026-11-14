@@ -4,7 +4,7 @@
 export const SITE_URL = 'https://circuit11.com';
 export const SITE_NAME = 'Circuit11';
 
-export const EMAIL = 'ggriffith@circuit11.com';
+export const EMAIL = 'contact@circuit11.com';
 
 // Social share image (Open Graph / Twitter) and the logo-style image in JSON-LD.
 export const SHARE_IMAGE = '/assets/og-devforge.png';

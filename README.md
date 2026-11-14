@@ -67,7 +67,7 @@ Required environment variables (Render secrets):
 |------|------|-------|
 | `RESEND_API_KEY` | secret | from resend.com/api-keys |
 | `RESEND_FROM` | var | sender address. **Must be on a domain verified in Resend**, or every send fails |
-| `CONTACT_TO` | var | where leads go (defaults to `ggriffith@circuit11.com`) |
+| `CONTACT_TO` | var | where leads go (defaults to `contact@circuit11.com`) |
 
 ## Deployment (Render)
 
