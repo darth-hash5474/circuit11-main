@@ -1,4 +1,4 @@
-// tools.circuit11.com/<tool>: forwards each tool's path to the app that runs it, over Fly's private network.
+// tools.circuit11.com/<tool>: forwards each tool's path to the app that runs it, over a private network address.
 // The tools know they are mounted under /<tool> (BASE_PATH), so the prefix is removed here and they add it back to every
 // link they write. Cookies, redirects and the Host header pass through unchanged, so each tool's own sign-in works as is.
 import http from 'node:http';

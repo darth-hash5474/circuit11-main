@@ -1,5 +1,5 @@
 # Deploy circuit11.com to Render when `main` changes, but only after the tests pass. Can also be run by hand from the
-# Actions tab ("Run workflow") and is reused by deploy-all.yml. Docs-only changes don't trigger a deploy.
+# Actions tab ("Run workflow"). Docs-only changes don't trigger a deploy.
 #
 # One-time setup: add a repository secret named RENDER_DEPLOY_HOOK_URL (Render > the service > Settings > Deploy Hook).
 name: Deploy

@@ -1,6 +1,6 @@
 # Circuit11: AI bots & tools for competitive gaming
 
-The site for Circuit11, a fully remote, self-serve store for Circuit11's own AI bots and tools (sold by subscription, no third-party sellers) for competitive and casual gaming communities in **CS2, League of Legends, VALORANT and Marvel Rivals**. There are no calls or meetings: everything is a form and email. It lists game-specific bots (competitive for leagues and teams, casual for clubs and communities). It's a **React app** (Vite + React Router + Tailwind CSS) that gets **prerendered to static HTML** at build time. Every page ships its real content and SEO tags, and React takes over in the browser. It's hosted on Fly.io behind one Node server (`server/index.ts`, Hono) that serves the pages, applies the redirects, forwards old hostnames, runs the contact form handler (`functions/api/contact.ts`, which sends the message through Resend) and hosts the private operator dashboard.
+The site for Circuit11, a fully remote, self-serve store for Circuit11's own AI bots and tools (sold by subscription, no third-party sellers) for competitive and casual gaming communities in **CS2, League of Legends, VALORANT and Marvel Rivals**. There are no calls or meetings: everything is a form and email. It lists game-specific bots (competitive for leagues and teams, casual for clubs and communities). It's a **React app** (Vite + React Router + Tailwind CSS) that gets **prerendered to static HTML** at build time. Every page ships its real content and SEO tags, and React takes over in the browser. It's hosted on Render behind one Node server (`server/index.ts`, Hono) that serves the pages, applies the redirects, forwards old hostnames, runs the contact form handler (`functions/api/contact.ts`, which sends the message through Resend) and hosts the private operator dashboard.
 
 ## Quick start
 
@@ -79,7 +79,7 @@ The site is the `circuit11` web service in `render.yaml` (a Docker service built
 2. Service > **Settings > Deploy Hook**: copy the URL into a GitHub secret named `RENDER_DEPLOY_HOOK_URL`.
 3. Test on the `onrender.com` address first: `/healthz`, a contact-form send, and a test purchase.
 4. **Verify the client-IP header** (see `render.yaml`): send the contact form 6 times from one browser; the 6th must be refused, and a different network must still get through. If everyone is blocked together, `CLIENT_IP_HEADER` is wrong.
-5. Cut over: add `circuit11.com` and `www.circuit11.com` under **Settings > Custom Domains**, change the DNS records at your registrar to what Render shows, point the Stripe webhook URL at the same domain (it doesn't change), and only then shut down the Fly app.
+5. Cut over: add `circuit11.com` and `www.circuit11.com` under **Settings > Custom Domains**, change the DNS records at your registrar to what Render shows, point the Stripe webhook URL at the same domain (it doesn't change).
 
 ### Stripe webhook events
 
@@ -88,8 +88,6 @@ The endpoint `https://circuit11.com/api/stripe/webhook` must receive these event
 `customer.subscription.created`, `customer.subscription.updated`, `customer.subscription.deleted`.
 
 BotGuard (the Discord bot in `tools/botguard`) starts its own Checkout sessions tagged with the Discord server id. The webhook is the only thing that switches a server to Pro (until the subscription's period end plus 3 days) or back to Free. It upserts the billing columns of the bot's `guild_settings` table, which lives in the same Postgres database as `orders` (the bot creates the table when it starts).
-
-`fly.toml` stays in the repo until the cutover is done, so you can roll back by pointing DNS at Fly again; delete it afterwards.
 
 `server/index.ts` replaces what Cloudflare Pages used to do:
 

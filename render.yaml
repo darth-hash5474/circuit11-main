@@ -1,4 +1,4 @@
-# Circuit11 site on Render (replaces fly.toml). Create it with: Render dashboard > New > Blueprint > pick this repo.
+# Circuit11 site on Render Create it with: Render dashboard > New > Blueprint > pick this repo.
 # Secrets marked `sync: false` are asked for once in the dashboard and never stored in git. Same names as before:
 #   Contact form:  RESEND_API_KEY, RESEND_FROM
 #   Orders:        DATABASE_URL (Neon). ORDER_EMAIL is where new-order notices go (optional; OPERATOR_EMAIL still works).
@@ -10,7 +10,7 @@ services:
     runtime: docker
     dockerfilePath: ./Dockerfile
     plan: starter            # always on. The free plan sleeps after idle time, which would slow the first visitor.
-    region: ohio             # closest Render region to Fly's old Dallas machine
+    region: ohio             # closest Render region to the old Dallas host
     autoDeploy: false        # deploys come from .github/workflows/deploy.yml, after the tests pass
     healthCheckPath: /healthz
     envVars:

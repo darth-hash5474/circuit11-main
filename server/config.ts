@@ -5,14 +5,14 @@
 //   PORT                    default 3000
 //   NODE_ENV=production     turns on the production defaults
 //   TRUST_PROXY=1           read the client address from the proxy (only behind a proxy you control)
-//   CLIENT_IP_HEADER        with TRUST_PROXY=1: the one header your host sets to the real client address (Render: see render.yaml).
-//                           Unset = the Fly behaviour (fly-client-ip, then X-Forwarded-For).
+//   CLIENT_IP_HEADER        with TRUST_PROXY=1: the one header your host sets to the real client address (Render: cf-connecting-ip, see render.yaml).
+//                           Unset = the connection's own address; forwarded headers are never trusted.
 //   ORDER_EMAIL             where new-order notices go (OPERATOR_EMAIL is still read if this is unset)
 //   RESEND_API_KEY          sends the order notices. Optional: without it orders are still saved, just not emailed.
 //   RESEND_FROM             a sender address on a domain verified with Resend, e.g. "Circuit11 <hello@circuit11.com>"
 //   STATIC_DIR              the built site. Default ./dist
 //   STRIPE_SECRET_KEY / STRIPE_WEBHOOK_SECRET   the shop's checkout and the webhook signature check (both optional until the shop opens)
-//   TOOLS_HOST / RECEPTIONIST_URL / OUTREACH_URL   the tools.circuit11.com host and where each tool runs (private Fly addresses)
+//   TOOLS_HOST / RECEPTIONIST_URL / OUTREACH_URL   the tools.circuit11.com host and where each tool runs (only used if DNS sends tools.circuit11.com here; it doesn't today)
 //   CANONICAL_HOST / REDIRECT_HOSTS   other hostnames 301 to the canonical one (default circuit11.com)
 //   CONTACT_TO              where contact-form messages are delivered
 //   HOST                    address to listen on. Default 0.0.0.0 in production, 127.0.0.1 otherwise
@@ -25,7 +25,7 @@ export interface Config {
   port: number;
   databaseUrl: string | undefined;
   trustProxy: boolean;
-  /** Lower-case name of the header that carries the real client address, or '' for the legacy Fly behaviour. */
+  /** Lower-case name of the header that carries the real client address, or '' to use the connection address. */
   clientIpHeader: string;
   /** Where new-order notices go. Empty = no notice. */
   orderEmail: string;

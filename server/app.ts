@@ -39,11 +39,6 @@ export function createApp({ config, toolsForward, shop: maybeShop }: Deps): Hono
       // Only the one header the host overwrites on every request. Anything else (X-Forwarded-For) a visitor can forge.
       const named = c.req.header(config.clientIpHeader)?.split(',')[0]?.trim();
       if (named) return named;
-    } else if (config.trustProxy) {
-      const fly = c.req.header('fly-client-ip'); // set by Fly's proxy, so it can't be spoofed like X-Forwarded-For
-      if (fly) return fly;
-      const forwarded = c.req.header('x-forwarded-for')?.split(',')[0]?.trim();
-      if (forwarded) return forwarded;
     }
     try {
       return getConnInfo(c).remote.address ?? 'unknown';

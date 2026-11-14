@@ -7,7 +7,7 @@
  * contact form. This calls Resend directly, the same pattern specterui.dev
  * already uses (specter-ui/nodejs-backend/src/routes/contact.ts).
  *
- * Required secrets/vars (Fly: `fly secrets set`; see fly.toml):
+ * Required secrets/vars (set in the Render dashboard; see render.yaml):
  *   RESEND_API_KEY   secret — from resend.com/api-keys
  *   RESEND_FROM      var    — sender address on a domain verified with Resend
  *                             (e.g. contact@circuit11.com — the domain

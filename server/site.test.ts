@@ -111,12 +111,11 @@ test('the contact form refuses big bodies and other methods', async () => {
   assert.equal(get.headers.get('allow'), 'POST');
 });
 
-test('the contact form rate limit uses the address Fly reports when behind the proxy', async () => {
+test('behind a proxy without CLIENT_IP_HEADER, forwarded headers are ignored', async () => {
   stubResend();
   const { app } = await makeWorld({ trustProxy: true, resendKey: 'rk', resendFrom: 'hi@circuit11.com' });
-  for (let i = 0; i < 5; i++) assert.equal((await post(app, form, { 'fly-client-ip': '1.1.1.1' })).status, 200);
-  assert.equal((await post(app, form, { 'fly-client-ip': '1.1.1.1' })).status, 429);
-  assert.equal((await post(app, form, { 'fly-client-ip': '2.2.2.2', 'x-forwarded-for': '1.1.1.1' })).status, 200);
+  for (let i = 0; i < 5; i++) assert.equal((await post(app, form, { 'x-forwarded-for': `1.1.1.${i}` })).status, 200);
+  assert.equal((await post(app, form, { 'x-forwarded-for': '2.2.2.2' })).status, 429);
 });
 
 test('the contact form and health check need no database or sign-in', async () => {
@@ -275,6 +274,6 @@ test('with CLIENT_IP_HEADER set, only that header picks the rate-limit address',
   const { app } = await makeWorld({ trustProxy: true, clientIpHeader: 'cf-connecting-ip', resendKey: 'rk', resendFrom: 'hi@circuit11.com' });
   for (let i = 0; i < 5; i++) assert.equal((await post(app, form, { 'cf-connecting-ip': '1.1.1.1' })).status, 200);
   assert.equal((await post(app, form, { 'cf-connecting-ip': '1.1.1.1' })).status, 429);
-  // Forged Fly and forwarded headers change nothing: the limit follows the trusted header.
-  assert.equal((await post(app, form, { 'cf-connecting-ip': '1.1.1.1', 'fly-client-ip': '9.9.9.9', 'x-forwarded-for': '8.8.8.8' })).status, 429);
+  // Forged forwarded headers change nothing: the limit follows the trusted header.
+  assert.equal((await post(app, form, { 'cf-connecting-ip': '1.1.1.1', 'x-forwarded-for': '8.8.8.8' })).status, 429);
 });

@@ -1,5 +1,5 @@
-# One place to see whether all three apps are up. Every 4 hours (and on demand from the Actions tab) it asks each live
-# site if it is answering and writes a status table to the run summary. If anything is down the run fails, and GitHub
+# Checks that circuit11.com is answering. Every 4 hours (and on demand from the Actions tab) it asks the live
+# site and writes a status table to the run summary. If anything is down the run fails, and GitHub
 # emails you. It only reads public pages, so it needs no secrets.
 name: Health check
 
@@ -15,7 +15,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - name: Check devforgeict, deskflyai and the outreach tool
+      - name: Check circuit11.com
         run: |
           fail=0
           {
@@ -35,8 +35,5 @@ jobs:
             echo "$name $url -> $code ($result)"
             echo "| $name | $url | $code | $result |" >> "$GITHUB_STEP_SUMMARY"
           }
-          check devforgeict https://circuit11.com/healthz "200"
-          check deskflyai https://ai.circuit11.com/health "200"
-          # The outreach tool is behind a sign-in, so "401" means it is running and correctly refusing strangers.
-          check outreach https://outreach.circuit11.com/ "200 401"
+          check circuit11 https://circuit11.com/healthz "200"
           exit $fail
