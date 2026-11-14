@@ -18,6 +18,8 @@ const ROUTES: [url: string, file: string][] = [
   ['/', 'index.html'],
   ['/faq', 'faq/index.html'],
   ['/contact', 'contact/index.html'],
+  ['/terms', 'terms/index.html'],
+  ['/privacy', 'privacy/index.html'],
   ['/cart', 'cart/index.html'],
   ['/success', 'success/index.html'],
   ['/404', '404.html'],

@@ -42,6 +42,8 @@ export const STATIC_SITEMAP: { path: string; lastmod: string; priority: number }
   { path: '/', lastmod: BUILT, priority: 1.0 },
   { path: '/faq', lastmod: BUILT, priority: 0.7 },
   { path: '/contact', lastmod: BUILT, priority: 0.7 },
+  { path: '/terms', lastmod: BUILT, priority: 0.3 },
+  { path: '/privacy', lastmod: BUILT, priority: 0.3 },
 ];
 
 export function sitemapXml(siteUrl: string): string {

@@ -82,6 +82,20 @@ export const PAGES: Record<string, PageConfig> = {
     ogDescription: 'Ask about a bot or request early access. Everything is by email, no calls.',
     orgDescription: ORG_DESCRIPTION,
   },
+  '/terms': {
+    title: 'Terms of Service | Circuit11',
+    description: 'The terms for using Circuit11 and its Discord bots, including BotGuard plans, free trials, billing, cancellation and refunds.',
+    ogTitle: 'Terms of Service | Circuit11',
+    ogDescription: 'Terms for using Circuit11 and its Discord bots.',
+    orgDescription: ORG_DESCRIPTION,
+  },
+  '/privacy': {
+    title: 'Privacy Policy | Circuit11',
+    description: 'What Circuit11 and the BotGuard Discord bot collect, why, who handles it, how long we keep it, and how to ask us to delete it.',
+    ogTitle: 'Privacy Policy | Circuit11',
+    ogDescription: 'What data Circuit11 and its Discord bots collect and your choices.',
+    orgDescription: ORG_DESCRIPTION,
+  },
   '/cart': {
     title: 'Your Cart | Circuit11',
     description: 'Your cart at Circuit11. Review what you picked and check out securely with Stripe.',

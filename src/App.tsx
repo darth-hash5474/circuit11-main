@@ -7,6 +7,7 @@ import Faq from './pages/Faq';
 import Contact from './pages/Contact';
 import Success from './pages/Success';
 import Cart from './pages/Cart';
+import { Privacy, Terms } from './pages/Legal';
 import NotFound from './pages/NotFound';
 import { ListingPage, BotsHub } from './pages/Bots';
 import { GamePage, GamesHub } from './pages/Games';
@@ -30,6 +31,8 @@ export default function App() {
           <Route path="/guides/:slug" element={<GuidePage />} />
           <Route path="/faq" element={<Faq />} />
           <Route path="/contact" element={<Contact />} />
+          <Route path="/terms" element={<Terms />} />
+          <Route path="/privacy" element={<Privacy />} />
           <Route path="/cart" element={<Cart />} />
         </Route>
         <Route element={<MinimalLayout />}>
