@@ -31,8 +31,11 @@ export default function About() {
             <span className="tag tag-cool">Client</span>
             <h3 className="mt-3 text-xl font-bold text-ink-950">Kiowa Gun Club</h3>
             <p className="mt-2 text-ink-700">
-              Since August 2026 I have looked after the club&rsquo;s website and day-to-day IT. It is the kind of work I offer every client: a real site, kept working for real members.
+              I built the club&rsquo;s website and, since August 2026, I look after it and its day-to-day IT. It is the kind of work I offer every client: a real site, kept working for real members.
             </p>
+            <a href="https://kiowagunclub.org" target="_blank" rel="noopener" className="mt-4 inline-block font-mono text-sm uppercase tracking-wider text-brand-300 hover:text-brand-200">
+              Visit kiowagunclub.org &rarr;
+            </a>
           </article>
         </div>
       </section>
