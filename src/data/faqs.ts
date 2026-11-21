@@ -1,51 +1,54 @@
 // Rendered on the FAQ page and emitted as FAQPage JSON-LD from the same list,
 // so the visible answers and the structured data can't drift apart.
+import { PLANS, usd } from './services';
+
 export type Faq = { question: string; answer: string };
+
+const [basic, standard, plus] = PLANS;
 
 export const FAQS: Faq[] = [
   {
     question: 'What is Circuit11?',
     answer:
-      'Circuit11 builds and sells AI bots and tools for competitive and casual gaming communities, by subscription. Every bot is made and run by Circuit11 and tuned to one game.',
+      'Circuit11 is a small web and software business based in Wichita, Kansas. I build websites for small businesses, keep them running for a flat monthly price, and build small custom tools when a business needs software shaped to one job.',
   },
   {
-    question: 'Which games do you cover?',
-    answer:
-      'Counter-Strike 2, League of Legends, VALORANT and Marvel Rivals. Each game has its own page, and each bot is tuned to one game.',
+    question: 'What does a website care plan include?',
+    answer: `Every plan covers uptime monitoring, off-server backups, security and software updates, domain and SSL renewal watching, and a plain-English monthly report. ${basic!.name} is ${usd(basic!.monthly)} a month and adds one small content change. ${standard!.name} is ${usd(standard!.monthly)} a month with four content changes and a monthly speed and forms check. ${plus!.name} is ${usd(plus!.monthly)} a month and adds up to four hours of development time.`,
   },
   {
-    question: 'What is the difference between competitive and casual bots?',
+    question: 'Do I have to move my website to you?',
     answer:
-      'Competitive bots are tuned for leagues, tournaments and teams: strict rules, scheduling, check-ins, forfeits and results. Casual bots are tuned for friendly clubs and open communities: new-player help, finding a group and community etiquette. Both start from a template and answer from the rules and info you give them.',
+      'No. I can take care of a site where it already lives, as long as I can get access. You keep ownership of your site, content, domain and hosting account, and I work inside them.',
   },
   {
-    question: 'Are the game bots available now?',
+    question: 'How much does a new website or custom tool cost?',
     answer:
-      'Not yet. They are listed as coming soon, and you can request early access.',
+      'Projects are quoted after a short conversation, so the price matches the work. A typical small-business website starts around $1,000. Custom tools are quoted per project.',
   },
   {
-    question: 'Are these tools allowed in matches?',
+    question: 'What is the free site check?',
     answer:
-      'Circuit11 builds prep, review and league-operations tools only. Anything that gives live information or an advantage during a match, or that breaks a game publisher\'s or a league\'s rules, is something Circuit11 does not make.',
+      'Send me your website address. I look at speed, how it displays on a phone, basic security and broken links, then email you a short list of what I found. There is no obligation to buy anything.',
   },
   {
-    question: 'Who are the bots for?',
+    question: 'Do you only work in Wichita?',
     answer:
-      'Competitive and casual players, teams, league and tournament organizers, and community owners in CS2, League of Legends, VALORANT and Marvel Rivals.',
+      'I am based in Wichita and work with businesses anywhere in Kansas. Everything is done remotely by email, phone or video call, whichever you prefer.',
   },
   {
-    question: 'Do I need technical skills to use what I find here?',
+    question: 'Is there a contract? How do I cancel?',
     answer:
-      "No. Each bot's page says plainly what it does and what setup it needs. Most take a form or a pasted line of code, not programming. If something does need technical skills, the page says so.",
+      'Care plans are month to month. You can cancel at any time, and the plan ends at the close of the month you have paid for. Projects are agreed in writing first, with the price and what is included.',
   },
   {
-    question: 'Where is Circuit11 based?',
+    question: 'What happens if my site goes down?',
     answer:
-      "Circuit11 is fully remote and self-serve, serving customers anywhere in the US. There are no calls or meetings. Everything happens online and by email.",
+      'Monitoring alerts me when the site stops responding, and I look into it. Reply times follow your plan. Some outages are caused by the hosting company, and I cannot control those, but I will find the cause and tell you what is happening.',
   },
   {
-    question: 'Is checkout open?',
+    question: 'How do I pay?',
     answer:
-      "Not yet for hosted purchases on Circuit11 itself. When on-site checkout opens, it runs through Stripe and Circuit11 never sees your card.",
+      'Once we agree on a plan or a project, I bill you by card through Stripe. Circuit11 never sees or stores your card number. Hosting and domain fees are paid straight to those providers.',
   },
 ];

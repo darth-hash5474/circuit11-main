@@ -25,10 +25,6 @@ export function PageHeader({ trail, h1, lede }: { trail: [string, string?][]; h1
         </div>
         <h1 className="mt-6 max-w-3xl text-3xl font-bold tracking-tight text-white sm:text-5xl">{h1}</h1>
         <p className="mt-5 max-w-2xl text-lg text-ink-800">{lede}</p>
-        <div className="mt-8 flex flex-wrap gap-3">
-          <Link to="/bots" className="btn-primary">See the bots</Link>
-          <Link to="/contact?topic=access" className="btn-secondary">Request early access</Link>
-        </div>
       </div>
     </section>
   );
@@ -57,39 +53,18 @@ export function FaqList({ faqs, heading = 'Common questions' }: { faqs: Faq[]; h
   );
 }
 
-export function LinkList({ heading, items }: { heading: string; items: { to: string; label: string; note?: string }[] }) {
-  if (!items.length) return null;
-  return (
-    <section className="section-pad pt-0" aria-label={heading}>
-      <div className="container-site max-w-3xl">
-        <h2 className="text-xl font-bold text-ink-950">{heading}</h2>
-        <ul className="mt-4 divide-y divide-ink-200 border-y border-ink-200">
-          {items.map((i) => (
-            <li key={i.to}>
-              <Link to={i.to} className="flex items-baseline justify-between gap-4 py-3 hover:bg-ink-200">
-                <span className="font-sans font-bold text-brand-300">{i.label}</span>
-                {i.note && <span className="hidden text-sm text-ink-500 sm:block">{i.note}</span>}
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
-  );
-}
-
 export function CtaBand() {
   return (
     <section className="section-pad pt-0">
       <div className="container-site">
         <div className="hud p-8 sm:p-10">
-          <h2 className="text-2xl font-bold tracking-tight text-ink-950">Ready to queue up?</h2>
+          <h2 className="text-2xl font-bold tracking-tight text-ink-950">Not sure where your website stands?</h2>
           <p className="mt-3 max-w-2xl text-ink-700">
-            Pick the bot for your game and your crowd. Everything is self-serve: no calls, no meetings, just email if you need us.
+            Send me the address. I will check speed, mobile layout, security basics and broken links, and email you a short list of what I found. It is free, and there is nothing to sign.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
-            <Link to="/bots" className="btn-primary">See the bots</Link>
-            <Link to="/contact?topic=access" className="btn-secondary">Request early access</Link>
+            <Link to="/contact?topic=check" className="btn-primary">Get a free site check</Link>
+            <Link to="/plans" className="btn-secondary">See the plans</Link>
           </div>
         </div>
       </div>

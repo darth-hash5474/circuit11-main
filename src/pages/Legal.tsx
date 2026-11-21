@@ -1,7 +1,11 @@
 import type { ReactNode } from 'react';
 import { Link } from 'react-router';
 
-export const LEGAL_UPDATED = 'November 13, 2026';
+// Plain-language terms for a one-person website and software service. They are a sensible starting point, not legal advice:
+// have them reviewed (the Kansas SBDC at Wichita State can point to low-cost options) before you rely on them for a large contract.
+// If the business becomes an LLC, name the company here and in the footer.
+
+export const LEGAL_UPDATED = 'November 21, 2026';
 const CONTACT = 'contact@circuit11.com';
 
 const Page = ({ title, children }: { title: string; children: ReactNode }) => (
@@ -12,7 +16,7 @@ const Page = ({ title, children }: { title: string; children: ReactNode }) => (
         <p className="text-sm text-ink-600">Last updated {LEGAL_UPDATED}</p>
         {children}
         <p>
-          Questions? Email <a href={`mailto:${CONTACT}`} className="underline">{CONTACT}</a> or use the <Link to="/contact" className="underline">support form</Link>.
+          Questions? Email <a href={`mailto:${CONTACT}`} className="underline">{CONTACT}</a> or use the <Link to="/contact" className="underline">contact form</Link>.
         </p>
       </article>
     </div>
@@ -25,76 +29,75 @@ export function Terms() {
   return (
     <Page title="Terms of Service">
       <p>
-        These terms cover the Circuit11 website (circuit11.com) and the Discord bots we run, starting with BotGuard. By adding a bot to a server,
-        subscribing, or using the site, you agree to them. If you do not agree, please do not use the service.
+        These terms cover the Circuit11 website (circuit11.com) and the website care, website and software work Circuit11 does for clients,
+        based in Wichita, Kansas. By asking for work, paying for a plan, or using the site, you agree to them. If you do not agree, please do not
+        use the service.
       </p>
 
       <H>What we provide</H>
       <p>
-        BotGuard organizes lobbies, balances teams and tracks ratings for communities on Discord. It does not connect to, read or change any game,
-        and it is not a cheat, overlay or game modification. Circuit11 is independent and is not affiliated with Valve, Riot Games, NetEase Games,
-        Marvel or Discord.
+        <strong>Care plans</strong> are ongoing monthly services: monitoring, backups, updates, changes and reports, at the level described for the plan on the{' '}
+        <Link to="/plans" className="underline">plans page</Link> and in the message confirming your plan. <strong>Projects</strong>, such as a new website or a custom tool,
+        are quoted in writing. The quote states the price, what is included and how payment is split. Work beyond the quote is priced separately and
+        agreed before it starts. We do the work with reasonable skill and care.
       </p>
 
-      <H>Who can use it</H>
+      <H>Billing and cancelling a care plan</H>
       <p>
-        You must be old enough to use Discord in your country (at least 13) and able to form a binding agreement. If you add a bot to a server or buy
-        a subscription for it, you confirm you have permission to do so, such as Manage Server rights. Server owners and admins are responsible for how
-        the bot is used in their community, and members must follow Discord's Terms of Service and Community Guidelines.
+        Care plans are month to month and billed monthly in advance by card through Stripe. We never see or store your card number. Taxes are added where required.
+        You can cancel at any time by emailing us. The plan then ends at the close of the month you have paid for, and we will not charge you again. Charges are
+        generally not refunded for time already used. If you were charged by mistake, or a service you paid for was not provided, email us within 14 days of the
+        charge and we will make it right. A price change applies from your next billing date, and we will give at least 30 days&rsquo; notice.
       </p>
 
-      <H>Free and Pro plans</H>
+      <H>Projects</H>
       <p>
-        BotGuard has a free tier and a paid Pro plan, billed per Discord server, monthly or yearly. The current prices and what each plan includes are
-        shown on the <Link to="/bots/botguard" className="underline">BotGuard page</Link> and at checkout. We may change features or prices. A price
-        change applies from your next renewal, and we will give notice before it takes effect.
+        Payment for a project follows the schedule in its quote, which usually includes a deposit before work begins. Delivery dates depend on you
+        giving us the content, access and feedback we ask for. If those are late, the schedule moves with them.
       </p>
 
-      <H>Free trial, billing and cancellation</H>
+      <H>Your site, your content, your accounts</H>
       <p>
-        New servers may be offered a free trial. If you start a trial, you will be charged when it ends unless you cancel first. Subscriptions renew
-        automatically until cancelled. Cancel any time from the Discord command <code>/billing</code>, which opens the Stripe billing portal. Cancelling stops
-        the next renewal, and Pro stays on until the end of the period you already paid for. Payments are processed by Stripe, and we never see or store your
-        card number. Taxes are added where required.
+        You own your website, your content, your domain name and your hosting account. When a project is paid in full, you own the website and the custom work made for you.
+        We keep ownership of the general tools, code libraries and know-how we use across clients, and you may use them as part of your site. You confirm that you
+        have the right to use the text, images and other material you give us.
       </p>
 
-      <H>Refunds</H>
+      <H>Access to your accounts</H>
       <p>
-        Because you can cancel before a trial ends and at any time after, charges are generally not refunded for time already used. If you were charged
-        by mistake, or the service did not work as described, email us within 14 days of the charge and we will make it right. Where the law gives you
-        a refund right, that right is not limited by these terms.
+        To work on your site we may need access to your hosting, domain, website admin or similar accounts. Please share access using separate logins or the
+        provider&rsquo;s own sharing tools instead of emailing passwords. We use access only for your work, and you can remove it at any time.
+      </p>
+
+      <H>Backups, monitoring and availability</H>
+      <p>
+        We monitor your site and keep backups to reduce risk, but we cannot promise it will never go down or lose data. Your site depends on your hosting company, your domain
+        provider and other third parties we do not control. Please keep your own copy of anything important. Fees charged by those providers are separate and are paid
+        to them directly.
       </p>
 
       <H>Acceptable use</H>
       <p>
-        Do not use the service to break the law, harass people, abuse or overload it, try to get around plan limits, reverse engineer it, or probe it for
-        weaknesses without our written permission. If you find a security problem, please tell us at the address below. We may suspend or remove access to
-        a server that violates these terms or Discord's rules, and we will refund any unused prepaid time if we end a paid subscription without cause.
-      </p>
-
-      <H>Your data and ours</H>
-      <p>
-        Your server's data stays yours, and we use it only to run the service as described in our <Link to="/privacy" className="underline">Privacy Policy</Link>.
-        We own the BotGuard software, name and site. These terms give you a limited, revocable right to use the bot, not ownership of it.
-      </p>
-
-      <H>Availability and changes</H>
-      <p>
-        We work to keep the bot online, but it is provided "as is" and "as available". It depends on Discord and other providers, so we cannot promise
-        uninterrupted service. We may update, pause or discontinue features, and we will give reasonable notice before ending a paid feature.
+        Do not use our work for anything illegal, harassing, deceptive or that infringes someone else&rsquo;s rights. We may decline work or end a plan that does, and we will
+        refund any unused prepaid time if we end a paid plan without cause.
       </p>
 
       <H>Liability</H>
       <p>
-        To the extent the law allows, Circuit11 is not liable for indirect or consequential losses, lost matches, lost ratings or lost data, and our total
+        To the extent the law allows, Circuit11 is not liable for indirect or consequential losses, such as lost sales, lost profits or lost data, and our total
         liability for any claim is limited to the amount you paid us in the 12 months before the claim. Nothing here limits liability that cannot be limited by law.
       </p>
 
-      <H>Ending these terms</H>
+      <H>Ending our work together</H>
       <p>
-        You can stop at any time by removing the bot from your server and cancelling your subscription. We may update these terms, and the date above will
-        change when we do. Continuing to use the service after a change means you accept it. If a part of these terms cannot be enforced, the rest still apply.
-        These terms are governed by the laws of the United States and the state where Circuit11 operates.
+        Either of us may end the arrangement at any time. You owe the fees for work already done. On request, and once any amounts owed are paid, we will hand over
+        your site files and remove our access to your accounts.
+      </p>
+
+      <H>Changes and governing law</H>
+      <p>
+        We may update these terms, and the date above will change when we do. Continuing to use the service after a change means you accept it. If a part of these terms
+        cannot be enforced, the rest still apply. These terms are governed by the laws of the State of Kansas.
       </p>
     </Page>
   );
@@ -104,30 +107,19 @@ export function Privacy() {
   return (
     <Page title="Privacy Policy">
       <p>
-        This explains what Circuit11 collects when you use circuit11.com or our Discord bots, why, and what you can ask us to do about it. We keep it
-        small on purpose: we collect only what the service needs and we do not sell personal data.
-      </p>
-
-      <H>What the Discord bot stores</H>
-      <ul className="list-disc space-y-2 pl-6">
-        <li>Server (guild) settings, such as chosen channel and voice channel IDs, and the plan for that server.</li>
-        <li>For each player who joins a queue: their Discord user ID, display name, rating, win and loss counts, and chosen roles.</li>
-        <li>Match records: who played, which team, the result, and rating changes.</li>
-        <li>Billing links: a Stripe customer and subscription ID attached to the server.</li>
-      </ul>
-      <p>
-        The bot does not read message contents, and it does not store your messages, email address, IP address or voice audio. It uses the Discord permissions it
-        asks for, such as moving members between voice channels you set up.
+        This explains what Circuit11 collects when you use circuit11.com or when we work on your website, why, and what you can ask us to do about it. We keep it
+        small on purpose: we collect only what the work needs and we do not sell personal data.
       </p>
 
       <H>What the website collects</H>
       <ul className="list-disc space-y-2 pl-6">
         <li>
-          <strong>Contact form:</strong> your name, email and message, so we can reply. It is sent to us by email through Resend, and we send you a confirmation.
+          <strong>Contact form:</strong> your name, email, business name (if you give one), the topic you chose and your message, so we can reply. It is sent to us by email
+          through Resend, and we send you a confirmation.
         </li>
         <li>
-          <strong>Orders and subscriptions:</strong> your email, what you bought, the amount and Stripe reference IDs, kept for accounting and support. Card details
-          are entered on Stripe's page and never reach us.
+          <strong>Payments:</strong> your email, what you paid for, the amount and Stripe reference IDs, kept for accounting and support. Card details
+          are entered on Stripe&rsquo;s page and never reach us.
         </li>
         <li>
           <strong>Technical data:</strong> your IP address is used briefly in memory for rate limiting and abuse protection, and our host keeps ordinary server logs.
@@ -135,35 +127,40 @@ export function Privacy() {
         </li>
       </ul>
 
+      <H>When we work on your website</H>
+      <p>
+        While looking after your site we may see its content, messages that visitors send through its forms, and the accounts we are given access to. We use this only to do the work you asked for,
+        we ask for the least access we need, and we do not sell it or share it except with the providers needed to do the job. The data on your website belongs to you, and
+        you are responsible for the privacy policy that covers your own visitors.
+      </p>
+
       <H>How we use it</H>
       <p>
-        To run lobbies, ratings and subscriptions, to bill you, to answer support requests, to prevent abuse and fraud, and to meet legal and tax duties.
-        We do not use it for advertising and we do not sell it.
+        To answer your messages, do the work, bill you, prevent abuse and fraud, and meet legal and tax duties. We do not use it for advertising.
       </p>
 
       <H>Who handles it for us</H>
       <p>
-        We use a small set of providers to operate the service: Discord (the platform the bot runs on), Stripe (payments), Render (hosting), Neon (database),
-        Resend (email) and Namecheap (domain and email forwarding). They process data only to provide their service to us under their own terms and privacy
-        policies. We may also disclose information if the law requires it or to protect our users and service.
+        We use a small set of providers to operate the service: Stripe (payments), Render (hosting), Neon (database), Resend (email), Namecheap (domain and email
+        forwarding), and the monitoring and backup tools used for client sites. They process data only to provide their service to us under their own terms and privacy
+        policies. We may also disclose information if the law requires it or to protect our clients and service.
       </p>
 
       <H>How long we keep it</H>
       <p>
-        Server and player data is kept while the bot is in your server. If you remove the bot, we delete that server's data when you ask us to. Order records are kept as long as accounting and tax rules require. Support emails are kept while needed to help you.
+        Contact messages are kept while they are needed to help you. Order and payment records are kept as long as accounting and tax rules require. Access to a client&rsquo;s accounts is
+        removed when the work ends, and backups of a client&rsquo;s site are deleted on request or when the arrangement ends.
       </p>
 
       <H>Your choices</H>
       <p>
-        You can ask to see, correct or delete the data we hold about you, including your Discord ID and ratings, by emailing the address below from the
-        account or server concerned so we can verify it. Server admins can also remove the bot at any time. If you live in a place with privacy rights, such as
-        California or the EU and UK, you have the rights your law gives you, and we will respond within the time it requires.
+        You can ask to see, correct or delete the data we hold about you by emailing the address below from the address we have on file so we can verify it. If you live in a place with
+        privacy rights, such as California, you have the rights your law gives you, and we will respond within the time it requires.
       </p>
 
       <H>Children</H>
       <p>
-        The service is not for children under 13, or under the minimum age Discord sets for your country. If you believe a child has given us data, tell us and
-        we will delete it.
+        The service is for businesses and is not directed at children under 13. If you believe a child has given us data, tell us and we will delete it.
       </p>
 
       <H>Security and changes</H>

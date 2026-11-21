@@ -7,22 +7,22 @@ export const SITE_NAME = 'Circuit11';
 export const EMAIL = 'contact@circuit11.com';
 
 // Social share image (Open Graph / Twitter) and the logo-style image in JSON-LD.
-export const SHARE_IMAGE = '/assets/og-devforge.png';
-export const SHARE_IMAGE_ALT = 'Circuit11: AI tools for competitive players and leagues in CS2, League of Legends, VALORANT and Marvel Rivals.';
+export const SHARE_IMAGE = '/assets/og-circuit11.png';
+export const SHARE_IMAGE_ALT = 'Circuit11: website care and custom software for Kansas businesses, based in Wichita.';
 
-// Circuit11 AI is our own AI assistant software. The site links to it directly.
+// Circuit11 AI is our own AI assistant software. It is not part of the website offer, but the chat bubble can still be
+// switched on from here. The site links to it directly.
 export const DESKFLYAI_URL = 'https://ai.circuit11.com';
 export const DESKFLYAI_DEMOS_URL = 'https://ai.circuit11.com/demos';
 
 // Public site key of the Circuit11 assistant (a "pk_..." value from Circuit11 AI, safe to commit: it only works on
-// the websites you allow there). Leave empty to show no chat bubble. See deploy/README.md.
-// Forge chat is paused. To turn it back on, set this to 'pk_5ki0g4Yz2JNAEyT-a_1Fe5EC'.
+// the websites you allow there). Leave empty to show no chat bubble. See deploy/README.md: the assistant's own
+// definition (deploy/agents.json) still describes the old esports bots and must be rewritten before it goes back on the site.
 export const DESKFLYAI_WIDGET_KEY = '';
 
 export const NAV_LINKS: { to: string; label: string }[] = [
-  { to: '/bots', label: 'Bots' },
-  { to: '/games', label: 'Games' },
-  { to: '/guides', label: 'Guides' },
+  { to: '/plans', label: 'Plans' },
+  { to: '/about', label: 'About' },
   { to: '/faq', label: 'FAQ' },
-  { to: '/contact', label: 'Support' },
+  { to: '/contact', label: 'Contact' },
 ];

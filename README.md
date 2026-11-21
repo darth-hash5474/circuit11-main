@@ -1,6 +1,6 @@
-# Circuit11: AI bots & tools for competitive gaming
+# Circuit11: website care and custom software for Kansas businesses
 
-The site for Circuit11, a fully remote, self-serve store for Circuit11's own AI bots and tools (sold by subscription, no third-party sellers) for competitive and casual gaming communities in **CS2, League of Legends, VALORANT and Marvel Rivals**. There are no calls or meetings: everything is a form and email. It lists game-specific bots (competitive for leagues and teams, casual for clubs and communities). It's a **React app** (Vite + React Router + Tailwind CSS) that gets **prerendered to static HTML** at build time. Every page ships its real content and SEO tags, and React takes over in the browser. It's hosted on Render behind one Node server (`server/index.ts`, Hono) that serves the pages, applies the redirects, forwards old hostnames, runs the contact form handler (`functions/api/contact.ts`, which sends the message through Resend) and hosts the private operator dashboard.
+The site for Circuit11, a one-person web and software business in Wichita, Kansas. It sells website **care plans** (monthly, prices posted), new websites and small custom tools to Kansas small businesses, and everything starts with a conversation: a form, an email, or a call if the visitor prefers. It's a **React app** (Vite + React Router + Tailwind CSS) that gets **prerendered to static HTML** at build time. Every page ships its real content and SEO tags, and React takes over in the browser. It's hosted on Render behind one Node server (`server/index.ts`, Hono) that serves the pages, applies the redirects, forwards old hostnames, runs the contact form handler (`functions/api/contact.ts`, which sends the message through Resend) and receives Stripe's payment webhook.
 
 ## Quick start
 
@@ -21,30 +21,31 @@ npm run build:server && npm start   # the real production bundle on :8080, conta
 |------|------------|
 | `index.html` | Vite HTML template. Holds the site-wide `<head>` tags; per-page tags are injected at `<!--app-head-->` |
 | `src/main.tsx` | Browser entry. Hydrates the prerendered HTML |
-| `src/entry-server.jsx` | Build-time entry used by the prerender script |
-| `src/App.tsx` | Routes (`/`, `/bots`, `/bots/:slug`, `/games`, `/games/:slug`, `/guides`, `/faq`, `/contact`, `/success`, 404) |
+| `src/entry-server.tsx` | Build-time entry used by the prerender script |
+| `src/App.tsx` | Routes (`/`, `/plans`, `/about`, `/faq`, `/contact`, `/terms`, `/privacy`, `/success`, 404) |
 | `src/pages/` | One component per page |
-| `src/components/` | Header (with the mobile menu), footer, layouts, skip link, head/scroll helpers |
+| `src/components/` | Header (with the mobile menu), footer, layouts, skip link, head/scroll helpers, shared page parts |
 | `src/site.ts` | Email, nav links, share image: shared site details |
-| `src/seo.ts` | Per-page title/description/Open Graph tags, plus the JSON-LD (organization, offer catalog without prices, FAQ schema) |
-| `src/data/games.ts` | The four games. Each becomes a page at `/games/<slug>` |
-| `src/data/bots.ts` | Categories, audiences (competitive / casual) and every bot, including the generated per-game bots. Each becomes a page at `/bots/<slug>` |
+| `src/seo.ts` | Per-page title/description/Open Graph tags, plus the JSON-LD (business, offer catalog with prices, FAQ schema) |
+| `src/data/services.ts` | **The plans and their prices**, the project offers, the steps and the "who I work with" lists. The home page, plans page, footer, structured data and tests all read it |
 | `src/data/faqs.ts` | FAQ questions and answers. Feeds both the FAQ page and its `FAQPage` JSON-LD |
-| `src/index.css` | Tailwind entry plus the shared component classes (`btn-primary`, `card`, `pricing-*`, `svc-*`, …) |
+| `src/data/catalog.ts` | The (empty, closed) shop catalog behind `/api/checkout`. See "Payments" below |
+| `src/index.css` | Tailwind entry plus the shared component classes (`btn-primary`, `card`, `hud`, …) |
 | `scripts/prerender.ts` | Runs after `vite build`. Renders each route to `dist/<route>/index.html` and `dist/404.html` |
-| `public/` | Copied to `dist/` as-is: `assets/`, `_redirects`, `robots.txt`, `sitemap.xml`, `CNAME` |
+| `public/` | Copied to `dist/` as-is: `assets/`, `_redirects`, `robots.txt`, `CNAME` (`sitemap.xml` is generated at build) |
 | `functions/api/contact.ts` | Contact form handler. Validates the form and sends it with Resend |
-| `server/index.ts` | The one server for the host (Render): static pages, redirects, hostnames, contact form, checkout and the Stripe webhook |
-
+| `server/index.ts` | The one server for the host (Render): static pages, redirects, hostnames, contact form, the Stripe webhook |
+| `packages/deskflyai` | Circuit11 AI, a separate product that is not part of the website offer. Safe to ignore |
+| `deploy/` | Stripe catalog and the script that creates the products and payment links |
 
 ## How to update content
 
+- **Prices and what a plan includes:** `src/data/services.ts`. Change a number there and the plans page, home page, footer, structured data and tests follow. Also update `deploy/stripe-catalog.json` if you bill from Stripe payment links, and the share image text if it ever mentions a price (it doesn't now).
 - **Email, nav links:** `src/site.ts`. The header, footer, and contact page all pick up changes.
-- **Games:** `src/data/games.ts`. Add an entry and it gets its own page, sitemap entry and links.
-- **Bots:** `src/data/bots.ts`. Add a bot to `LISTINGS`, or add a game to `BOT_SPECS` to generate its competitive and casual bots. Bots marked `Coming soon` have no buy or try button; set `status` and `tryUrl` when one launches. Only list things that really exist, and only things Circuit11 itself makes.
-- **FAQ:** edit `src/data/faqs.ts`. The page and the structured data both update.
-- **Guides:** `src/data/seo/guides.ts`.
-- **Page titles / descriptions / social previews:** `PAGES` in `src/seo.ts`.
+- **FAQ:** edit `src/data/faqs.ts`. The page and the structured data both update. The plan prices in the answers come from `services.ts`.
+- **Page titles / descriptions / social previews:** `PAGES` in `src/seo.ts`. `npm test` checks they are unique and a sensible length.
+- **Terms and privacy:** `src/pages/Legal.tsx`. Bump `LEGAL_UPDATED` when you change them.
+- **Contact form topics:** `TOPICS` in `src/pages/Contact.tsx` **and** in `functions/api/contact.ts` (the second one is the wording used in the notification email).
 
 ### Adding a page
 
@@ -81,13 +82,12 @@ The site is the `circuit11` web service in `render.yaml` (a Docker service built
 4. **Verify the client-IP header** (see `render.yaml`): send the contact form 6 times from one browser; the 6th must be refused, and a different network must still get through. If everyone is blocked together, `CLIENT_IP_HEADER` is wrong.
 5. Cut over: add `circuit11.com` and `www.circuit11.com` under **Settings > Custom Domains**, change the DNS records at your registrar to what Render shows, point the Stripe webhook URL at the same domain (it doesn't change).
 
-### Stripe webhook events
+### Payments
+
+On-site checkout is closed (`SHOP_OPEN = false` in `src/data/catalog.ts`, and the catalog is empty). Plans and projects are agreed first and then billed through Stripe, either from payment links (`/payment` in `public/_redirects`, `deploy/setup-stripe.py`) or subscriptions you create in the Stripe dashboard. The server keeps the Stripe webhook so paid orders are still recorded (when `DATABASE_URL` is set) and emailed to `ORDER_EMAIL`.
 
 The endpoint `https://circuit11.com/api/stripe/webhook` must receive these events (Stripe dashboard > Developers > Webhooks):
-`checkout.session.completed`, `checkout.session.async_payment_succeeded`, `checkout.session.async_payment_failed`, `charge.refunded`, and for BotGuard subscriptions
-`customer.subscription.created`, `customer.subscription.updated`, `customer.subscription.deleted`.
-
-BotGuard (the Discord bot in `tools/botguard`) starts its own Checkout sessions tagged with the Discord server id. The webhook is the only thing that switches a server to Pro (until the subscription's period end plus 3 days) or back to Free. It upserts the billing columns of the bot's `guild_settings` table, which lives in the same Postgres database as `orders` (the bot creates the table when it starts).
+`checkout.session.completed`, `checkout.session.async_payment_succeeded`, `checkout.session.async_payment_failed`, `charge.refunded`.
 
 `server/index.ts` replaces what Cloudflare Pages used to do:
 
@@ -100,7 +100,7 @@ BotGuard (the Discord bot in `tools/botguard`) starts its own Checkout sessions 
 
 ## No dashboard
 
-There is no operator dashboard, sign-in or admin API: the server only serves the site, the contact form, checkout and the Stripe webhook. Look at orders and payments in the Stripe dashboard. The webhook still saves each paid order to the database and emails `ORDER_EMAIL`.
+There is no operator dashboard, sign-in or admin API: the server only serves the site, the contact form, the (closed) checkout and the Stripe webhook. Look at orders and payments in the Stripe dashboard. The webhook still saves each paid order to the database and emails `ORDER_EMAIL`.
 
 | Variable | Notes |
 |----------|-------|

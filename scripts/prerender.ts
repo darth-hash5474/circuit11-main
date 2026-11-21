@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import type * as EntryServer from '../src/entry-server';
-import { generatedRoutes, sitemapXml } from '../src/data/seo/registry';
+import { sitemapXml } from '../src/data/seo/registry';
 import { SITE_URL } from '../src/site';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -16,14 +16,14 @@ const ssrDir = path.join(root, 'dist-ssr');
 // uses 404.html for anything that doesn't match.
 const ROUTES: [url: string, file: string][] = [
   ['/', 'index.html'],
+  ['/plans', 'plans/index.html'],
+  ['/about', 'about/index.html'],
   ['/faq', 'faq/index.html'],
   ['/contact', 'contact/index.html'],
   ['/terms', 'terms/index.html'],
   ['/privacy', 'privacy/index.html'],
-  ['/cart', 'cart/index.html'],
   ['/success', 'success/index.html'],
   ['/404', '404.html'],
-  ...generatedRoutes().map((r): [string, string] => [r.path, `${r.path.slice(1)}/index.html`]),
 ];
 
 const { render, headTags, headTagsToHtml }: typeof EntryServer = await import(

@@ -90,10 +90,11 @@ test('the redirect parser ignores comments, wildcards, repeats and bad statuses'
   assert.deepEqual(rules.get('/s'), { to: '/t', status: 302 });
 });
 
-test('the real public/_redirects parses and keeps the payment and retired-marketplace links', () => {
+test('the real public/_redirects parses and keeps the payment link and old-site redirects', () => {
   const rules = parseRedirects(readFileSync(path.resolve('public/_redirects'), 'utf8'));
   assert.ok(rules.get('/payment')?.to.startsWith('https://buy.stripe.com/'));
-  assert.equal(rules.get('/services.html')?.to, '/bots');
-  assert.equal(rules.get('/marketplace')?.to, '/bots');
-  assert.equal(rules.get('/sell')?.to, '/bots');
+  assert.equal(rules.get('/services.html')?.to, '/plans');
+  assert.equal(rules.get('/marketplace')?.to, '/');
+  assert.equal(rules.get('/bots')?.to, '/plans');
+  assert.equal(rules.get('/games')?.to, '/plans');
 });

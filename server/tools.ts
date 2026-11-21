@@ -45,7 +45,7 @@ export function toolsProxy(config: Config, clientIp: (c: Context) => string, for
     const [, name = '', ...parts] = url.pathname.split('/');
     const upstream = config.tools[name];
     if (!upstream) {
-      if (url.pathname === '/') return c.redirect(`https://${config.canonicalHost}/bots`, 302);
+      if (url.pathname === '/') return c.redirect(`https://${config.canonicalHost}/`, 302);
       return c.text('Not found', 404);
     }
     if (parts.length === 0) return c.redirect(`/${name}/${url.search}`, 301);

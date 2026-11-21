@@ -34,8 +34,8 @@ const form = {
   customerName: 'Ann',
   business: "Ann's Assistants",
   email: 'ann@example.com',
-  topic: 'buy',
-  message: 'Does the CS2 League Desk support map vetoes?',
+  topic: 'care',
+  message: 'Does Care Standard cover a site I already have on Wix?',
 };
 const post = (app: ReturnType<typeof createApp>, body: unknown, headers: Record<string, string> = {}) =>
   app.request('/api/contact', {
@@ -73,7 +73,7 @@ test('the contact form needs no sign-in or dashboard header, and sends both emai
   assert.deepEqual(sent[0]!.body.to, ['inbox@example.com']);
   assert.deepEqual(sent[1]!.body.to, ['ann@example.com']);
   assert.equal(res.headers.get('cache-control'), 'no-store');
-  assert.match(String(sent[0]!.body.subject), /A question about a bot/);
+  assert.match(String(sent[0]!.body.subject), /A website care plan/);
 });
 
 test('the contact form needs no company or location, so anyone in the US can write in', async () => {
@@ -204,7 +204,7 @@ test('the tools host only serves known tools, and other hosts never reach them',
   assert.equal((await app.request('http://x/nothing', { headers: { host: 'tools.example.com' } })).status, 404);
   const root = await app.request('http://x/', { headers: { host: 'tools.example.com' } });
   assert.equal(root.status, 302);
-  assert.equal(root.headers.get('location'), 'https://circuit11.com/bots');
+  assert.equal(root.headers.get('location'), 'https://circuit11.com/');
   const bare = await app.request('http://x/outreach', { headers: { host: 'tools.example.com' } });
   assert.equal(bare.status, 301);
   assert.equal(bare.headers.get('location'), '/outreach/');

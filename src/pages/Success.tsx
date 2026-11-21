@@ -1,12 +1,8 @@
-import { useEffect } from 'react';
 import { Link } from 'react-router';
-import { useCart } from '../cart';
 import { EMAIL } from '../site';
 
-// Stripe Checkout redirects here after a successful payment.
+// Stripe redirects here after a successful payment.
 export default function Success() {
-  const { clear } = useCart();
-  useEffect(clear, [clear]); // the order went through, so the cart starts fresh
   return (
     <>
       <div className="mx-auto mb-8 flex h-16 w-16 items-center justify-center rounded-full bg-brand-900/50 ring-1 ring-brand-800" aria-hidden="true">
@@ -20,7 +16,7 @@ export default function Success() {
       </h1>
 
       <p className="mt-4 text-lg leading-relaxed text-ink-600">
-        Your payment was received successfully. We appreciate your trust and look forward to working with you.
+        Your payment was received. I appreciate your trust and look forward to working with you. A receipt is on its way from Stripe.
       </p>
 
       <div className="mt-10 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">

@@ -2,10 +2,9 @@ import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { Link, useLocation } from 'react-router';
 import Logo from './Logo';
 import { NAV_LINKS } from '../site';
-import { CartLink } from '../cart';
 
-// Contact gets the button instead of a plain link, so leave it out of the list.
-const HEADER_LINKS = NAV_LINKS.filter(({ to }) => to !== '/contact');
+// The nav links, plus a separate button for the free site check.
+const HEADER_LINKS = NAV_LINKS;
 
 export default function Header() {
   const [open, setOpen] = useState(false);
@@ -38,12 +37,11 @@ export default function Header() {
               {label}
             </Link>
           ))}
-          <CartLink />
-          <Link to="/contact" className="btn-primary">Contact</Link>
+          <Link to="/contact?topic=check" className="btn-primary">Free site check</Link>
         </nav>
 
         <div className="flex items-center gap-2 lg:hidden">
-          <Link to="/contact" className="btn-primary px-4 py-2 text-xs">Contact</Link>
+          <Link to="/contact?topic=check" className="btn-primary px-4 py-2 text-xs">Free check</Link>
           <button
             ref={toggleRef}
             type="button"
@@ -79,7 +77,7 @@ export default function Header() {
             </li>
           ))}
           <li className="pt-2">
-            <Link to="/contact" className="btn-primary w-full">Contact</Link>
+            <Link to="/contact?topic=check" className="btn-primary w-full">Free site check</Link>
           </li>
         </ul>
       </nav>

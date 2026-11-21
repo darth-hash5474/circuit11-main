@@ -1,18 +1,25 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { EMAIL } from '../site';
+import { findPlan, usd } from '../data/services';
 
 const TOPICS: [value: string, label: string][] = [
-  ['buy', 'A question about a bot'],
-  ['access', 'Early access to a bot'],
-  ['partner', 'Partnership or press'],
+  ['check', 'A free site check'],
+  ['care', 'A website care plan'],
+  ['quote', 'A new website'],
+  ['tool', 'A custom tool or app'],
   ['other', 'Something else'],
 ];
 
-// /contact?topic=access preselects the topic (the bot pages link here).
+// /contact?topic=care&plan=standard preselects the topic and starts the message (the plans page links here).
 function initialTopic(): string {
-  if (typeof window === 'undefined') return 'buy';
+  if (typeof window === 'undefined') return 'check';
   const t = new URLSearchParams(window.location.search).get('topic') ?? '';
-  return TOPICS.some(([v]) => v === t) ? t : 'buy';
+  return TOPICS.some(([v]) => v === t) ? t : 'check';
+}
+function initialMessage(): string {
+  if (typeof window === 'undefined') return '';
+  const plan = findPlan(new URLSearchParams(window.location.search).get('plan') ?? '');
+  return plan ? `I'm interested in ${plan.name} (${usd(plan.monthly)}/month). My website is: ` : '';
 }
 
 const SUBMIT_LABEL = "Let's Get To Work";
@@ -98,11 +105,11 @@ export default function Contact() {
         <div className="grid gap-12 lg:grid-cols-2">
           <div>
             <h1 id="contact-heading" className="text-3xl font-bold tracking-tight text-ink-950 sm:text-4xl">Get in touch</h1>
-            <p className="mt-4 text-lg text-ink-600">Have a question about a bot, or want early access? Send a note and we'll reply within one business day.</p>
+            <p className="mt-4 text-lg text-ink-600">Ask for a free site check, a care plan, a new website or a custom tool. Send a note and I'll reply by email within one business day.</p>
 
             <address className="mt-8 space-y-4 not-italic">
               <InfoItem
-                title="Online, serving the US"
+                title="Wichita, serving all of Kansas"
                 icon={
                   <>
                     <circle cx="12" cy="12" r="10" />
@@ -110,7 +117,7 @@ export default function Contact() {
                   </>
                 }
               >
-                <p className="text-ink-600">Circuit11 is fully remote. We work with customers anywhere in the US, by email.</p>
+                <p className="text-ink-600">I work remotely with businesses across Kansas, by email, phone or video call. If you would rather talk, say so in your message and we will set up a call.</p>
               </InfoItem>
               <InfoItem
                 title="Fast replies"
@@ -121,7 +128,7 @@ export default function Contact() {
                   </>
                 }
               >
-                <p className="text-ink-600">We answer within one business day. Prefer email? <a href={`mailto:${EMAIL}`} className="text-link">{EMAIL}</a></p>
+                <p className="text-ink-600">I answer within one business day. Prefer email? <a href={`mailto:${EMAIL}`} className="text-link">{EMAIL}</a></p>
               </InfoItem>
             </address>
           </div>
@@ -138,7 +145,7 @@ export default function Contact() {
 
             <div ref={successRef} className="card border-brand-700 bg-brand-900/50 text-center" role="status" aria-live="polite" hidden={status !== 'success'}>
               <p className="text-lg font-semibold text-ink-900">Got it — thank you!</p>
-              <p className="mt-2 text-lg text-ink-600">Thanks for reaching out. We'll reply by email within one business day.</p>
+              <p className="mt-2 text-lg text-ink-600">Thanks for reaching out. I'll reply by email within one business day.</p>
             </div>
 
             <form name="contact" className="card space-y-6" onSubmit={handleSubmit} hidden={status === 'success'}>
@@ -148,9 +155,9 @@ export default function Contact() {
               </p>
 
               <header className="space-y-1">
-                <h2 id="contact-form-title" className="text-lg font-semibold text-ink-900">Tell us what you need</h2>
+                <h2 id="contact-form-title" className="text-lg font-semibold text-ink-900">Tell me what you need</h2>
                 <p id="contact-form-description" className="text-lg text-ink-600">
-                  Leave your details and we'll reply by email. Fields marked with an asterisk (<span aria-hidden="true">*</span>) are required.
+                  Leave your details and I'll reply by email. Fields marked with an asterisk (<span aria-hidden="true">*</span>) are required.
                 </p>
               </header>
 
@@ -167,7 +174,7 @@ export default function Contact() {
 
                   <div>
                     <label htmlFor="contact-business" className="block text-sm font-medium text-ink-700">
-                      Company or product <span className="text-ink-600">(optional)</span>
+                      Business name <span className="text-ink-600">(optional)</span>
                     </label>
                     <input type="text" id="contact-business" name="business" maxLength={120} autoComplete="organization" className="field-input" />
                   </div>
@@ -191,7 +198,7 @@ export default function Contact() {
 
                 <div>
                   <label htmlFor="contact-message" className="block text-sm font-medium text-ink-700">
-                    How can we help?<Required />
+                    How can I help?<Required />
                   </label>
                   <textarea
                     id="contact-message"
@@ -203,15 +210,16 @@ export default function Contact() {
                     aria-required="true"
                     autoComplete="off"
                     spellCheck="true"
+                    defaultValue={initialMessage()}
                     className="field-input min-h-[8rem] resize-y"
-                    placeholder="Tell us what you are looking for, or what you have built and who it is for."
+                    placeholder="For a free site check, include your website address. Otherwise, tell me what you need and what kind of business you run."
                   />
                 </div>
 
                 <button type="submit" className="btn-primary w-full" aria-describedby="form-privacy" disabled={status === 'sending'}>
                   {status === 'sending' ? 'Sending…' : SUBMIT_LABEL}
                 </button>
-                <p id="form-privacy" className="text-center text-xs text-ink-600">Sent securely over HTTPS. We only use your details to reply to you.</p>
+                <p id="form-privacy" className="text-center text-xs text-ink-600">Sent securely over HTTPS. I only use your details to reply to you.</p>
               </fieldset>
             </form>
           </div>

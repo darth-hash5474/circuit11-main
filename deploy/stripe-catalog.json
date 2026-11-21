@@ -2,20 +2,36 @@
   "success_url": "https://circuit11.com/success",
   "items": [
     {
-      "slug": "managed-agent",
-      "product": "Custom Circuit11 AI Agent (managed)",
-      "description": "A custom AI agent built and managed for your business. Starting at $199 per month.",
-      "amount_usd": 199,
-      "recurring": "month",
-      "forge_label": "Custom Circuit11 AI Agent, managed ($199/month and up)"
-    },
-    {
       "slug": "custom-amount",
       "product": "Circuit11: custom payment or invoice",
       "description": "A payment for a quoted project, deposit, or invoice. You enter the agreed amount.",
       "amount_usd": null,
       "recurring": null,
-      "forge_label": "Deposit or invoice payment (enter the agreed amount)"
+      "forge_label": "Circuit11: custom payment or invoice"
+    },
+    {
+      "slug": "care-basic",
+      "product": "Circuit11 Care Basic",
+      "description": "Website care: monitoring, backups, updates, a monthly report and one small content change. Month to month.",
+      "amount_usd": 99,
+      "recurring": "month",
+      "forge_label": "Care Basic ($99/month)"
+    },
+    {
+      "slug": "care-standard",
+      "product": "Circuit11 Care Standard",
+      "description": "Website care: everything in Basic, four content changes a month, and a monthly speed and forms check. Month to month.",
+      "amount_usd": 199,
+      "recurring": "month",
+      "forge_label": "Care Standard ($199/month)"
+    },
+    {
+      "slug": "care-plus",
+      "product": "Circuit11 Care Plus",
+      "description": "Website care: everything in Standard, plus up to four hours of development a month. Month to month.",
+      "amount_usd": 399,
+      "recurring": "month",
+      "forge_label": "Care Plus ($399/month)"
     }
   ]
 }

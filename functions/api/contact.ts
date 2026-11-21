@@ -35,9 +35,10 @@ interface PagesContext {
 const MAX_FIELD_LENGTH = 2000;
 // What the visitor picked on the form, in words for the notification email.
 const TOPICS: Record<string, string> = {
-  buy: 'A question about a bot',
-  access: 'Early access to a bot',
-  partner: 'Partnership or press',
+  check: 'A free site check',
+  care: 'A website care plan',
+  quote: 'A new website',
+  tool: 'A custom tool or app',
   other: 'Something else',
 };
 const EMAIL_RE = /^[^\s@<>",;]+@[^\s@<>",;]+\.[^\s@<>",;]+$/;
