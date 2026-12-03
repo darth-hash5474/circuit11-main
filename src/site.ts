@@ -16,9 +16,10 @@ export const DESKFLYAI_URL = 'https://ai.circuit11.com';
 export const DESKFLYAI_DEMOS_URL = 'https://ai.circuit11.com/demos';
 
 // Public site key of the Circuit11 assistant (a "pk_..." value from Circuit11 AI, safe to commit: it only works on
-// the websites you allow there). Leave empty to show no chat bubble. See deploy/README.md: the assistant's own
-// definition (deploy/agents.json) still describes the old esports bots and must be rewritten before it goes back on the site.
-export const DESKFLYAI_WIDGET_KEY = '';
+// the websites listed under that assistant's "allowed websites" in Circuit11 AI, so https://circuit11.com must be
+// on that list). Leave empty to show no chat bubble. The bubble answers from whatever that assistant was set up to
+// know, so make sure it describes Circuit11's website care and custom software, not another business.
+export const DESKFLYAI_WIDGET_KEY = 'pk_4MOBjhmR9Yu-zgryK-xVjVtd';
 
 export const NAV_LINKS: { to: string; label: string }[] = [
   { to: '/plans', label: 'Plans' },
