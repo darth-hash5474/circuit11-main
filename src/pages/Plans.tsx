@@ -17,7 +17,7 @@ export default function Plans() {
     <>
       <PageHeader
         trail={[['Home', '/'], ['Plans']]}
-        h1="Website care plans, with the price posted"
+        h1="Website care plans, with prices posted"
         lede="Pick the level of care that fits your site. Every plan is month to month, you own everything, and the price you see is the price you pay."
       />
 

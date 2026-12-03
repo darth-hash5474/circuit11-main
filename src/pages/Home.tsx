@@ -5,8 +5,8 @@ import { AREA_SERVED, HOW_I_WORK, PLANS, PROJECTS, STEPS, WHO_FOR, usd } from '.
 const BRIEF: [string, string][] = [
   ['Based in', 'Wichita, KS'],
   ['Serving', 'Businesses across Kansas'],
-  ['Work', 'Remote: email, phone or video'],
-  ['Pricing', 'Posted up front'],
+  ['Work', 'Remote: email, with a call or video if you prefer'],
+  ['Pricing', 'Care plans posted; projects quoted in writing'],
   ['Replies', 'Within one business day'],
 ];
 
@@ -41,17 +41,17 @@ export default function Home() {
 
       <section className="section-pad" aria-labelledby="plans-h">
         <div className="container-site">
-          <h2 id="plans-h" className="text-3xl font-bold tracking-tight text-ink-950">Care plans, with the price posted</h2>
+          <h2 id="plans-h" className="text-3xl font-bold tracking-tight text-ink-950">Care plans, with prices posted</h2>
           <p className="mt-3 max-w-2xl text-ink-700">Month to month. You own your site, and you can cancel any time.</p>
           <ul className="mt-8 grid gap-4 md:grid-cols-3">
             {PLANS.map((p) => (
               <li key={p.slug}>
-                <Link to="/plans" className="card block h-full">
+                <Link to={`/plans#${p.slug}`} className="card block h-full">
                   {p.featured && <span className="tag tag-hot">Most popular</span>}
                   <h3 className="mt-3 text-xl font-bold text-ink-950">{p.name}</h3>
                   <p className="mt-1 font-mono text-2xl font-bold text-brand-200">{usd(p.monthly)}<span className="text-sm font-semibold text-ink-600"> / month</span></p>
                   <p className="mt-3 text-sm text-ink-700">{p.tagline}</p>
-                  <span className="mt-4 inline-block font-sans text-sm font-bold uppercase tracking-widest text-brand-300">See what is included &rarr;</span>
+                  <span className="mt-4 inline-block font-sans text-sm font-bold uppercase tracking-widest text-brand-300">See {p.name} details &rarr;</span>
                 </Link>
               </li>
             ))}
@@ -118,6 +118,17 @@ export default function Home() {
             ))}
           </ul>
           <p className="mt-6 text-ink-700">Want to know who is behind Circuit11? <Link to="/about" className="text-link">Read about me and my work</Link>.</p>
+        </div>
+      </section>
+
+      <section className="section-pad pt-0" aria-labelledby="work-done-h">
+        <div className="container-site">
+          <h2 id="work-done-h" className="text-3xl font-bold tracking-tight text-ink-950">Recent work</h2>
+          <div className="card mt-8">
+            <h3 className="text-xl font-bold text-ink-950">Kiowa Gun Club, Great Bend</h3>
+            <p className="mt-2 text-ink-700">A member-owned shooting range. I built and look after its website: online membership applications with document uploads, match schedules and a member portal, kept running on a monthly care arrangement.</p>
+            <a href="https://www.kiowagunclub.org" className="text-link mt-3 inline-block" rel="noopener">Visit kiowagunclub.org</a>
+          </div>
         </div>
       </section>
 
