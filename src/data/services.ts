@@ -134,7 +134,7 @@ export const WHO_FOR: [title: string, body: string][] = [
 
 export const HOW_I_WORK: [title: string, body: string][] = [
   ['Tested before it goes live', 'I check forms, links, mobile layout and the important pages before a change reaches your visitors, and again after.'],
-  ['Watched while it is live', 'Monitoring tells me when something breaks, often before you notice.'],
+  ['Watched while it is live', 'Monitoring alerts me when something breaks, so I can start on the fix right away.'],
   ['Backed up and recoverable', 'Backups are kept off the web server, so a bad update or an attack does not take your only copy with it.'],
   ['Explained in plain English', 'Every month you get a short report of what was checked, what was changed and what to watch.'],
 ];
