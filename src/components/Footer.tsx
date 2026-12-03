@@ -30,11 +30,6 @@ export default function Footer() {
             <Logo dark />
             <p className="text-sm text-ink-700">Website care and custom software for Kansas businesses. Based in Wichita, working remotely across the state.</p>
             <p className="text-sm"><a href={`mailto:${EMAIL}`} className="footer-link-light">{EMAIL}</a></p>
-            <p className="text-sm text-ink-700">
-              Also from Circuit11:{' '}
-              <a href={DESKFLYAI_URL} className="footer-link-light font-semibold underline underline-offset-4">Circuit11 AI</a>
-              , an automated receptionist for your website.
-            </p>
           </div>
           <Col title="Care plans" items={PLANS.map((p) => ({ to: '/plans', label: `${p.name}, ${usd(p.monthly)}/mo` }))} />
           <Col
