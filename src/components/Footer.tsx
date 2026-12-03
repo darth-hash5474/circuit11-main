@@ -1,14 +1,21 @@
 import { Link } from 'react-router';
 import Logo from './Logo';
-import { EMAIL } from '../site';
+import { DESKFLYAI_URL, EMAIL } from '../site';
 import { PLANS, usd } from '../data/services';
 
-const Col = ({ title, items }: { title: string; items: { to: string; label: string }[] }) => (
+// An item is either a page on this site (`to`) or a link to another site (`href`).
+type FooterItem = { to: string; label: string } | { href: string; label: string };
+
+const Col = ({ title, items }: { title: string; items: FooterItem[] }) => (
   <nav aria-label={title}>
     <h2 className="font-sans text-sm font-bold text-white">{title}</h2>
     <ul className="mt-3 space-y-2 text-sm">
-      {items.map(({ to, label }) => (
-        <li key={to + label}><Link to={to} className="footer-link-light">{label}</Link></li>
+      {items.map((item) => (
+        <li key={item.label}>
+          {'href' in item
+            ? <a href={item.href} className="footer-link-light">{item.label}</a>
+            : <Link to={item.to} className="footer-link-light">{item.label}</Link>}
+        </li>
       ))}
     </ul>
   </nav>
@@ -30,6 +37,7 @@ export default function Footer() {
             items={[
               { to: '/plans#build', label: 'New websites' },
               { to: '/plans#tools', label: 'Custom tools' },
+              { href: DESKFLYAI_URL, label: 'Circuit11 AI receptionist' },
               { to: '/contact?topic=check', label: 'Free site check' },
             ]}
           />
